@@ -189,6 +189,7 @@ td.scr{font:600 12px var(--sans)!important;color:var(--mute);white-space:nowrap}
 .sctree{list-style:none;margin:8px 0 0;padding:0}.sctree li{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}.sctree li:first-child{border-top:0}.sctree b{color:var(--faint)}
 @media(max-width:1250px){.scgrid{grid-template-columns:minmax(0,1fr)}.scvis{min-height:0}.scsvg{max-width:520px}}@media(max-width:1000px){.scgrid{grid-template-columns:minmax(0,1fr)}.scc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.bgrid.sc3{grid-template-columns:repeat(2,minmax(0,1fr))}table.sct{display:block;overflow-x:auto}.sctree li{grid-template-columns:1fr}.sctree b{display:none}}
+a.nav{text-decoration:none}
 </style>
 </head>
 <body>
@@ -917,6 +918,7 @@ const IC={overview:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x
  setup:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
  chev:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
  sun:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',play:'<path d="M7 5v14l11-7z"/>',doc:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h6"/>',eye:'<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>'};
+IC.wai='<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/>';
 const ico=(k,st='')=>`<svg class="i" viewBox="0 0 24 24"${st?` style="${st}"`:''}>${IC[k]||''}</svg>`;
 const ANAME=Object.fromEntries(AREAS);let VIEW='overview',SEL=null,FLIST=[];
 const fkey=f=>f.area+'|'+f.msg;
@@ -939,6 +941,7 @@ function renderSide(st,changed){const items=AREAS.filter(([a])=>AVIS(st,a)).map(
   <button class="nav${VIEW==='builder'?' on':''}" data-v="builder">${ico('builder')}<span class="n">Command builder</span></button>
   <button class="nav${VIEW==='setup'?' on':''}" data-v="setup">${ico('setup')}<span class="n">Setup &amp; pack</span></button>
   <button class="nav${VIEW==='settings'?' on':''}" data-v="settings">${ico('gear')}<span class="n">Thresholds</span>${thChanged()?'<span class="sdot" style="--c:var(--amber)"></span>':''}</button>
+  <h6>Field tools</h6><a class="nav" href="https://realcyberjay-crypto.github.io/Where_Am_I_Field_Toolkit/" target="_blank" rel="noopener" title="Where Am I: map an unknown network from ARP and routing output">${ico('wai')}<span class="n">Where Am I</span><span class="small mute">↗</span></a>
   <div class="sfoot">CyberJay Field Notes<br>Runs offline · your log never leaves this device</div>`}
 function welcome(){return`<div class="welcome view"><div class="big">FGT</div><h1>FortiGate Health</h1><p class="lead">Point it at your PuTTY session log and run your checks. Every command is analysed the moment its output lands: health, interfaces, SD-WAN, BGP, IPsec, HA, sniffer and debug flow.</p>
   <div class="cta"><button class="pri" data-act="watch">${ico('eye')} Watch PuTTY log</button><button data-act="sample">${ico('doc')} Load sample</button><button data-act="sim">${ico('play')} Simulate live session</button></div>
