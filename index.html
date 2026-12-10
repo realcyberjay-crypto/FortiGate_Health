@@ -191,6 +191,129 @@ td.scr{font:600 12px var(--sans)!important;color:var(--mute);white-space:nowrap}
 @media(max-width:820px){.bgrid.sc3{grid-template-columns:repeat(2,minmax(0,1fr))}table.sct{display:block;overflow-x:auto}.sctree li{grid-template-columns:1fr}.sctree b{display:none}}
 a.nav{text-decoration:none}
 </style>
+<style id="liquid-glass">
+/* ================= Liquid Glass layer =================
+   VOICE: calm instrument beside a live PuTTY session; the health ring and root cause speak first
+   IDEA: Apple Liquid Glass: toolbar, sidebar and inspector float as frosted panes over a soft colour field
+   PICTURE: floating capsule toolbar, glass sidebar and tiles, three big ways to start on the welcome screen
+   COLOUR and TYPE: system blue accent with Fortinet red for the brand mark; SF / Segoe system type, no web fonts (offline)
+   LAYOUT: inset window of glass panes; welcome = how to start, what it reads; Help & glossary sheet */
+:root{--bg:light-dark(#eef1f8,#05060a);
+--gl:light-dark(rgba(255,255,255,.56),rgba(38,38,44,.5));--gl2:light-dark(rgba(255,255,255,.74),rgba(46,46,52,.68));--gl3:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.06));
+--glb:saturate(180%) blur(22px);
+--edge:inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)),inset 0 0 0 1px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)),inset 0 -1px 0 light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3));
+--lift:0 1px 1px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3)),0 12px 32px -12px light-dark(rgba(30,40,90,.2),rgba(0,0,0,.65));
+--lift2:0 2px 4px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3)),0 26px 54px -18px light-dark(rgba(30,40,90,.32),rgba(0,0,0,.8));
+--sheen:linear-gradient(160deg,light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)) 0%,transparent 36%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{background:var(--bg)}
+.lg-amb{position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;background:
+ radial-gradient(38vmax 30vmax at 10% 8%,light-dark(rgba(255,120,110,.38),rgba(220,30,40,.22)),transparent 70%),
+ radial-gradient(34vmax 28vmax at 90% 12%,light-dark(rgba(110,170,255,.5),rgba(10,90,255,.28)),transparent 70%),
+ radial-gradient(40vmax 32vmax at 80% 90%,light-dark(rgba(80,220,200,.4),rgba(0,170,160,.2)),transparent 70%),
+ radial-gradient(30vmax 26vmax at 16% 92%,light-dark(rgba(190,140,255,.4),rgba(120,60,255,.2)),transparent 70%);
+ animation:lgdrift 40s ease-in-out infinite alternate}
+@keyframes lgdrift{to{transform:translate3d(2vmax,-2vmax,0) scale(1.06)}}
+
+/* window of floating panes */
+.app{padding:10px;gap:10px;grid-template-rows:56px minmax(0,1fr)}
+.tb{border:0;border-radius:22px;background-color:var(--gl2);background-image:var(--sheen);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);box-shadow:var(--edge),var(--lift);position:relative}
+.side{border:0;border-radius:24px;background-color:var(--gl);background-image:var(--sheen);box-shadow:var(--edge),var(--lift);padding:12px 10px 16px}
+.main{background:transparent;border-radius:24px}
+.insp{border:0;border-radius:24px;background-color:var(--gl2);background-image:var(--sheen);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);box-shadow:var(--edge),var(--lift)}
+.insp:not(.on){box-shadow:none}
+.nav{border-radius:12px;padding:7px 10px}.nav:hover{background:var(--gl3)}
+.nav.on{background:color-mix(in srgb,var(--accent) 15%,var(--gl2));box-shadow:var(--edge)}
+.logo i,.welcome .big{border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(215,0,21,.8)}
+.welcome .big{border-radius:22px}
+
+/* glass surfaces */
+.card,.stat,.list,.chain,.tile,.trd,.pbb,.doc,.scd,.wsteps div,.lg-way,.lg-reads{background-color:var(--gl);background-image:var(--sheen);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);border:0;box-shadow:var(--edge),var(--lift)}
+.card,.doc{border-radius:22px}.list,.chain,.stat,.tile,.trd,.pbb{border-radius:18px}
+.chain{border-left:4px solid var(--red)}
+.tile{background-image:var(--sheen),radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%)}
+.tile:hover,.stat:hover{box-shadow:var(--edge),var(--lift2)}
+.row:hover,.tl li:hover{background:var(--gl3)}
+.pbs>li.next .pbb{box-shadow:var(--edge),0 0 0 2px var(--accent)}
+.ring .tr{stroke:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.1))}
+.ev,pre.pack{border-radius:14px}
+.palbox{background-color:var(--gl2);border:0;border-radius:22px;box-shadow:var(--edge),var(--lift2)}
+.pal{background:light-dark(rgba(20,24,40,.18),rgba(0,0,0,.5))}
+
+/* controls */
+button{border:0;background-color:var(--gl3);box-shadow:var(--edge);border-radius:99px;padding:6px 14px}
+button:hover{background-color:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.13))}
+button.pri{background-color:var(--accent);background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+button.ghost,.nav,.back{background:transparent;box-shadow:none}
+.nav.on{background:color-mix(in srgb,var(--accent) 15%,var(--gl2));box-shadow:var(--edge)}
+.seg,.tabs,#aud{background:var(--gl3);box-shadow:var(--edge);border-radius:99px;padding:3px}
+.seg button,.tabs button{border-radius:99px;background:transparent;box-shadow:none}.seg button{white-space:nowrap}@media(max-width:1400px){.kbtn{min-width:0}.kbtn kbd{display:none}}
+.seg button.pri{background-color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.seg button.on,.tabs button.on,#aud button.on{background:light-dark(#fff,rgba(255,255,255,.2));box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.kbtn{background-color:var(--gl3)}
+.live{background:var(--gl3);box-shadow:var(--edge)}
+.cmd{background:var(--gl3);box-shadow:var(--edge);border-radius:99px;padding:3px 11px}
+.scb{background:var(--gl3);box-shadow:var(--edge)}
+textarea,.fld,.bgrid input,.bgrid select,.thi,table.sct input{background-color:light-dark(rgba(255,255,255,.62),rgba(0,0,0,.28));border:1px solid light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08));box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.3))}
+textarea{border-radius:16px}
+
+/* welcome: three ways to start */
+.welcome{max-width:880px;margin-top:3vh}
+.lg-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left;margin:4px 0 0}
+.lg-way{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:22px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.lg-way:hover{transform:translateY(-3px);box-shadow:var(--edge),var(--lift2)}
+.lg-way:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.lg-way .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px -8px var(--c);margin-bottom:6px}
+.lg-way .ic svg.i{width:22px;height:22px}
+.lg-way b{font:600 16.5px/1.25 var(--disp);letter-spacing:-.01em}.lg-way span{font-size:13px;color:var(--mute);line-height:1.45}
+.lg-way .go{margin-top:auto;padding-top:6px;color:var(--accent);font-weight:500;font-size:13.5px}
+.lg-way.rec{box-shadow:var(--edge),0 0 0 2px var(--accent),var(--lift)}
+.lg-way em{font-style:normal;align-self:flex-start;font:600 10.5px var(--sans);color:#fff;background:var(--accent);border-radius:99px;padding:2px 8px}
+.lg-sub{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:30px 4px 10px;text-align:left}
+.lg-sub h2{font:650 18px var(--disp)}.lg-sub span{font-size:13px;color:var(--mute)}
+.wsteps{margin-top:0}.wsteps div{border-radius:18px;padding:16px}
+.lg-reads{border-radius:20px;padding:14px 16px;text-align:left;display:flex;flex-wrap:wrap;gap:6px}
+.lg-reads span{font:500 12.5px var(--sans);padding:4px 10px;border-radius:99px;background:var(--gl3);box-shadow:var(--edge);color:var(--ink2)}
+.lg-tips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.lg-tips button{font-size:13px;display:inline-flex;align-items:center;gap:6px}
+@media(max-width:1100px){.lg-ways{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.lg-ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){
+ .app{padding:8px;gap:8px;grid-template-rows:auto auto 1fr}.tb{top:8px;padding:8px 10px}.side{top:auto;position:relative;border-radius:18px;padding:6px}
+ .insp.on{border-radius:22px 22px 0 0}}
+
+/* help & glossary sheet (shared with the other Field Notes tools) */
+.lg-sheet{position:fixed;inset:0;z-index:95;display:none;background:light-dark(rgba(20,24,40,.18),rgba(0,0,0,.5));backdrop-filter:blur(3px)}.lg-sheet.on{display:block;animation:fade .15s}
+.lg-box{position:absolute;left:50%;top:6vh;transform:translateX(-50%);width:min(820px,94vw);max-height:88vh;display:flex;flex-direction:column;background-color:var(--gl2);background-image:var(--sheen);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);border-radius:28px;box-shadow:var(--edge),var(--lift2);padding:18px 20px}
+.lg-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.lg-head .sp{flex:1}.lg-x{width:32px;height:32px;padding:0;display:grid;place-items:center}
+@media(max-width:600px){.lg-box{top:0;left:0;transform:none;width:100%;height:100dvh;max-height:100dvh;border-radius:0}}
+.lg-seg{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--gl3);box-shadow:var(--edge)}
+.lg-seg button{padding:5px 14px;background:transparent;box-shadow:none;font-size:13.5px}
+.lg-seg button[aria-selected=true]{background:light-dark(#fff,rgba(255,255,255,.2));box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.lg-body{overflow:auto;flex:1;min-height:0;margin:0 -8px;padding:2px 8px 4px}
+.lg-gtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.lg-gtools input{flex:1 1 220px;font:15px var(--sans);min-height:40px;padding:0 14px;border-radius:99px;color:var(--ink);background-color:light-dark(rgba(255,255,255,.7),rgba(0,0,0,.3));border:1px solid light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08))}
+.lg-gtools input:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.lg-cats{display:flex;gap:6px;flex-wrap:wrap}.lg-cats button{padding:5px 12px;font-size:12.5px}
+.lg-cats button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lg-term{border-radius:16px;margin:0 0 8px;background:var(--gl3);box-shadow:var(--edge)}
+.lg-term summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:46px}
+.lg-term summary::-webkit-details-marker{display:none}
+.lg-term summary b{font:600 15px var(--disp);white-space:nowrap}
+.lg-term summary small{color:var(--mute);font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-term summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin:0 4px}
+.lg-term[open] summary::after{transform:rotate(-135deg)}.lg-term[open] summary small{white-space:normal}
+.lg-term .d{padding:0 14px 12px;font-size:14px;line-height:1.55;color:var(--ink2)}.lg-term .d p{margin:0 0 8px}.lg-term .d button{font-size:12.5px}
+.lg-term.hit{box-shadow:var(--edge),0 0 0 2px var(--accent)}
+.lg-tag{flex:none;font:500 11px var(--sans);padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--tc) 15%,transparent);color:var(--tc);white-space:nowrap}
+@media(max-width:520px){.lg-term summary small{display:none}}
+.lg-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.lg-qc{border-radius:18px;padding:14px 16px;background:var(--gl3);box-shadow:var(--edge)}
+.lg-qc h3{font:600 15.5px var(--disp);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.lg-qc h3 .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;flex:none}.lg-qc h3 svg.i{width:16px;height:16px}
+.lg-qc ol,.lg-qc ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.5;color:var(--ink2)}.lg-qc li{margin:4px 0}.lg-qc li b{color:var(--ink);font-weight:600}
+.lg-qc .rw{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lg-qc button{font-size:12.5px}
+.lg-empty{padding:24px;text-align:center;color:var(--mute)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1476,6 +1599,108 @@ document.addEventListener('click',e=>{const t=e.target;let c;
   if(t.closest('#scrun')){copy(planText(SYM.find(s=>s.id===SCN.sym),ctx()));return}
   if(t.closest('#screset')){SCN=JSON.parse(JSON.stringify(SC0));scnSave();render(true);return}},true);
 const pi1=palItems;palItems=function(){const it=pi1();it.splice(1,0,{g:'Go to',t:'Scenario planner (multi-device ADVPN)',ic:'scen',run:()=>show('scenario')},...SYM.map(s=>({g:'Scenarios',t:s.t,ic:'scen',k:s.g,run:()=>{SCN.sym=s.id;scnSave();show('scenario')}})));return it};
+
+/* ===== Help & glossary sheet (CyberJay Field Notes, Liquid Glass) ===== */
+function LGHelp(cfg){const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.body.insertAdjacentHTML('beforeend',`<div class="lg-sheet" id="lghelp" role="dialog" aria-modal="true" aria-label="Help and glossary"><div class="lg-box"><div class="lg-head"><h2>Help</h2><div class="lg-seg" role="tablist" aria-label="Help sections"><button role="tab" data-p="start">Quick start</button><button role="tab" data-p="glossary">Glossary</button></div><span class="sp"></span><button class="lg-x" data-x aria-label="Close">✕</button></div><div class="lg-body" id="lghb"></div></div></div>`);
+  const sh=document.getElementById('lghelp'),hb=document.getElementById('lghb');let P='start',CAT=[],Q='';
+  const start=()=>`<div class="lg-qs">${cfg.QS.map(([ic,t,steps,btns])=>`<div class="lg-qc"><h3><span class="ic">${ic}</span>${E(t)}</h3><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${btns&&btns.length?`<div class="rw">${btns.map(([l,a],i)=>`<button class="${i?'':'pri'}" data-ga="${E(a)}">${E(l)}</button>`).join('')}</div>`:''}</div>`).join('')}<div class="lg-qc"><h3><span class="ic">${cfg.icon('spark')}</span>Handy extras</h3><ul>${cfg.QX.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join('')}</ul><div class="rw"><button data-p="glossary">Open the glossary</button></div></div></div>`;
+  const gloss=()=>`<div class="lg-gtools"><input id="lgq" type="search" placeholder="Search terms…" value="${E(Q)}" aria-label="Search the glossary" spellcheck="false"><div class="lg-cats">${Object.entries(cfg.GC).map(([k,[l]])=>`<button data-gc="${k}" aria-pressed="${CAT.includes(k)}">${E(l)}</button>`).join('')}</div></div><div id="lgl"></div>`;
+  function list(open){const q=Q.toLowerCase().trim(),L=cfg.GLOSS.filter(([t,c,s,l])=>(!CAT.length||CAT.includes(c))&&(!q||(t+' '+s+' '+l).toLowerCase().includes(q)));const el=document.getElementById('lgl');
+    el.innerHTML=L.length?L.map(([t,c,s,l,g])=>{const[cl,col]=cfg.GC[c];const gl=g&&cfg.goLabel(g);return`<details class="lg-term${open===t?' hit':''}" style="--tc:var(--${col})"${open===t||(q&&L.length<=3)?' open':''}><summary><b>${E(t)}</b><small>${E(s)}</small><span class="lg-tag">${E(cl)}</span></summary><div class="d"><p>${E(s)} ${E(l)}</p>${gl?`<button data-ga="${E(g)}">${E(gl)}</button>`:''}</div></details>`}).join(''):`<div class="lg-empty">No terms match “${E(Q)}”.</div>`;
+    if(open){const h=el.querySelector('.hit');if(h)h.scrollIntoView({block:'center'})}}
+  function draw(open){sh.querySelectorAll('.lg-seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===P));hb.innerHTML=P==='start'?start():gloss();if(P==='glossary')list(open)}
+  function open(p,term,cats){P=p||P;if(cats){CAT=cats;Q=''}if(term){Q='';CAT=[]}draw(term);sh.classList.add('on');setTimeout(()=>{const i=document.getElementById('lgq');if(i&&!term&&matchMedia('(pointer:fine)').matches)i.focus()},40)}
+  const close=()=>sh.classList.remove('on');
+  sh.addEventListener('click',e=>{const t=e.target;let c;
+    if(t===sh||t.closest('[data-x]')){close();return}
+    if(c=t.closest('[data-p]')){P=c.dataset.p;draw();return}
+    if(c=t.closest('[data-gc]')){const k=c.dataset.gc;CAT=CAT.includes(k)?CAT.filter(x=>x!==k):[...CAT,k];c.setAttribute('aria-pressed',CAT.includes(k));list();return}
+    if(c=t.closest('[data-ga]')){close();cfg.act(c.dataset.ga)}});
+  sh.addEventListener('input',e=>{if(e.target.id==='lgq'){Q=e.target.value;list()}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on')){e.stopPropagation();close()}},true);
+  if(location.hash==='#glossary')setTimeout(()=>open('glossary'),50);
+  addEventListener('hashchange',()=>{if(location.hash==='#glossary')open('glossary')});
+  return{open,close,items:q=>{const it=[['Help','Quick start guide',()=>open('start')],['Help','Glossary',()=>open('glossary')]];if(q&&q.trim())for(const[t,,s]of cfg.GLOSS)it.push(['Glossary',t,()=>open('glossary',t),s]);return it}}}
+
+/* ===== Liquid Glass layer: welcome, help & glossary, field-tool links ===== */
+document.body.insertAdjacentHTML('afterbegin','<div class="lg-amb" aria-hidden="true"></div>');
+Object.assign(IC,{help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><path d="M12 17.2v.1"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'});
+welcome=function(){return`<div class="welcome view"><div class="big">FGT</div><h1>FortiGate Health</h1><p class="lead">Point it at your PuTTY session log and run your checks. Every command is analysed the moment its output lands: health, interfaces, SD-WAN, BGP, IPsec, HA, sniffer and debug flow.</p>
+ <div class="lg-ways">
+  <button class="lg-way rec" data-act="watch" style="--c:var(--accent)"><span class="ic">${ico('eye')}</span><em>Live</em><b>Watch a PuTTY log</b><span>Follows the log file while you type. Results appear as each command finishes. Chrome or Edge.</span><span class="go">Watch log ›</span></button>
+  <button class="lg-way" data-act="open" style="--c:var(--indigo)"><span class="ic">${ico('folder')}</span><b>Open a saved log</b><span>Analyse a .log or .txt file from an earlier session in one go.</span><span class="go">Open file ›</span></button>
+  <button class="lg-way" data-act="paste" style="--c:var(--violet)"><span class="ic">${ico('clip')}</span><b>Paste output</b><span>Copied from the console or a ticket? Paste it with the prompt lines.</span><span class="go">Paste ›</span></button>
+  <button class="lg-way" data-act="sample" style="--c:var(--green)"><span class="ic">${ico('doc')}</span><b>Try the sample</b><span>A full session with real-looking faults, to see what the tool finds.</span><span class="go">Load sample ›</span></button>
+ </div>
+ <div class="lg-sub"><h2>Set up live watching in PuTTY</h2><span>Once per PC, about a minute</span></div>
+ <div class="wsteps"><div><em>1</em><b>Log PuTTY to a file</b>Session → Logging → Printable output, and tick “Flush log file frequently”.</div><div><em>2</em><b>Watch the file</b>Click Watch log and pick it. Chrome or Edge, from the downloaded copy or the GitHub Pages link.</div><div><em>3</em><b>Run your checks</b>Paste the command pack from Setup, or build debug and sniffer commands in the builder.</div></div>
+ <div class="lg-sub"><h2>What it reads</h2><span>Anything else is still scanned for error lines</span></div>
+ <div class="lg-reads">${AREAS.filter(([a])=>a!=='misc').map(([,t])=>`<span>${t}</span>`).join('')}</div>
+ <div class="lg-tips"><button data-act="sim">${ico('play')} Simulate a live session</button><button data-lgv="setup">${ico('setup')} Setup &amp; command pack</button><button data-lgh="start">${ico('help')} Quick start</button><button data-lgh="glossary">${ico('book')} Glossary</button></div>
+ <p class="note">Press <kbd>${MOD}</kbd> <kbd>K</kbd> any time to search findings, jump to a section or copy a command.</p></div>`};
+const GC={sys:['System & health','red'],net:['Interfaces & routing','blue'],wan:['SD-WAN & VPN','violet'],ha:['HA & sessions','amber'],dbg:['Debug & capture','green'],tool:['This tool','slate']};
+const GLOSS=[
+['Health score','tool','The 0–100 ring on the Overview.','Starts at 100 and drops for each critical issue and warning found in what has been read so far. It only scores sections you ran, so run the full command pack before trusting a high score.','overview'],
+['Conserve mode','sys','FortiOS protecting itself because memory is running out.','It enters at the red memory threshold (88% by default on current FortiOS) and leaves at green (82%). While in it, the unit can stop proxy-based inspection or refuse new sessions depending on settings. Check which processes hold the memory.','res'],
+['Top processes','sys','Which daemons are using CPU and memory right now.','From diagnose sys top. Common heavy hitters are ipsengine (IPS), wad (proxy inspection), miglogd (logging) and cw_acd (wireless). One process pinned near 99% for minutes is a lead worth following.','res'],
+['Crash log','sys','A record of processes that crashed and restarted.','diagnose debug crashlog read. A single old entry is normal; the same daemon crashing repeatedly around the time of the incident is not.','system'],
+['NTP sync','sys','Time synchronisation.','Wrong time breaks log correlation, certificate checks, FortiGuard and any rule with a schedule. The tool warns when the unit is not synchronised.','system'],
+['FortiGuard','sys','Fortinet\'s update and rating service.','Delivers AV and IPS signatures and answers web filter rating queries. If rating servers are unreachable, web filtering can block or allow traffic unexpectedly depending on settings.','svc'],
+['NIC errors / CRC','net','Frames damaged on the wire or dropped by the port.','Rising CRC or input errors usually mean a bad cable, a dirty fibre, a faulty optic or a duplex mismatch. Compare two readings a minute apart: counters that keep rising matter, old totals may not.','if'],
+['Optical power (DDM)','net','Light levels on a fibre transceiver, in dBm.','Receive power below the optic\'s low alarm points to dirty connectors, a damaged fibre or a failing optic on the far end. From get system interface transceiver.','if'],
+['Routing table','net','Every network the FortiGate knows and where it sends each one.','The best route wins by longest prefix, then administrative distance, then priority. With VDOMs, check the routing table inside the right VDOM.','rt'],
+['BGP states','net','Idle, Connect, Active, OpenSent, OpenConfirm, Established.','Only Established is up. A neighbour stuck in Active is trying and failing to open TCP 179; one bouncing between Idle and Active often has a wrong neighbour IP, AS number, password or update source.','bgp'],
+['Prefixes received / advertised','net','How many routes a BGP neighbour sent and how many were sent back.','Established with 0 received usually means a route-map or prefix-list filter, or nothing to advertise on the far side.','bgp'],
+['OSPF neighbour states','net','Down, Init, 2-Way, ExStart, Exchange, Loading, Full.','Full is good (2-Way is normal between two DROTHERs). Stuck in ExStart or Exchange is the classic MTU mismatch.','igp'],
+['BFD','net','Bidirectional Forwarding Detection: sub-second link failure detection.','Tells BGP or OSPF that a neighbour is gone far faster than routing timers would. BFD down with the link still up points at the path in between.','igp'],
+['ARP','net','Maps IP addresses to MAC addresses on each interface.','An incomplete entry means the FortiGate asked and nobody answered: wrong VLAN, the host is down, or a cabling problem.','arp'],
+['SD-WAN member','wan','An interface or tunnel that belongs to an SD-WAN zone.','Traffic is steered across members by SD-WAN rules. A member marked dead by its health check stops carrying traffic for rules that use that check.','sdwan'],
+['Performance SLA / health check','wan','Probes that measure latency, jitter and loss to a server over each member.','Ping, HTTP or DNS probes. If the probe target itself is down or blocks probes, every member looks dead even though the links are fine.','sdwan'],
+['SD-WAN rule','wan','Decides which member carries which traffic.','Matched top-down, like firewall policies. Policy routes are checked before SD-WAN rules, so a stray policy route can override them.','sdwan'],
+['Link monitor','wan','The older probe outside SD-WAN that removes routes when a link fails.','Used with static routes and non-SD-WAN designs. A failing monitor can silently pull a default route.','sdwan'],
+['Policy route','wan','A rule that forwards matching traffic regardless of the routing table.','Evaluated before SD-WAN rules and the routing table. Great for exceptions, confusing when forgotten.','sdwan'],
+['Phase 1 / Phase 2','wan','IKE negotiation (Phase 1) and the data tunnels it builds (Phase 2).','Phase 1 up with Phase 2 down usually means selector or PFS mismatches; Phase 1 down usually means proposals, PSK, IDs or reachability on UDP 500/4500.','vpn'],
+['ADVPN shortcut','wan','A direct spoke-to-spoke tunnel built on demand through the hub.','The hub tells spokes about each other when traffic flows between them. If shortcuts never form, traffic still works through the hub, only slower.','vpn'],
+['Dial-up hub','wan','A hub that accepts tunnels from spokes with changing IPs.','Each connected spoke appears as its own child tunnel instance, such as HUB1_0, HUB1_1.','vpn'],
+['FGCP','ha','FortiGate Clustering Protocol: Fortinet\'s high availability.','Active-passive or active-active pairs that share configuration and sessions over heartbeat links.','ha'],
+['HA checksum','ha','A hash of the configuration compared between cluster members.','Different checksums mean the members are out of sync. diagnose sys ha checksum cluster shows which part differs.','ha'],
+['Heartbeat interface','ha','The link the cluster members use to talk to each other.','If all heartbeats fail, both units may become primary (split brain). Use two heartbeat links on separate paths.','ha'],
+['Session table','ha','Every connection the FortiGate is tracking right now.','diagnose sys session stat gives totals and the setup rate. A sudden jump in sessions or SYN-only sessions points at a scan, a flood or a loop.','sess'],
+['NPU offload','ha','Hardware acceleration that moves sessions off the CPU.','Offloaded packets skip the CPU, so the sniffer and debug flow may not see them. Turn off auto-asic-offload on the policy while you troubleshoot, then turn it back on.','sess'],
+['Packet sniffer','dbg','Captures packets on an interface: diagnose sniffer packet.','Verbosity 4 shows the interface each packet uses, which proves whether traffic arrives and leaves. Use the Command builder to get the filter right.','pkt'],
+['Debug flow','dbg','Traces how FortiOS handles a packet: policy, route, NAT.','Lines such as "Denied by forward policy check" or "reverse path check fail" give the exact reason a packet is dropped. Always set a filter and a count, then stop the debug.','flow'],
+['IKE debug','dbg','Shows every step of a VPN negotiation.','diagnose debug application ike -1 with a filter on the peer IP. Capture one full attempt, then stop it.','vpn'],
+['VDOM','dbg','A virtual firewall inside one FortiGate, with its own routes and policies.','Run system commands in config global and routing, SD-WAN and VPN commands inside config vdom → edit <name>. The tool tracks which VDOM each command ran in.'],
+['Watch log','tool','Follows a PuTTY log file live.','Uses the browser\'s file access (Chrome or Edge) to re-read the file as PuTTY writes to it. Nothing is uploaded.'],
+['Simulate','tool','Replays the sample as if it were a live session.','Good for showing a colleague how live mode behaves without a FortiGate.'],
+['Before & after','tool','Compares the current state with a saved baseline.','Save a baseline before a change window, run the same commands afterwards, and the differences are listed.','compare'],
+['Report','tool','A ticket-ready summary you can copy or print to PDF.','Includes the health score, root causes, issues and next commands.','report'],
+['Thresholds','tool','Your own warning and critical limits for CPU, memory, loss and latency.','Saved in this browser. Changed thresholds are marked in the sidebar.','settings'],
+['Playbooks','tool','Step-by-step checks for common symptoms.','Each step ticks itself off when the matching command output is seen.','playbooks'],
+['Scenario planner','tool','Plans multi-device checks for ADVPN hub and spoke cases.','Generates the commands to run on each hub and spoke and what good looks like.','scenario'],
+['Inspector','tool','The side panel that opens when you click a finding.','Shows the evidence lines from the log, why it matters and the next command to run.'],
+['Redact','tool','Masks public IPs, MACs, serials and hostnames for screen sharing.','The eye button in the toolbar. Turn it off to see real values again.']];
+const NAMES={overview:'Overview',compare:'Before & after',report:'Report',settings:'Thresholds',playbooks:'Playbooks',scenario:'Scenario planner',setup:'Setup & command pack',builder:'Command builder'};
+const HELP=LGHelp({GC,GLOSS,icon:k=>ico(k),
+ QS:[[ico('eye'),'Watch a live session',['In PuTTY: <b>Session → Logging → Printable output</b>, tick <b>Flush log file frequently</b>.','Here: <b>Watch log</b> and pick that file (Chrome or Edge).','Run the <b>command pack</b> from Setup, or your own commands.','Each section fills in as its output lands; the ring shows overall health.'],[['Watch log','act:watch'],['Setup & pack','setup']]],
+  [ico('folder'),'Analyse saved output',['<b>Open</b> a .log or .txt file, or <b>Paste</b> CLI output with the prompt lines.','Start on <b>Overview</b>: likely root cause first, then issues by severity.','Click an issue for evidence lines, why it matters and the next command.','Use <b>Report</b> for ticket text or a PDF.'],[['Open a file','act:open'],['Load the sample','act:sample']]],
+  [ico('builder'),'Capture a problem',['Open the <b>Command builder</b> and fill in source, destination and port.','Copy the start block into PuTTY, reproduce the problem, run the stop block.','Sniffer and debug flow results land in their own sections.','Save a <b>baseline</b> before a change and compare afterwards in <b>Before &amp; after</b>.'],[['Command builder','builder'],['Before & after','compare']]]],
+ QX:[['Search','<b>⌘K</b> or <b>Ctrl K</b> finds findings, sections and commands.'],['Redact','the eye button masks public IPs, MACs, serials and hostnames.'],['Playbooks','guided checks for common symptoms that tick themselves off.'],['Trends','how values changed across repeated commands.'],['Offline','download index.html; your log never leaves this device.']],
+ goLabel:g=>{const a=AREAS.find(x=>x[0]===g);return g.startsWith('act:')?null:'Open '+(a?a[1]:NAMES[g]||g)},
+ act:g=>{if(g.startsWith('act:'))ACT[g.slice(4)]();else show(g)}});
+$('theme').insertAdjacentHTML('beforebegin',`<button class="ghost" id="helpbtn" title="Quick start and glossary" aria-label="Help">${ico('help')}</button>`);
+$('helpbtn').onclick=()=>HELP.open();
+document.addEventListener('click',e=>{const h=e.target.closest('[data-lgh]'),v=e.target.closest('[data-lgv]');if(h)HELP.open(h.dataset.lgh);if(v)show(v.dataset.lgv)});
+const renderSide0=renderSide;renderSide=function(st,changed){renderSide0(st,changed);const s=$('side'),w=s.querySelector('a.nav');
+  if(w)w.insertAdjacentHTML('afterend',`<a class="nav" href="https://realcyberjay-crypto.github.io/IP_Toolkit/" target="_blank" rel="noopener" title="IP Toolkit: lookup, route check, subnet, IOC and global ping">${ico('globe')}<span class="n">IP Toolkit</span><span class="small mute">↗</span></a>`);
+  const h6=[...s.querySelectorAll('h6')].find(h=>h.textContent==='Field tools');if(h6)h6.insertAdjacentHTML('beforebegin',`<h6>Help</h6><button class="nav" data-lgh="start">${ico('help')}<span class="n">Quick start</span></button><button class="nav" data-lgh="glossary">${ico('book')}<span class="n">Glossary</span></button>`)};
+const pi2=palItems;palItems=function(){const it=pi2();for(const[g,t,run,k]of HELP.items($('palq').value))it.push({g,t,ic:g==='Help'&&t==='Quick start guide'?'help':'book',k:k||'',run});return it};
 
 render();
 
