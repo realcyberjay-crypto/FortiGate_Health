@@ -87,6 +87,41 @@ h1{font:700 30px/1.15 var(--disp);letter-spacing:-.025em;margin:0}h2{font:600 17
 .rtc{display:inline-block;min-width:22px;text-align:center;font:700 11px var(--mono);padding:2px 6px;border-radius:6px;background:var(--gl3,rgba(127,127,127,.12))}
 .rt-C{color:var(--green)}.rt-S{color:var(--amber)}.rt-B{color:var(--violet,var(--accent))}.rt-O{color:var(--accent)}
 .rtt tr.ecmp td{color:var(--mute)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes nin{from{opacity:0;transform:translateY(6px)}}@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}}@keyframes flow{to{stroke-dashoffset:-48}}
+.enter .rtmap .dr,.enter .vdmap .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s var(--ease) forwards}
+.enter .rtmap .nd,.enter .vdmap .nd{animation:nin .5s var(--ease) both;animation-delay:calc(var(--i,0)*22ms + .12s)}
+.enter>.card,.enter>.list,.enter>.ahead,.enter .ift,.enter .port{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*24ms)}
+.flw{stroke:#fff!important;stroke-dasharray:.1 30;stroke-linecap:round;stroke-width:4.5px;stroke-opacity:.9;animation:flow 1.8s linear infinite;pointer-events:none}.flw.hot{animation-duration:1s}
+.rtmap .rtx{cursor:pointer}.rtmap .rtx:hover rect{fill-opacity:.28}.rtmap .rn{transition:opacity .2s}.rtmap .rn:hover{opacity:.85}
+.vdwrap{padding:14px 10px 12px}.vdmap{display:block;width:100%;min-width:720px;height:auto;margin:0 auto;font:12.5px var(--sans)}
+.vdmap text{fill:var(--ink)}.vdmap .vt{font-size:15px}.vdmap .vs{fill:var(--mute);font-size:11px}.vdmap .vs.wrn{fill:var(--amber)}.vdmap .vi{font:11.5px var(--mono);fill:var(--ink2)}.vdmap .vi.off{fill:var(--faint)}.vdmap .vl{font:600 11.5px var(--mono)}.vdmap .vnw{fill:#fff;font-size:15px}.vdmap .vnw2{fill:#fff;opacity:.8;font-size:11px}
+.vtr{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.vtr li{position:relative;padding:9px 12px 9px 40px;border-radius:14px;background:var(--gl3);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;animation:nin .4s var(--ease) both;animation-delay:calc(var(--i)*80ms)}
+.vtr li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:9px;width:19px;height:19px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px/19px var(--sans);text-align:center}
+.vtr li.hop{background:color-mix(in srgb,var(--violet) 9%,transparent)}.vtr li.hop::before{background:var(--violet)}.vtr li.good::before{background:var(--green)}.vtr li.bad::before{background:var(--red)}.vtr li.wrn::before{background:var(--amber)}.vtr li.good{color:var(--green)}.vtr li.bad{color:var(--red)}
+.ifc{padding:18px}.ports{display:flex;flex-wrap:wrap;gap:9px}
+.port{position:relative;width:66px;height:64px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 7px;background:var(--gl3);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 0 var(--v),0 1px 2px rgba(0,0,0,.05);transition:transform .2s var(--ease),box-shadow .2s}
+.port:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 0 var(--v),0 8px 20px rgba(0,0,0,.1)}
+.port i{position:absolute;top:9px;left:50%;width:24px;height:15px;transform:translateX(-50%);border-radius:3px 3px 6px 6px;background:var(--panel3);clip-path:polygon(0 0,100% 0,100% 70%,78% 70%,78% 100%,22% 100%,22% 70%,0 70%)}
+.port.s-up i{background:var(--green);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--green) 70%,transparent))}.port.s-dn i{background:var(--red)}.port.s-adm{opacity:.5}
+.port b{font:700 13px var(--mono);line-height:1}.port small{color:var(--mute);font-size:10px;margin-top:2px}
+.port em{position:absolute;top:-7px;right:-5px;font:700 9px var(--sans);font-style:normal;background:var(--indigo);color:#fff;border-radius:6px;padding:1px 5px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:12px;color:var(--mute)}.pleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--panel3)}.pleg .s-up i{background:var(--green)}.pleg .s-dn i{background:var(--red)}
+.iftree{columns:3 290px;column-gap:14px;margin:0 0 4px}.iftree>.ift{break-inside:avoid;margin:0 0 14px;display:block}
+.ift{position:relative;overflow:hidden;border-radius:20px;padding:14px 16px 14px 20px;background-color:var(--gl);background-image:var(--sheen);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);box-shadow:var(--edge),var(--lift);transition:box-shadow .2s,transform .2s var(--ease)}
+.ift:hover{box-shadow:var(--edge),var(--lift2);transform:translateY(-1px)}.ift::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--v,var(--slate))}
+.ifh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.ifh b{font:700 14px var(--mono)}.ifh .pill{--c:var(--slate)}
+.vtag{font-size:11px;font-weight:600;color:var(--v);background:color-mix(in srgb,var(--v) 14%,transparent);border-radius:8px;padding:1px 8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--panel3);flex:none}.dot.s-up{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}.dot.s-dn{background:var(--red)}
+.ifm{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}.ifm span{font:600 11px var(--mono);padding:2px 7px;border-radius:7px;background:var(--panel2)}.ifm .s-up{color:var(--green)}.ifm .s-dn{color:var(--red)}.ifm .s-adm{color:var(--faint)}
+.vcs{display:flex;flex-wrap:wrap;gap:6px}.vc{display:inline-flex;flex-direction:column;gap:1px;padding:5px 9px;border-radius:11px;background:color-mix(in srgb,var(--v) 9%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--v) 30%,transparent)}
+.vc b{font:600 12px var(--mono);display:flex;gap:6px;align-items:center}.vc u{text-decoration:none;font:700 10px var(--sans);color:#fff;background:var(--v);border-radius:5px;padding:1px 5px}.vc small{font:11px var(--mono);color:var(--mute)}.vc.adm{opacity:.45}
+.arp .nbs{display:flex;flex-direction:column;gap:6px}.nb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:12px;background:var(--gl3);box-shadow:inset 0 0 0 1px var(--line2)}
+.nb b{font:700 13px var(--mono);min-width:112px}.nb code{font-size:11.5px;color:var(--mute);background:none;padding:0}.vend{font-size:11px;padding:1px 7px;border-radius:7px;background:var(--panel2);color:var(--ink2)}
+.rb{font-size:11px;font-weight:600;padding:1px 8px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.dfold>summary{cursor:pointer;font-weight:600;color:var(--ink2)}.dfold[open]>summary{margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.flw{display:none}}
+
 .evt td{vertical-align:top}.evt .mono{font-family:var(--mono);font-size:12px;white-space:nowrap}.evc{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .evd{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 12px}.evd del{color:var(--red)}.evd ins{color:var(--green);text-decoration:none}.evt .bad{color:var(--red)}.evt .good{color:var(--green)}
 .vdmap{display:block;max-width:none}#vdf select{min-width:120px}.trres{padding:6px 2px;line-height:1.6}.trres .good{color:var(--green)}.trres .bad,.trres.bad{color:var(--red)}.trres .wrn{color:var(--amber)}
@@ -387,17 +422,17 @@ textarea{border-radius:16px}
 /* ================= FortiGate live log analyzer: parsers ================= */
 const SEV={ok:0,info:1,warn:2,crit:3};
 const IPRX='(\\d{1,3}(?:\\.\\d{1,3}){3})';
-function cleanText(t){return t.replace(/\r\n?/g,'\n').replace(/\x1b\[[0-9;?]*[A-Za-z]/g,'').replace(/[^\n]\x08/g,'').replace(/\x08/g,'')
+function cleanText(t){t=t.replace(/\r\n?/g,'\n').replace(/\x07/g,'').replace(/\x1b\[[0-9;?]*[A-Za-z]/g,'');for(let p='';p!==t;){p=t;t=t.replace(/[^\n\x08]\x08/g,'')}return t.replace(/\x08/g,'')
   .replace(/^.*--More--\s*/gm,m=>m.replace(/--More--\s*/,'')).replace(/\u0000/g,'')}
 const TH_DEF={cpuW:75,cpuC:90,memW:82,memC:88,lossW:1,lossC:5,latW:150,jitW:30,synW:1000,sesW:0};const TH={...TH_DEF};
 const PROMPT=/^([A-Za-z0-9_.\-]{1,40})(?: \(([A-Za-z0-9_.\-]+)\))? ([#$]) ?(.*)$/;
 const HDR=/^Output of (.+?)(?: in VDOM '([^']+)')?:\s*$/;
-function splitBlocks(text){const L=cleanText(text).split('\n'),B=[];let cur=null,host='',vd='';
+function splitBlocks(text){const L=cleanText(text).split('\n'),B=[];let cur=null,host='',vd='',depth=0;
   const start=(cmd,vdom,i)=>{if(cur)cur.done=true;cur={host,vdom:vdom==='global'||vdom==='vdom'?'':vdom,ctx:vdom||'',cmd:cmd.trim(),lines:[],line:i,done:false};B.push(cur)};
   for(let i=0;i<L.length;i++){const ln=L[i];let m=ln.match(HDR);
     if(m){start(m[1],m[2]||vd,i);const nx=(L[i+1]||'').trim();if(nx===m[1].trim())i++;continue}
     m=ln.match(PROMPT);
-    if(m&&!/^\s/.test(ln)&&!/^(Seq|Health|Service|Members|vd|name|Output)\b/.test(m[1])){host=m[1];vd=m[2]||'';let cmd=m[4].trim();for(let mm;(mm=cmd.match(PROMPT))&&mm[1]===host;)cmd=mm[4].trim();if(/^(id=\d+ trace_id|ike \d+[:\s]|BGP[:\s]|\d{4}-\d\d-\d\d \d|\d+\.\d{6} )/.test(cmd))cmd='';
+    if(m&&!/^\s/.test(ln)&&!/^(Seq|Health|Service|Members|vd|name|Output)\b/.test(m[1])){host=m[1];if(!depth)vd=m[2]||'';let cmd=m[4].trim();if(/^#/.test(cmd))cmd='';{const cl=cmd.toLowerCase();if(/^conf\w*\s+(?!vdom\s*$|global\s*$)\S/.test(cl))depth++;else if(/^(end|abort)\s*$/.test(cl)&&depth)depth--}for(let mm;(mm=cmd.match(PROMPT))&&mm[1]===host;)cmd=mm[4].trim();if(/^(id=\d+ trace_id|ike \d+[:\s]|BGP[:\s]|\d{4}-\d\d-\d\d \d|\d+\.\d{6} )/.test(cmd))cmd='';
       if(cmd){if(cur&&!cur.done&&cur.cmd.trim()===cmd&&!cur.lines.some(x=>x.trim()))continue;start(cmd,vd,i)}else if(cur){cur.done=true;cur=null}continue}
     if(cur)cur.lines.push(ln)}
   for(const b of B)b.host=b.host||host;
@@ -987,6 +1022,7 @@ function analyse(text){const{blocks,host}=splitBlocks(text);const st={host,block
   for(const b of st.blocks)if((b.kind==='sniff'||b.kind==='dbg')&&!b.res){const a=b.kind==='sniff'?'pkt':/ike/.test(b.cmd)?'vpn':/bgp/.test(b.cmd)?'bgp':'flow';b.res={area:a,f:st.areas[a].f.length?st.areas[a].f:[F('info','Debug/sniffer command: results appear in the '+a+' card as output arrives.')]}}
   const LG=scanLogs(text);if(LG){const E=st.areas.evt;E.cmds.push({cmd:'logs'});E.f.push(...LG.f);Object.assign(E.data,{cfg:LG.cfg,ev:LG.ev,sla:LG.sla,traffic:LG.traffic,nlogs:LG.n});
     for(const[a,x]of LG.cross){const A2=st.areas[a];A2.f.push({...x,msg:'[Logs] '+x.msg});if(!A2.cmds.length)A2.cmds.push({cmd:'logs'})}}
+  {const A=st.areas.if,adm=new Set(Object.values(A.data.ifcfg||{}).filter(i=>i.status==='down').map(i=>i.name));if(adm.size){A.f=A.f.filter(f=>{const m=f.msg.match(/^(\S+) is DOWN/);return!(m&&adm.has(m[1]))});const ok=A.f.find(f=>/physical ports up\.$/.test(f.msg));if(ok){const n=(A.data.ifs||[]).filter(i=>i.status!=='up'&&adm.has(i.name)).length;if(n)ok.msg=ok.msg.replace(/\.$/,`; ${n} of the rest are shut down on purpose.`)}}}
   vdomAnalyse(st);
   correlate(st);
   for(const[a]of AREAS){const A=st.areas[a];A.f.sort((x,y)=>SEV[y.sev]-SEV[x.sev]);A.sev=A.cmds.length?A.f.reduce((m,f)=>Math.max(m,SEV[f.sev]),0):-1;A.missing=NEED[a].filter(k=>!st.seen.has(k)&&k!=='nic'&&!(k==='ifphys'&&st.seen.has('ifq')))}
@@ -1260,45 +1296,124 @@ const LBHELP=()=>`<div class="kv">${Object.entries(HASH).map(([k,v])=>`<span>${e
   return h+`<div class="small" style="font-weight:700;margin-top:12px">IKE gateways</div><div class="tw"><table class="t"><tr><th>Gateway</th><th>Over</th><th>Peer</th><th>Up for</th><th>Phase 1 est / tries</th><th>Rekeys vs expected</th><th>Phase 2 SAs</th></tr>${G.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.ifn)}</td><td>${esc(g.peer)}</td><td>${g.age!=null?fmtUp(g.age/3600):'—'}</td><td class="${g.ikeTry>g.ikeEstTot?'wrn':''}">${g.ikeEstTot??'—'} / ${g.ikeTry??'—'}</td><td class="${g.flappy?'wrn':''}">${g.ikeEstTot??'—'} / ~${g.expect??'—'}</td><td class="${g.ipsUp===0?'bad':''}">${g.ipsUp??'—'}</td></tr>`).join('')}</table></div><div class="small mute">Expected rekeys = time up ÷ phase-1 lifetime. Far more means the tunnel keeps dropping and renegotiating.</div>`}}
 /* ---------- VDOM topology & cross-VDOM trace ---------- */
 const VDV={ip:'',from:''};let VDM=null;
-function vdMap(st,M){const V=M.vds.length?M.vds:[...new Set(M.links.flatMap(l=>[l.a.vdom,l.b.vdom]))];if(!V.length)return'';const ifc=st.areas.if.data.ifcfg||{};
-  const linkIf=new Set(M.links.flatMap(l=>[l.a.name,l.b.name]));const W=240;
-  const box=V.map(v=>{const its=Object.values(ifc).filter(i=>i.vdom===v&&!linkIf.has(i.name)&&i.type!=='vdom-link'&&!/^npu\d+_vlink[01]$/.test(i.name));return{v,its,h:46+Math.min(its.length,7)*17+(its.length>7?17:0)}});
-  const n=box.length,cx=n<=2?0:Math.max(260,n*70),cy=n<=2?0:Math.max(170,n*45);
-  box.forEach((b,i)=>{if(n===1){b.x=40;b.y=30}else if(n===2){b.x=40+i*460;b.y=30}else{const a=-Math.PI/2+i*2*Math.PI/n;b.x=cx+Math.cos(a)*cx*0.85+40;b.y=cy+Math.sin(a)*cy*0.85+30}});
-  const Wd=Math.max(...box.map(b=>b.x+W))+40,Ht=Math.max(...box.map(b=>b.y+b.h))+40;const pos={};for(const b of box)pos[b.v]=b;
-  let s=`<svg class="vdmap" viewBox="0 0 ${Wd} ${Ht}" width="${Wd}" role="img" aria-label="VDOM topology">`;const cnt={};
-  for(const l of M.real){const A=pos[l.a.vdom],B=pos[l.b.vdom];if(!A||!B)continue;const k=[l.a.vdom,l.b.vdom].sort().join('|'),j=cnt[k]=(cnt[k]||0)+1;
-    const x1=A.x+W/2,y1=A.y+A.h/2,x2=B.x+W/2,y2=B.y+B.h/2,mx=(x1+x2)/2,my=(y1+y2)/2+(j-1)*30;const dn=l.a.status==='down'||l.b.status==='down';
-    s+=`<path d="M${x1} ${y1} Q${mx} ${my+(j-1)*20} ${x2} ${y2}" fill="none" stroke="var(--${dn?'red':'violet'})" stroke-width="2.5"${dn?' stroke-dasharray="6 5"':''}/>`;
-    const lab=`${l.a.name} ↔ ${l.b.name}`,ip=[l.a.ip,l.b.ip].filter(x=>x&&!/^0\.0\.0\.0/.test(x)).map(x=>x.split(/\s+/)[0]).join(' ↔ ');const tw=Math.max(lab.length,ip.length)*7+18;
-    s+=`<g data-vdl="${esc(l.a.name)}"><rect x="${mx-tw/2}" y="${my-16}" width="${tw}" height="${ip?34:20}" rx="7" fill="var(--panel)" stroke="var(--violet)"/><text x="${mx}" y="${my-2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">${esc(lab)}</text>${ip?`<text x="${mx}" y="${my+12}" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--mute)">${esc(ip)}</text>`:''}</g>`}
-  for(const b of box){const rt=((st.areas.rt.data.vd||{})[b.v]||{}).routes;s+=`<g><rect x="${b.x}" y="${b.y}" width="${W}" height="${b.h}" rx="12" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/><text x="${b.x+14}" y="${b.y+22}" font-size="14" font-weight="700" fill="var(--ink)">VDOM ${esc(b.v)}</text><text x="${b.x+W-12}" y="${b.y+22}" text-anchor="end" font-size="10" fill="var(--mute)">${rt?rt.length.toLocaleString()+' routes':'no routing table'}</text>`;
-    b.its.slice(0,7).forEach((i,k)=>{s+=`<text x="${b.x+14}" y="${b.y+42+k*17}" font-size="11" font-family="var(--mono)" fill="var(--${i.status==='down'?'red':'ink2'})">${esc(i.name)}${i.ip&&!/^0\.0\.0\.0/.test(i.ip)?' '+esc(i.ip.split(/\s+/)[0]):''}</text>`});
-    if(b.its.length>7)s+=`<text x="${b.x+14}" y="${b.y+42+7*17}" font-size="11" fill="var(--mute)">+${b.its.length-7} more</text>`;s+='</g>'}
-  return s+'</svg>'}
-function vdTrace(st,q,from){q=(q||'').trim();if(!q)return'';const m=q.match(new RegExp('^'+IPRX+'$'));if(!m)return'<div class="small bad">Enter an IPv4 address, e.g. 10.1.2.3.</div>';const ip=m[1];
+/* ---------- VDOM topology v2: layered (Internet → upstream VDOM → downstream), ports, flow, trace highlight ---------- */
+const VPAL=['accent','violet','green','amber','indigo','red','blue','slate'];
+function vdColors(st){const s=new Set();for(const i of Object.values(st.areas.if.data.ifcfg||{}))if(i.vdom)s.add(i.vdom);for(const v of st.vdoms||[])s.add(v);const L=[...s].sort((a,b)=>a==='root'?-1:b==='root'?1:a.localeCompare(b,undefined,{numeric:true}));const m={};L.forEach((v,i)=>m[v]=VPAL[i%VPAL.length]);return m}
+const ip0=s=>(s||'').split(/\s+/)[0];
+const cidr=s=>{const[a,m]=(s||'').trim().split(/\s+/);if(!a||a==='0.0.0.0')return'';if(!m)return a;if(/^\d+$/.test(m))return`${a}/${m}`;const n=m.split('.').reduce((x,o)=>x+(+o).toString(2).split('1').length-1,0);return`${a}/${n}`};
+const AUTO_IF=n=>/^(naf|l2t|ssl)\./.test(n);
+function vdModel(st,M){const RT=st.areas.rt.data,ifc=st.areas.if.data.ifcfg||{};
+  const V=[...new Set([...(M.vds||[]),...M.real.flatMap(l=>[l.a.vdom,l.b.vdom])])].filter(Boolean);const end={};for(const l of M.real){end[l.a.name]=l;end[l.b.name]=l}
+  const info={};for(const v of V){const R=RT.vd?((RT.vd[v]||{}).routes):null;const def=(R||[]).filter(r=>r.p===0);const defIf=[...new Set(def.map(r=>r.ifn).filter(Boolean))];
+    const links=M.real.filter(l=>l.a.vdom===v||l.b.vdom===v);const up=[...new Set(defIf.filter(n=>end[n]).map(n=>{const l=end[n];return l.a.name===n?l.b.vdom:l.a.vdom}))];
+    const its=Object.values(ifc).filter(i=>i.vdom===v&&!end[i.name]&&!AUTO_IF(i.name)&&i.type!=='vdom-link'&&!/^npu\d+_vlink[01]$/.test(i.name));
+    info[v]={v,R,defIf,wan:defIf.filter(n=>!end[n]),up,links,its:its.sort((a,b)=>(a.status==='down')-(b.status==='down')||(!!cidr(b.ip))-(!!cidr(a.ip))||a.name.localeCompare(b.name,undefined,{numeric:true}))}}
+  const linked=V.filter(v=>info[v].links.length),solo=V.filter(v=>!info[v].links.length),lay={};
+  let roots=linked.filter(v=>info[v].wan.length&&!info[v].up.length);if(!roots.length&&linked.length)roots=[linked.slice().sort((a,b)=>info[b].links.length-info[a].links.length)[0]];
+  for(const r of roots)lay[r]=1;
+  for(let k=0;k<20;k++){let ch=false;for(const v of linked){if(lay[v])continue;const u=info[v].up.find(x=>lay[x]);if(u){lay[v]=lay[u]+1;ch=true}}if(!ch)break}
+  for(let k=0;k<20;k++){let ch=false;for(const v of linked){if(lay[v])continue;const nb=info[v].links.map(l=>l.a.vdom===v?l.b.vdom:l.a.vdom).find(x=>lay[x]);if(nb){lay[v]=lay[nb]+1;ch=true}}if(!ch)break}
+  for(const v of linked)if(!lay[v])lay[v]=1;
+  return{V,info,lay,linked,solo,end,roots,net:roots.some(r=>info[r].wan.length)}}
+function vdMap(st,M){const T=vdModel(st,M);if(!T.V.length)return'';const VC=vdColors(st),hot=VDV.hot||{v:new Set(),l:new Set()};
+  const wl=r=>{const w=T.info[r].wan;return w.length>2?`${w[0]} +${w.length-1} more`:w.join(', ')},gapN=Math.max(150,...T.roots.filter(r=>T.info[r].wan.length).map(r=>wl(r).length*6.4+70)),NW=250,COL=520,NETW=150,x0=24+(T.net?NETW+gapN:0),nodeH=v=>{const n=Math.min(T.info[v].its.length,5);return 64+n*17+(T.info[v].its.length>5?17:0)};
+  const cols={};for(const v of T.linked)(cols[T.lay[v]]=cols[T.lay[v]]||[]).push(v);
+  const pos={};let maxH=0;const colH={};for(const k in cols){let h=0;for(const v of cols[k])h+=nodeH(v)+48;colH[k]=h-48;maxH=Math.max(maxH,colH[k])}
+  for(const k in cols){let y=30+(maxH-colH[k])/2;for(const v of cols[k]){pos[v]={x:x0+(k-1)*COL,y,h:nodeH(v)};y+=nodeH(v)+48}}
+  const maxL=Math.max(0,...Object.keys(cols).map(Number));let W=x0+(maxL-1)*COL+NW+30;let y=30+maxH+40;
+  if(!T.linked.length)y=10;
+  const soloY=y+(T.solo.length&&T.linked.length?30:0);let sx=24,sy=soloY,rowH=0;const SW=Math.max(W,24+Math.min(T.solo.length,4)*(NW+24));
+  for(const v of T.solo){if(sx+NW>SW-10){sx=24;sy+=rowH+24;rowH=0}pos[v]={x:sx,y:sy,h:nodeH(v),solo:true};rowH=Math.max(rowH,nodeH(v));sx+=NW+24}
+  W=Math.max(W,SW);const H=(T.solo.length?sy+rowH:y)+24;
+  let ln='',lb='',nd='';
+  /* ports */const ports={};const port=(v,side,key)=>{(ports[v+side]=ports[v+side]||[]).push(key)};
+  for(const l of T.real||M.real){const A=pos[l.a.vdom],B=pos[l.b.vdom];if(!A||!B)continue;const ab=T.lay[l.a.vdom]<=T.lay[l.b.vdom];const L=ab?l.a:l.b,R=ab?l.b:l.a;l._L=L;l._R=R;port(L.vdom,T.lay[L.vdom]===T.lay[R.vdom]?'b':'r',l.a.name);port(R.vdom,T.lay[L.vdom]===T.lay[R.vdom]?'b':'l',l.a.name)}
+  const py=(v,side,key)=>{const P=pos[v],L=ports[v+side]||[key],k=L.indexOf(key),n=L.length;return P.y+40+(k+1)*(P.h-46)/(n+1)};
+  for(const l of M.real){const L=l._L,R=l._R;if(!L||!pos[L.vdom]||!pos[R.vdom])continue;const A=pos[L.vdom],B=pos[R.vdom],same=T.lay[L.vdom]===T.lay[R.vdom];
+    const dn=L.status==='down'||R.status==='down',on=hot.l.has(l.a.name),col=on?'var(--amber)':dn?'var(--red)':'var(--violet)';
+    let d,mx,my;if(!same){const x1=A.x+NW,y1=py(L.vdom,'r',l.a.name),x2=B.x,y2=py(R.vdom,'l',l.a.name),c1=x1+COL*.45,c2=x2-COL*.45,t=.64,u=1-t;d=`M${x1} ${y1} C ${c1} ${y1}, ${c2} ${y2}, ${x2} ${y2}`;mx=u*u*u*x1+3*u*u*t*c1+3*u*t*t*c2+t*t*t*x2;my=u*u*u*y1+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y2;
+        nd+=`<circle cx="${x1}" cy="${y1}" r="5" fill="var(--panel)" stroke="${col}" stroke-width="2.4"/><circle cx="${x2}" cy="${y2}" r="5" fill="var(--panel)" stroke="${col}" stroke-width="2.4"/>`}
+    else{const x1=A.x+NW/2,y1=A.y+A.h,x2=B.x+NW/2,y2=B.y+B.h,dy=Math.max(y1,y2)+60;d=`M${x1} ${y1} C ${x1} ${dy}, ${x2} ${dy}, ${x2} ${y2}`;mx=(x1+x2)/2;my=dy-14}
+    ln+=`<path class="${dn?'':'dr'}" pathLength="1" d="${d}" stroke="${col}" stroke-width="${on?4:2.6}" fill="none"${dn?' stroke-dasharray="7 6"':''}/>`+(dn?'':`<path class="flw${on?' hot':''}" d="${d}" stroke="${on?'var(--amber)':'var(--violet)'}" stroke-width="${on?4:2.6}" fill="none"/>`);
+    const t1=`${L.name} ↔ ${R.name}`,t2=[cidr(L.ip),cidr(R.ip)].filter(Boolean).join(' ↔ '),tw=Math.max(t1.length*6.9,t2.length*6.3)+22;
+    lb+=`<g class="nd vlb${on?' on':''}"><rect x="${mx-tw/2}" y="${my-(t2?19:12)}" width="${tw}" height="${t2?38:24}" rx="12" fill="var(--panel)" stroke="${col}" stroke-opacity=".6" filter="url(#vsh)"/>${svgT(mx,my-(t2?3:-4),t1,'vl',700,'middle')}${t2?svgT(mx,my+12,t2,'vs',500,'middle'):''}</g>`}
+  if(T.net){const tops=T.roots.filter(r=>T.info[r].wan.length&&pos[r]);const ys=tops.map(r=>pos[r].y+pos[r].h/2);const cy=ys.length?(Math.min(...ys)+Math.max(...ys))/2:80;
+    nd+=`<g class="nd"><rect x="24" y="${cy-42}" width="${NETW}" height="84" rx="26" fill="url(#vnet)" filter="url(#vsh2)"/><circle cx="58" cy="${cy}" r="15" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M43 ${cy}h30M58 ${cy-15}c6 6 6 24 0 30M58 ${cy-15}c-6 6-6 24 0 30" stroke="#fff" stroke-width="1.5" fill="none"/>${svgT(84,cy-2,'Internet','vnw',700)}${svgT(84,cy+15,'WAN','vnw2',500)}</g>`;
+    for(const r of tops){const P=pos[r],y2=P.y+P.h/2,d=`M${24+NETW} ${cy} C ${24+NETW+70} ${cy}, ${P.x-70} ${y2}, ${P.x} ${y2}`,on=hot.v.has(r)&&hot.net;
+      ln+=`<path class="dr" pathLength="1" d="${d}" stroke="${on?'var(--amber)':'var(--accent)'}" stroke-width="${on?4:2.6}" fill="none"/><path class="flw${on?' hot':''}" d="${d}" stroke="${on?'var(--amber)':'var(--accent)'}" stroke-width="${on?4:2.6}" fill="none"/>`;
+      const t=wl(r),tw=t.length*6.3+20,mx=(24+NETW+P.x)/2,my=(cy+y2)/2;
+      lb+=`<g class="nd"><rect x="${mx-tw/2}" y="${my-12}" width="${tw}" height="24" rx="12" fill="var(--panel)" stroke="var(--accent)" stroke-opacity=".5" filter="url(#vsh)"/>${svgT(mx,my+4,t,'vs',600,'middle')}</g>`}}
+  let ni=0;for(const v of T.V){const P=pos[v];if(!P)continue;const I=T.info[v],c=`var(--${VC[v]||'accent'})`,on=hot.v.has(v),R=I.R;
+    nd+=`<g class="nd vnode${on?' on':''}" style="--i:${ni++}"><rect x="${P.x}" y="${P.y}" width="${NW}" height="${P.h}" rx="18" fill="url(#vgl)" stroke="${on?'var(--amber)':c}" stroke-width="${on?3:1.6}" filter="url(#vsh2)"/><rect x="${P.x}" y="${P.y}" width="${NW}" height="6" rx="3" fill="${c}"/>`;
+    nd+=svgT(P.x+16,P.y+28,clip('VDOM '+v,22),'vt',750)+svgT(P.x+NW-14,P.y+27,R?`${R.length.toLocaleString()} routes`:'no routing table','vs',500,'end');
+    nd+=svgT(P.x+16,P.y+46,clip(I.defIf.length?`default via ${I.defIf.slice(0,2).join(', ')}${I.defIf.length>2?` +${I.defIf.length-2}`:''}`:R?'no default route':'run the routing table here',38),I.defIf.length?'vs':'vs wrn',500);
+    I.its.slice(0,5).forEach((i,k)=>{nd+=svgT(P.x+16,P.y+66+k*17,clip(`${i.name}${cidr(i.ip)?'  '+cidr(i.ip):''}`,36),i.status==='down'?'vi off':'vi',500)});
+    if(I.its.length>5)nd+=svgT(P.x+16,P.y+66+5*17,`+${I.its.length-5} more interfaces`,'vs',500);nd+='</g>'}
+  if(T.solo.length&&T.linked.length)nd+=svgT(24,soloY-12,'Not linked to other VDOMs','vs',600);
+  const defs=`<defs><linearGradient id="vgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--panel)"/><stop offset="1" style="stop-color:var(--panel2)"/></linearGradient><linearGradient id="vnet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--indigo)"/></linearGradient><filter id="vsh" x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".1"/></filter><filter id="vsh2" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-opacity=".12"/></filter></defs>`;
+  return`<svg viewBox="0 0 ${W} ${H}" class="vdmap" style="max-width:${W}px" role="img" aria-label="VDOM topology">${defs}${ln}${nd}${lb}</svg>`}
+function vdTrace(st,q,from){q=(q||'').trim();VDV.hot=null;if(!q)return'';const m=q.match(new RegExp('^'+IPRX+'$'));if(!m)return'<div class="small bad">Enter an IPv4 address, e.g. 10.1.2.3.</div>';const ip=m[1];
   const RT=st.areas.rt.data;const routes=v=>RT.vd?(RT.vd[v]||{}).routes:(v===''||!VDM.multi?RT.routes:null);
-  const end={};for(const l of VDM.real){end[l.a.name]=l.b;end[l.b.name]=l.a}
-  const out=[];let v=from,seen=new Set();
-  for(let k=0;k<8;k++){if(seen.has(v)){out.push(`<span class="bad">Loop: the path comes back into VDOM ${esc(v)}.</span>`);break}seen.add(v);const R=routes(v);
-    if(!R){out.push(`VDOM <b>${esc(v)}</b>: <span class="wrn">no routing table captured</span>. Run <span class="cmd" data-copy="config vdom&#10;edit ${esc(v)}&#10;get router info routing-table all">get router info routing-table all</span> in this VDOM.`);break}
+  const end={};for(const l of VDM.real){end[l.a.name]={peer:l.b,key:l.a.name};end[l.b.name]={peer:l.a,key:l.a.name}}
+  const hot={v:new Set(),l:new Set(),net:false},out=[];let v=from,seen=new Set();
+  for(let k=0;k<8;k++){if(seen.has(v)){out.push(['bad',`Loop: the path comes back into VDOM ${v}.`]);break}seen.add(v);hot.v.add(v);const R=routes(v);
+    if(!R){out.push(['wrn',`VDOM ${v}: no routing table captured. Run get router info routing-table all inside this VDOM.`]);break}
     let best=null;for(const r of R)if(inNet(ip,r.net,r.p)&&(!best||r.p>best.p))best=r;
-    if(!best){out.push(`VDOM <b>${esc(v)}</b>: <span class="bad">no route</span>, dropped here.`);break}
-    const all=R.filter(r=>r.net===best.net&&r.p===best.p&&r.code===best.code),r=all.find(x=>end[x.ifn])||best,peer=end[r.ifn];
-    out.push(`VDOM <b>${esc(v)}</b>: ${esc(best.net)}/${best.p} <span class="rtc rt-${esc(best.code[0])}">${esc(best.code)}</span> ${r.via?`via ${esc(r.via)} `:''}out <b>${esc(r.ifn||'?')}</b>${all.length>1?` <span class="small mute">(ECMP ${all.length})</span>`:''}`);
-    if(!peer){out.push(/^C/.test(best.code)?`<span class="good">delivered</span> on directly connected ${esc(r.ifn||'?')}`:`<span class="good">leaves the FortiGate</span> on ${esc(r.ifn||'?')}`);break}
-    out.push(`crosses <b>${esc(r.ifn)}</b> → <b>${esc(peer.name)}</b> into VDOM ${esc(peer.vdom)}`);v=peer.vdom}
-  return`<div class="trres">${out.map(x=>`<div class="small" style="margin-top:4px">${x}</div>`).join('')}<div class="small mute" style="margin-top:6px">Each VDOM it crosses needs its own firewall policy (in from the link, out to the next interface).</div></div>`}
-function vdView(st){const M=st.areas.vdom.data;VDM=M;if(!M||(!M.multi&&!(M.links||[]).length))return'';const vds=M.vds.length?M.vds:[...new Set(M.real.flatMap(l=>[l.a.vdom,l.b.vdom]))];
-  if(!vds.includes(VDV.from))VDV.from=vds[0]||'';
-  let h=`<div class="sec"><h2>VDOM topology</h2><span class="small mute">${M.real.length} inter-VDOM link${M.real.length===1?'':'s'}</span></div><div class="card rtwrap"><div class="rtscroll">${vdMap(st,M)}</div>${M.real.length?'':`<div class="small mute">No inter-VDOM links found yet. Run <span class="cmd" data-copy="config global&#10;show system interface">show system interface</span> and <span class="cmd" data-copy="config global&#10;show system vdom-link">show system vdom-link</span> under config global.</div>`}</div>`;
-  if(M.real.length)h+=`<div class="sec"><h2>Trace across VDOMs</h2></div><div class="card"><form id="vdf" class="rtbar"><select id="vdfrom" aria-label="Start VDOM">${vds.map(v=>`<option${v===VDV.from?' selected':''}>${esc(v)}</option>`).join('')}</select><input id="vdti" type="search" placeholder="Destination IP, e.g. 10.20.0.5" value="${esc(VDV.ip)}" spellcheck="false" aria-label="Destination IP"><button class="pri" type="submit">Trace</button></form><div id="vdres">${vdTrace(st,VDV.ip,VDV.from)}</div></div>`;
+    if(!best){out.push(['bad',`VDOM ${v}: no route to ${ip}. Dropped here.`]);break}
+    const all=R.filter(r=>r.net===best.net&&r.p===best.p&&r.code===best.code),r=all.find(x=>end[x.ifn])||best,pe=end[r.ifn];
+    out.push(['',`VDOM ${v}: ${best.net}/${best.p} (${best.code}) ${r.via?`via ${r.via} `:''}out ${r.ifn||'?'}${all.length>1?` · ECMP ×${all.length}`:''}`]);
+    if(!pe){if(/^C/.test(best.code))out.push(['good',`Delivered on directly connected ${r.ifn}.`]);else{out.push(['good',`Leaves the FortiGate on ${r.ifn}.`]);if(best.p===0)hot.net=true}break}
+    hot.l.add(pe.key);out.push(['hop',`Crosses ${r.ifn} → ${pe.peer.name} into VDOM ${pe.peer.vdom}`]);v=pe.peer.vdom}
+  VDV.hot=hot;
+  return`<ol class="vtr">${out.map(([c,t],i)=>`<li class="${c}" style="--i:${i}">${esc(t)}</li>`).join('')}</ol><div class="small mute" style="margin-top:8px">Each VDOM on the path needs its own firewall policy: in from the link, out to the next interface. The path is highlighted on the map.</div>`}
+function vdView(st){const M=st.areas.vdom.data;VDM=M;if(!M||(!M.multi&&!(M.links||[]).length))return'';const vds=[...new Set([...(M.vds||[]),...M.real.flatMap(l=>[l.a.vdom,l.b.vdom])])];
+  if(!vds.includes(VDV.from))VDV.from=vds.find(v=>(st.areas.rt.data.vd||{})[v]&&!/^(root)$/.test(v))||vds[0]||'';const res=vdTrace(st,VDV.ip,VDV.from);
+  let h=`<div class="sec"><h2>VDOM topology</h2><span class="small mute">${M.real.length} inter-VDOM link${M.real.length===1?'':'s'} · drawn from show system interface and each VDOM's routing table</span></div><div class="card rtwrap vdwrap"><div class="rtscroll" id="vdmapc">${vdMap(st,M)}</div><div class="rtleg"><span><i style="background:var(--accent)"></i>Internet / WAN</span><span><i style="background:var(--violet)"></i>Inter-VDOM link</span><span><i style="background:var(--red)"></i>Link down (dashed)</span><span><i style="background:var(--amber)"></i>Traced path</span></div>${M.real.length?'':`<div class="small mute">No inter-VDOM links found yet. Run <span class="cmd" data-copy="config global&#10;show system interface">show system interface</span> under config global.</div>`}</div>`;
+  if(M.real.length)h+=`<div class="sec"><h2>Trace across VDOMs</h2><span class="small mute">where does traffic from one VDOM leave the box?</span></div><div class="card"><form id="vdf" class="rtbar"><select id="vdfrom" aria-label="Start VDOM">${vds.map(v=>`<option${v===VDV.from?' selected':''}>${esc(v)}</option>`).join('')}</select><input id="vdti" type="search" placeholder="Destination IP, e.g. 8.8.8.8 or 10.20.0.5" value="${esc(VDV.ip)}" spellcheck="false" aria-label="Destination IP"><button class="pri" type="submit">Trace</button></form><div id="vdres">${res}</div></div>`;
   return h}
+document.addEventListener('submit',e=>{if(e.target.id==='vdf'&&ST){e.preventDefault();e.stopImmediatePropagation();VDV.ip=$('vdti').value;VDV.from=$('vdfrom').value;$('vdres').innerHTML=vdTrace(ST,VDV.ip,VDV.from);const c=$('vdmapc');if(c)c.innerHTML=vdMap(ST,VDM)}},true);
+
+
+/* ---------- interfaces: port faceplate and logical tree ---------- */
+const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+function ifView(st){const d=st.areas.if.data,cfg=d.ifcfg||{},phys=d.ifs&&d.ifs.length?d.ifs:(d.iflist||[]);const pm={};for(const p of phys)pm[p.name]=p;
+  const names=Object.keys(cfg);if(!names.length&&!phys.length)return'';const VC=vdColors(st);
+  const memberOf={};for(const n of names){const c=cfg[n];if(c.member)for(const m of c.member.split(/\s+/))memberOf[m]=n}
+  const state=n=>{const c=cfg[n]||{},p=pm[n]||{};if(c.status==='down')return'adm';if(p.status==='up')return'up';if(p.status==='down')return'dn';return'unk'};
+  const isPhys=n=>(cfg[n]&&cfg[n].type==='physical')||(!cfg[n]&&pm[n]);
+  const P=[...new Set([...phys.map(p=>p.name),...names.filter(isPhys)])].filter(n=>!/^npu\d+_vlink/.test(n)).sort((a,b)=>{const g=x=>/^(mgmt|ha)/.test(x)?0:/^port/.test(x)?1:/^x/.test(x)?2:3;return g(a)-g(b)||nat(a,b)});
+  const cnt={up:0,dn:0,adm:0,unk:0};for(const n of P)cnt[state(n)]++;
+  const vlist=Object.keys(VC);
+  let h=`<div class="sec"><h2>Ports</h2><span class="small mute">${cnt.up} up · ${cnt.dn} no link · ${cnt.adm} shut down</span></div><div class="card ifc"><div class="ports">${P.map((n,i)=>{const c=cfg[n]||{},p=pm[n]||{},s=state(n),sp=(p.speed||'').replace(/Mbps/,'M').replace(/000M$/,'G');
+      return`<div class="port s-${s}" style="--i:${Math.min(i,40)};--v:var(--${VC[c.vdom]||'slate'})" title="${esc(`${n}${c.alias?' ('+c.alias+')':''} · ${s==='up'?'up':s==='dn'?'no link':s==='adm'?'administratively down':'unknown'}${p.speed?' · '+p.speed+(p.duplex?' '+p.duplex:''):''}${c.vdom?' · VDOM '+c.vdom:''}${memberOf[n]?' · member of '+memberOf[n]:''}${cidr(c.ip)?' · '+cidr(c.ip):''}`)}"><i></i><b>${esc(n.replace(/^port/,''))}</b><small>${s==='up'?esc(sp||'up'):s==='adm'?'off':s==='dn'?'no link':'·'}</small>${memberOf[n]?`<em>${esc(memberOf[n])}</em>`:''}</div>`}).join('')}</div>
+    <div class="pleg"><span class="s-up"><i></i>Up</span><span class="s-dn"><i></i>Enabled, no link</span><span class="s-adm"><i></i>Shut down</span>${vlist.length>1?vlist.map(v=>`<span><i style="background:var(--${VC[v]})"></i>VDOM ${esc(v)}</span>`).join(''):''}</div></div>`;
+  const kids={};for(const n of names){const c=cfg[n];if(c.interface&&!AUTO_IF(n))(kids[c.interface]=kids[c.interface]||[]).push(n)}
+  const parents=[...new Set([...names.filter(n=>cfg[n].type==='aggregate'||cfg[n].type==='redundant'),...Object.keys(kids)])].filter(n=>cfg[n]||kids[n]).sort((a,b)=>((cfg[b]||{}).type==='aggregate')-((cfg[a]||{}).type==='aggregate')||(kids[b]||[]).length-(kids[a]||[]).length||nat(a,b));
+  const chip=n=>{const c=cfg[n]||{},s=c.status==='down'?'adm':'';return`<span class="vc ${s}" style="--v:var(--${VC[c.vdom]||'slate'})" title="${esc(`${n}${c.vdom?' · VDOM '+c.vdom:''}${c.alias?' · '+c.alias:''}${c.status==='down'?' · shut down':''}`)}"><b>${c.vlanid?`<u>${esc(c.vlanid)}</u>`:''}${esc(n)}</b><small>${esc(cidr(c.ip)||(c.type&&c.type!=='vlan'?c.type:''))}</small></span>`};
+  if(parents.length){h+=`<div class="sec"><h2>Interface tree</h2><span class="small mute">aggregates and ports with the VLANs on top of them, coloured by VDOM</span></div><div class="iftree">${parents.map((n,i)=>{const c=cfg[n]||{},K=(kids[n]||[]).sort((a,b)=>(+(cfg[a].vlanid||0))-(+(cfg[b].vlanid||0))||nat(a,b)),s=state(n);
+      return`<div class="ift" style="--i:${Math.min(i,30)};--v:var(--${VC[c.vdom]||'slate'})"><div class="ifh"><span class="dot s-${c.type==='aggregate'||c.vlanid||!isPhys(n)?(c.status==='down'?'adm':'up'):s}"></span><b>${esc(n)}</b><span class="pill">${esc(c.type||(c.vlanid?'vlan':'port'))}</span>${c.vdom?`<span class="vtag">${esc(c.vdom)}</span>`:''}</div>${c.member?`<div class="ifm">${c.member.split(/\s+/).map(m=>`<span class="s-${state(m)}">${esc(m)}</span>`).join('')}</div>`:''}${cidr(c.ip)?`<div class="small mute">${esc(cidr(c.ip))}</div>`:''}${K.length?`<div class="vcs">${K.map(chip).join('')}</div>`:''}</div>`}).join('')}</div>`}
+  const virt=names.filter(n=>!kids[n]&&!cfg[n].interface&&!isPhys(n)&&!parents.includes(n)&&!AUTO_IF(n)),auto=names.filter(AUTO_IF).length;
+  const byT={};for(const n of virt){const t=cfg[n].type||'other';(byT[t]=byT[t]||[]).push(n)}
+  if(virt.length)h+=`<div class="sec"><h2>Virtual interfaces</h2><span class="small mute">${auto?`${auto} automatic ssl./naf./l2t. interfaces hidden`:''}</span></div><div class="iftree">${Object.entries(byT).sort((a,b)=>b[1].length-a[1].length).map(([t,L],i)=>`<div class="ift" style="--i:${i}"><div class="ifh"><b>${esc(t)}</b><span class="pill">${L.length}</span></div><div class="vcs">${L.sort(nat).map(chip).join('')}</div></div>`).join('')}</div>`;
+  return h}
+
+/* ---------- ARP: neighbours grouped by interface, with role and vendor ---------- */
+const OUI={'00:09:0f':'Fortinet','70:4c:a5':'Fortinet','90:6c:ac':'Fortinet','e8:1c:ba':'Fortinet','04:d5:90':'Fortinet','08:5b:0e':'Fortinet','00:00:0c':'Cisco','00:50:56':'VMware','00:0c:29':'VMware','00:15:5d':'Hyper-V','00:1b:17':'Palo Alto','d4:f4:be':'Palo Alto','b4:0c:25':'Palo Alto','00:05:85':'Juniper','12:34:56':'Azure fabric'};
+const vendor=m=>{const p=(m||'').toLowerCase().slice(0,8);if(OUI[p])return OUI[p];const b=parseInt(p.slice(0,2),16);return isNaN(b)?'':(b&2)?'virtual / random':''};
+const AV={vd:null};
+function arpView(st){const A=st.areas.arp.data;const vds=A.vd?Object.keys(A.vd):[''];if(!vds.some(v=>((A.vd?A.vd[v]:A).arp||[]).length))return'';const vd=vds.includes(AV.vd)?AV.vd:vds.slice().sort((a,b)=>(((A.vd?A.vd[b]:A).arp||[]).length)-(((A.vd?A.vd[a]:A).arp||[]).length))[0];const E=(A.vd?A.vd[vd]:A).arp||[];
+  const R=(st.areas.rt.data.vd?(st.areas.rt.data.vd[vd]||{}).routes:st.areas.rt.data.routes)||[],B=st.areas.bgp.data.vd?(st.areas.bgp.data.vd[vd]||{}):st.areas.bgp.data,nb={};for(const n of B.nb||[])nb[n.ip]=n;
+  const VC=vdColors(st),cfg=st.areas.if.data.ifcfg||{};const by={};for(const e of E)(by[e.ifn]=by[e.ifn]||[]).push(e);
+  const role=e=>{const rs=R.filter(r=>r.via===e.ip),o=[];if(rs.some(r=>r.p===0))o.push(['accent','default gateway']);else if(rs.length)o.push(['indigo',`next hop · ${rs.length} route${rs.length>1?'s':''}`]);if(nb[e.ip])o.push([nb[e.ip].est?'green':'red',`BGP ${nb[e.ip].est?'up':nb[e.ip].st}`]);if(/^00:00:00:00:00:00$/.test(e.mac))o.push(['red','incomplete']);return o};
+  let h=`<div class="sec"><h2>Neighbours</h2><span class="small mute">${E.length} ARP entr${E.length===1?'y':'ies'} on ${Object.keys(by).length} interface${Object.keys(by).length===1?'':'s'}</span></div>${vds.length>1?`<div class="seg" style="margin-bottom:10px">${vds.map(v=>`<button data-avd="${esc(v)}" class="${v===vd?'on':''}">VDOM ${esc(v||'—')}</button>`).join('')}</div>`:''}<div class="iftree arp">`;
+  Object.entries(by).sort((a,b)=>b[1].length-a[1].length||nat(a[0],b[0])).forEach(([ifn,L],i)=>{const c=cfg[ifn]||{},net=R.filter(r=>/^C/.test(r.code)&&r.ifn===ifn).map(r=>`${r.net}/${r.p}`);
+    h+=`<div class="ift" style="--i:${Math.min(i,30)};--v:var(--${VC[c.vdom||vd]||'slate'})"><div class="ifh"><span class="dot s-up"></span><b>${esc(ifn)}</b><span class="pill">${L.length}</span>${net.length?`<span class="small mute">${esc(net.slice(0,2).join(', '))}</span>`:''}</div><div class="nbs">${L.sort((a,b)=>ip2n(a.ip)-ip2n(b.ip)).map(e=>{const rl=role(e),v=vendor(e.mac);return`<div class="nb"><b>${esc(e.ip)}</b><code>${esc(e.mac)}</code>${v?`<span class="vend">${esc(v)}</span>`:''}${rl.map(([cc,t])=>`<span class="rb" style="--c:var(--${cc})">${esc(t)}</span>`).join('')}</div>`}).join('')}</div></div>`});
+  return h+'</div>'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-avd]');if(!t)return;AV.vd=t.dataset.avd;render(true)});
+
 BODY.vdom=d=>{const L=d.links||[];if(!L.length)return'';return`<div class="tw"><table class="t"><tr><th>Link</th><th>Type</th><th>End A</th><th>End B</th></tr>${L.map(l=>`<tr><td>${esc(l.a.name.replace(/[01]$/,''))}</td><td>${esc(l.kind)}</td><td class="${l.a.status==='down'?'bad':''}">${esc(l.a.name)} · ${esc(l.a.vdom||'?')}${l.a.ip?` · ${esc(l.a.ip.split(/\s+/)[0])}`:''}</td><td class="${l.b.status==='down'?'bad':''}">${esc(l.b.name)} · ${esc(l.b.vdom||'?')}${l.b.ip?` · ${esc(l.b.ip.split(/\s+/)[0])}`:''}</td></tr>`).join('')}</table></div>${(d.idle||[]).length?`<div class="small mute">${d.idle.length} link${d.idle.length>1?'s have':' has'} both ends in the same VDOM (unused).</div>`:''}`};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-evc],#evmore');if(!t||!ST)return;if(t.id==='evmore')EVV.all=true;else{EVV.c=t.dataset.evc;EVV.all=false;document.querySelectorAll('[data-evc]').forEach(b=>b.classList.toggle('on',b.dataset.evc===EVV.c))}const tb=$('evtab');if(tb)tb.innerHTML=evtRows(ST)});
 document.addEventListener('input',e=>{if(e.target.id==='evq'&&ST){EVV.q=e.target.value;EVV.all=false;$('evtab').innerHTML=evtRows(ST)}});
-document.addEventListener('submit',e=>{if(e.target.id==='vdf'&&ST){e.preventDefault();VDV.ip=$('vdti').value;VDV.from=$('vdfrom').value;$('vdres').innerHTML=vdTrace(ST,VDV.ip,VDV.from)}});
-
 function areaBody(a,d){let h=BODY[a](d)||'';if(d.vd){const ks=Object.keys(d.vd);for(const v of ks){const b=BODY[a](d.vd[v])||'';if(!b)continue;h+=ks.length>1||v?`<div class="vdh">VDOM <b>${esc(v||'—')}</b></div>${b}`:b}}return h}
 /* ---------- render ---------- */
 const VX={};
@@ -1380,37 +1495,62 @@ function rtModel(st,vd){const AD=a=>{const d=st.areas[a].data;if(!d.vd)return d;
   for(const a of arp)lane(a.ifn).arp++;
   for(const ip in nbm){const n=nbm[ip];let ifn=null;for(const k in L)if(L[k].nh[ip]){ifn=k;break}if(!ifn){const r=lpm(ip);ifn=r?(r.ifn||r.rec):null}if(!ifn)continue;const h=lane(ifn).nh[ip]=lane(ifn).nh[ip]||{via:ip,routes:[],codes:{}};h.bgp=n}
   for(const t of tun){const ln=lane(t.name);ln.tun=t;const g=gwm[t.name];if(g)ln.gw=g}
-  for(const n in L){const ln=L[n],i=ifm[n];ln.ifo=i;ln.sla=sla[n]||[];ln.down=i&&i.status==='down';
-    ln.role=ln.down?'down':ln.tun?'tunnel':ln.def?'wan':/^(wan|isp|internet|ppp|modem)/i.test(n)?'wan':ln.arp||ln.conn.length?'lan':'other'}
-  const order={wan:0,tunnel:1,lan:2,other:3,down:4};
+  const IFC=st.areas.if.data.ifcfg||{};for(const n in L){const ln=L[n],i=ifm[n],ic=IFC[n]||{};ln.ifo=i;ln.sla=sla[n]||[];ln.down=i&&i.status==='down';
+    const base=n.match(/^(.+)_[0-9a-f]{1,3}$/),child=!IFC[n]&&base&&(IFC[base[1]]||{}).type==='tunnel';
+    ln.role=ln.down?'down':ln.tun||ic.type==='tunnel'||child?'tunnel':ic.type==='vdom-link'||/^npu\d+_vlink/.test(n)?'vlink':ln.def?'wan':/^(wan|isp|internet|ppp|modem)/i.test(n)?'wan':ln.arp||ln.conn.length?'lan':'other'}
+  const order={wan:0,vlink:1,tunnel:2,lan:3,other:4,down:5};
   const lanes=Object.values(L).filter(l=>l.name!=='?'&&(l.conn.length||Object.keys(l.nh).length||l.tun||l.arp)).sort((a,b)=>order[a.role]-order[b.role]||a.name.localeCompare(b.name,undefined,{numeric:true}));
   return{R,lanes,lpm,nbm,arp,tunm,gwm,ifm,vd,vds:Object.keys(st.areas.rt.data.vd||{})}}
-const RCOL={wan:'amber',tunnel:'violet',lan:'blue',other:'slate',down:'red'};
-const RLAB={wan:'WAN / upstream',tunnel:'IPsec tunnel',lan:'Local network',other:'Other',down:'Down'};
-function rtMap(M){const W=1200,X={fgt:24,ifc:270,nh:560,net:880},NW={ifc:220,nh:250,net:290},RH=46,PAD=34,GAP=14;
-  const lanes=M.lanes.slice(0,40);let y=14;const G=[];
-  for(const ln of lanes){const hs=Object.values(ln.nh).sort((a,b)=>(b.def?1:0)-(a.def?1:0)||(b.routes.length-a.routes.length));const show=hs.slice(0,4),more=hs.length-show.length;const rows=Math.max(1,show.length+(more?1:0)+(ln.tun&&!hs.length?1:0));
-    const h=PAD+rows*RH;G.push({ln,show,more,y,h});y+=h+GAP}
-  const H=Math.max(y,160),cy=H/2;const T=(x,yy,t,c='',w=600)=>`<text x="${x}" y="${yy}" class="${c}" font-weight="${w}">${esc(t)}</text>`;
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="rtmap" role="img" aria-label="Routing map">`;
-  const fx=X.fgt+150,fy=Math.min(cy,Math.max(60,(G[0]?G[0].y+G[0].h/2:cy)+140));
-  for(const g of G){const c=`var(--${RCOL[g.ln.role]})`,iy=g.y+PAD/2+(g.h-PAD/2)/2;
-    s+=`<rect x="${X.ifc-16}" y="${g.y}" width="${W-X.ifc+6}" height="${g.h}" rx="16" fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".35" stroke-dasharray="${g.ln.role==='down'?'5 4':''}"/>`;
-    s+=T(X.ifc-4,g.y+16,`${g.ln.name} · ${RLAB[g.ln.role]}${g.ln.conn.length?' · '+g.ln.conn.slice(0,2).join(', ')+(g.ln.conn.length>2?' …':''):''}`,'rl',600);
-    s+=`<path d="M${fx} ${fy} C ${fx+60} ${fy}, ${X.ifc-60} ${iy}, ${X.ifc} ${iy}" stroke="${c}" stroke-width="2" fill="none" ${g.ln.role==='down'?'stroke-dasharray="5 4"':''}/>`;
-    const sub=[g.ln.ifo&&g.ln.ifo.ip&&g.ln.ifo.ip!=='0.0.0.0'?g.ln.ifo.ip:'',g.ln.ifo&&g.ln.ifo.speed?g.ln.ifo.speed:'',g.ln.arp?g.ln.arp+' ARP':'',g.ln.tun?`${g.ln.tun.up}/${g.ln.tun.tot} selectors up`:''].filter(Boolean).join(' · ');
-    const slaBad=g.ln.sla.some(x=>x.state!=='alive');
-    s+=`<g class="rn" data-rtf="${esc(g.ln.name)}"><rect x="${X.ifc}" y="${iy-19}" width="${NW.ifc}" height="38" rx="11" fill="var(--panel)" stroke="${c}" stroke-width="1.6"/>${T(X.ifc+12,iy-3,g.ln.name,'',700)}${T(X.ifc+12,iy+12,sub||(g.ln.down?'down':''),'rs',500)}${g.ln.sla.length?`<circle cx="${X.ifc+NW.ifc-12}" cy="${iy-8}" r="5" fill="var(--${slaBad?'red':g.ln.sla.every(x=>x.met)?'green':'amber'})"><title>SD-WAN: ${esc(g.ln.sla.map(x=>`${x.hc} ${x.state}${x.met?'':' (no SLA met)'}`).join(', '))}</title></circle>`:''}</g>`;
-    const items=[...g.show.map(h=>({h})),...(g.more?[{more:g.more}]:[]),...(g.ln.tun&&!g.show.length?[{gw:g.ln.gw||{peer:g.ln.tun.peer}}]:[])];
-    items.forEach((it,k)=>{const ny=g.y+PAD+k*RH+RH/2-4;s+=`<path d="M${X.ifc+NW.ifc} ${iy} C ${X.ifc+NW.ifc+40} ${iy}, ${X.nh-40} ${ny}, ${X.nh} ${ny}" stroke="${c}" stroke-opacity=".7" stroke-width="1.5" fill="none" ${it.h&&it.h.bgp&&!it.h.bgp.est?'stroke-dasharray="5 4"':''}/>`;
-      if(it.more){s+=T(X.nh+10,ny+5,`+${it.more} more next hops`,'rs',500);return}
-      if(it.gw){s+=`<g class="rn"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="11" fill="var(--panel)" stroke="${c}"/>${T(X.nh+12,ny-3,it.gw.peer||'peer','',700)}${T(X.nh+12,ny+12,'IPsec peer'+(it.gw.ifn?' over '+it.gw.ifn:''),'rs',500)}</g>`;return}
-      const h=it.h,b=h.bgp,bad=b&&!b.est;const lab=b?`BGP AS ${b.as??b.ras??'?'} · ${b.est?'Established':b.st||'down'}`:h.def?'default gateway':h.via?'next hop':'directly attached';
-      s+=`<g class="rn" data-rtf="${esc(h.via||g.ln.name)}"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="11" fill="var(--panel)" stroke="${bad?'var(--red)':c}" stroke-width="${bad?2:1.2}"/>${T(X.nh+12,ny-3,h.via||g.ln.name,'',700)}${T(X.nh+12,ny+12,lab,bad?'rs bad':'rs',500)}</g>`;
-      if(h.routes.length){const types=Object.entries(h.codes).map(([k,v])=>`${v} ${({S:'static',B:'BGP',O:'OSPF',R:'RIP',K:'kernel'})[k]||k}`).join(' · ');const ex=h.def?'Internet · default route':h.routes.slice(0,2).map(r=>`${r.net}/${r.p}`).join(', ')+(h.routes.length>2?' …':'');
-        s+=`<path d="M${X.nh+NW.nh} ${ny} L ${X.net} ${ny}" stroke="${c}" stroke-opacity=".5" stroke-dasharray="3 4" fill="none"/><g class="rn" data-rtf="${esc(h.via)}"><rect x="${X.net}" y="${ny-19}" width="${NW.net}" height="38" rx="19" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-opacity=".5"/>${T(X.net+14,ny-3,`${h.routes.length.toLocaleString()} route${h.routes.length>1?'s':''} · ${types}`,'',700)}${T(X.net+14,ny+12,ex,'rs',500)}</g>`}})}
-  s+=`<g><rect x="${X.fgt}" y="${fy-30}" width="150" height="60" rx="16" fill="var(--accent)"/>${T(X.fgt+16,fy-4,M.host||'FortiGate','fw',700)}${T(X.fgt+16,fy+14,'you are here','fw2',500)}</g>`;
-  return s+`</svg>`+(M.lanes.length>40?`<div class="small mute">Showing 40 of ${M.lanes.length} interfaces.</div>`:'')}
+const RCOL={wan:'amber',vlink:'indigo',tunnel:'violet',lan:'blue',other:'slate',down:'red'};
+const RLAB={wan:'WAN / upstream',vlink:'Inter-VDOM link',tunnel:'IPsec tunnel',lan:'Local network',other:'Other',down:'Down'};
+/* ---------- routing map v2: grouped spines, collapsible families, animated ---------- */
+const RCAP={wan:12,vlink:6,tunnel:6,lan:8,other:6,down:6};const RGRP={wan:'WAN / upstream',vlink:'Inter-VDOM links',tunnel:'IPsec overlays',lan:'Local networks',other:'Other interfaces',down:'Down'};
+function laneState(ln){const dead=ln.sla.some(x=>x.state!=='alive'),bgpDown=Object.values(ln.nh).some(h=>h.bgp&&!h.bgp.est);
+  if(ln.down||dead||(ln.tun&&ln.tun.tot&&ln.tun.up===0))return'red';if(bgpDown||ln.sla.some(x=>!x.met)||(ln.tun&&ln.tun.up<ln.tun.tot))return'amber';return'green'}
+const svgT=(x,y,t,c='',w=600,a='')=>`<text x="${x}" y="${y}" class="${c}" font-weight="${w}"${a?` text-anchor="${a}"`:''}>${esc(t)}</text>`;
+const clip=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function rtMap(M){const W=1200,RH=46,PAD=34,GAP=12,host=M.host||'FortiGate',fw=Math.round(Math.min(240,Math.max(150,host.length*8.4+34)));
+  const X={fgt:16,sp:16+fw+30};X.ifc=X.sp+46;X.nh=X.ifc+290;X.net=X.nh+300;const NW={ifc:220,nh:250,net:W-X.net-12};
+  RTV.exp=RTV.exp||{};const groups=[];for(const r of['wan','vlink','tunnel','lan','other','down']){const L=M.lanes.filter(l=>l.role===r);if(L.length)groups.push({r,L,col:L.length>RCAP[r]&&!RTV.exp[r],big:L.length>RCAP[r]})}
+  let y=10,ni=0;for(const g of groups){g.y0=y;g.anch=[];
+    if(g.col){const av=W-X.ifc-6;g.cols=Math.max(1,Math.floor(av/190));g.cw=Math.floor(av/g.cols)-10;const so={red:0,amber:1,green:2};g.L=g.L.slice().sort((a,b)=>so[laneState(a)]-so[laneState(b)]||a.name.localeCompare(b.name,undefined,{numeric:true}));const rows=Math.ceil(g.L.length/g.cols);g.h=46+rows*48;g.anch.push(y+22);y+=g.h+GAP}
+    else{g.items=[];if(g.big){g.hdr=26;y+=26}for(const ln of g.L){const hs=Object.values(ln.nh).sort((a,b)=>(b.def?1:0)-(a.def?1:0)||(b.routes.length-a.routes.length));const show=hs.slice(0,4),more=hs.length-show.length;
+        const rows=Math.max(1,show.length+(more?1:0)+(ln.tun&&!hs.length?1:0)),h=PAD+rows*RH,iy=y+PAD/2+(h-PAD/2)/2;g.items.push({ln,show,more,y,h,iy});g.anch.push(iy);y+=h+GAP}}
+    g.y1=y-GAP}
+  const H=Math.max(y,150),fy=Math.max(44,Math.min((groups[0].y0+groups[groups.length-1].y1)/2,groups[0].y0+200));
+  let bg='',ln='',nd='';const c=r=>`var(--${RCOL[r]})`;
+  groups.forEach((g,gi)=>{const col=c(g.r),sx=X.sp+gi*7,a0=Math.min(...g.anch),a1=Math.max(...g.anch),my=Math.max(a0,Math.min(a1,fy));
+    ln+=`<path class="dr" pathLength="1" d="M${X.fgt+fw} ${fy} C ${X.fgt+fw+18} ${fy}, ${sx-14} ${my}, ${sx} ${my}" stroke="${col}" stroke-width="2.2" fill="none"/>`;
+    if(a1>a0)ln+=`<path class="dr" pathLength="1" d="M${sx} ${a0} L ${sx} ${a1}" stroke="${col}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    for(const a of g.anch)ln+=`<path class="dr" pathLength="1" d="M${sx} ${a} L ${X.ifc-(g.col?16:0)} ${a}" stroke="${col}" stroke-width="1.8" fill="none"/>`+(g.r==='wan'?`<path class="flw" d="M${X.ifc} ${a} L ${sx} ${a}" stroke="${col}" stroke-width="2" fill="none"/>`:'');
+    if(g.col){const ok=g.L.filter(l=>laneState(l)==='green').length,bad=g.L.filter(l=>laneState(l)==='red').length,nr=g.L.reduce((s,l)=>s+Object.values(l.nh).reduce((t,h)=>t+h.routes.length,0),0);
+      bg+=`<rect x="${X.ifc-16}" y="${g.y0}" width="${W-X.ifc+10}" height="${g.h}" rx="18" fill="${col}" fill-opacity=".06" stroke="${col}" stroke-opacity=".3"/>`;
+      nd+=`<g class="nd">${svgT(X.ifc-2,g.y0+22,`${RGRP[g.r]} · ${g.L.length} interfaces · ${ok} healthy${bad?` · ${bad} down`:''} · ${nr.toLocaleString()} routes`,'rl',650)}<g class="rtx" data-rtx="${g.r}"><rect x="${W-150}" y="${g.y0+8}" width="136" height="24" rx="12" fill="${col}" fill-opacity=".14"/>${svgT(W-82,g.y0+24,'Show as lanes ›','rs',600,'middle')}</g></g>`;
+      g.L.forEach((l,k)=>{const cw=g.cw,cx=X.ifc+(k%g.cols)*(cw+10),cy=g.y0+40+Math.floor(k/g.cols)*48,s=laneState(l),n=Object.values(l.nh).reduce((t,h)=>t+h.routes.length,0),bp=Object.values(l.nh).filter(h=>h.bgp),bu=bp.filter(h=>h.bgp.est).length;
+        nd+=`<g class="rn nd" data-rtf="${esc(l.name)}" style="--i:${Math.min(40,ni++)}"><title>${esc(l.name)}${l.conn.length?' · '+l.conn.join(', '):''}${l.sla.length?' · SD-WAN '+l.sla.map(x=>`${x.hc} ${x.state}`).join(', '):''}</title><rect x="${cx}" y="${cy}" width="${cw}" height="40" rx="12" fill="var(--panel)" stroke="var(--${s})" stroke-opacity=".75" stroke-width="1.4"/><circle cx="${cx+14}" cy="${cy+14}" r="4.5" fill="var(--${s})"/>${svgT(cx+25,cy+18,clip(l.name,21),'',700)}${svgT(cx+12,cy+33,`${n.toLocaleString()} route${n===1?'':'s'}${bp.length?` · BGP ${bu}/${bp.length}`:''}${l.tun?` · ${l.tun.up}/${l.tun.tot} sel`:''}`,'rs',500)}</g>`})
+      return}
+    if(g.big){nd+=`<g class="nd">${svgT(X.ifc-2,g.y0+16,`${RGRP[g.r]} · ${g.L.length} interfaces`,'rl',650)}<g class="rtx" data-rtx="${g.r}"><rect x="${W-130}" y="${g.y0}" width="116" height="22" rx="11" fill="${col}" fill-opacity=".14"/>${svgT(W-72,g.y0+15,'‹ Collapse','rs',600,'middle')}</g></g>`}
+    for(const it of g.items){const L=it.ln,cl=c(L.role),iy=it.iy,s=laneState(L);
+      bg+=`<rect x="${X.ifc-16}" y="${it.y}" width="${W-X.ifc+10}" height="${it.h}" rx="16" fill="${cl}" fill-opacity=".06" stroke="${cl}" stroke-opacity=".28"${L.role==='down'?' stroke-dasharray="5 4"':''}/>`;
+      nd+=`<g class="nd" style="--i:${Math.min(40,ni++)}">${svgT(X.ifc-4,it.y+16,`${L.name} · ${RLAB[L.role]}${L.conn.length?' · '+L.conn.slice(0,2).join(', ')+(L.conn.length>2?' …':''):''}`,'rl',600)}</g>`;
+      const sub=[L.ifo&&L.ifo.ip&&L.ifo.ip!=='0.0.0.0'?L.ifo.ip:'',L.ifo&&L.ifo.speed?L.ifo.speed:'',L.arp?L.arp+' ARP':'',L.tun?`${L.tun.up}/${L.tun.tot} selectors up`:''].filter(Boolean).join(' · ');
+      nd+=`<g class="rn nd" data-rtf="${esc(L.name)}" style="--i:${Math.min(40,ni++)}"><rect x="${X.ifc}" y="${iy-19}" width="${NW.ifc}" height="38" rx="12" fill="var(--panel)" stroke="${cl}" stroke-width="1.6" filter="url(#rsh)"/>${svgT(X.ifc+12,iy-3,clip(L.name,24),'',700)}${svgT(X.ifc+12,iy+12,clip(sub||(L.down?'down':''),34),'rs',500)}${L.sla.length||L.tun?`<circle cx="${X.ifc+NW.ifc-13}" cy="${iy-7}" r="5" fill="var(--${s})"><title>${esc(L.sla.map(x=>`${x.hc} ${x.state}${x.met?'':' (no SLA met)'}`).join(', ')||'tunnel')}</title></circle>`:''}</g>`;
+      const its=[...it.show.map(h=>({h})),...(it.more?[{more:it.more}]:[]),...(L.tun&&!it.show.length?[{gw:L.gw||{peer:L.tun.peer}}]:[])];
+      its.forEach((x,k)=>{const ny=it.y+PAD+k*RH+RH/2-4,dash=x.h&&x.h.bgp&&!x.h.bgp.est;
+        ln+=`<path${dash?'':' class="dr" pathLength="1"'} d="M${X.ifc+NW.ifc} ${iy} C ${X.ifc+NW.ifc+34} ${iy}, ${X.nh-34} ${ny}, ${X.nh} ${ny}" stroke="${dash?'var(--red)':cl}" stroke-opacity=".75" stroke-width="1.6" fill="none"${dash?' stroke-dasharray="5 4"':''}/>`;
+        if(x.more){nd+=`<g class="nd">${svgT(X.nh+10,ny+5,`+${x.more} more next hops (filter the table below)`,'rs',500)}</g>`;return}
+        if(x.gw){nd+=`<g class="rn nd"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="12" fill="var(--panel)" stroke="${cl}" filter="url(#rsh)"/>${svgT(X.nh+12,ny-3,x.gw.peer||'peer','',700)}${svgT(X.nh+12,ny+12,'IPsec peer'+(x.gw.ifn?' over '+x.gw.ifn:''),'rs',500)}</g>`;return}
+        const h=x.h,b=h.bgp,bad=b&&!b.est,lab=b?`BGP AS ${b.as??b.ras??'?'} · ${b.est?'Established':b.st||'down'}`:h.def?'default gateway':h.via?'next hop':'directly attached';
+        nd+=`<g class="rn nd" data-rtf="${esc(h.via||L.name)}" style="--i:${Math.min(40,ni++)}"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="12" fill="var(--panel)" stroke="${bad?'var(--red)':cl}" stroke-width="${bad?2:1.3}" filter="url(#rsh)"/>${svgT(X.nh+12,ny-3,h.via||L.name,'',700)}${svgT(X.nh+12,ny+12,lab,bad?'rs bad':'rs',500)}</g>`;
+        if(h.routes.length){const types=Object.entries(h.codes).map(([k,v])=>`${v} ${({S:'static',B:'BGP',O:'OSPF',R:'RIP',K:'kernel'})[k]||k}`).join(' · '),ex=h.def?'Internet · default route':h.routes.slice(0,2).map(r=>`${r.net}/${r.p}`).join(', ')+(h.routes.length>2?' …':'');
+          ln+=`<path d="M${X.nh+NW.nh} ${ny} L ${X.net} ${ny}" stroke="${cl}" stroke-opacity=".5" stroke-dasharray="3 4" fill="none"/>`+(h.def?`<path class="flw" d="M${X.net} ${ny} L ${X.nh+NW.nh} ${ny}" stroke="${cl}" stroke-width="2" fill="none"/>`:'');
+          nd+=`<g class="rn nd" data-rtf="${esc(h.via)}" style="--i:${Math.min(40,ni++)}"><rect x="${X.net}" y="${ny-19}" width="${NW.net}" height="38" rx="19" fill="${cl}" fill-opacity=".1" stroke="${cl}" stroke-opacity=".5"/>${svgT(X.net+14,ny-3,`${h.routes.length.toLocaleString()} route${h.routes.length>1?'s':''} · ${types}`,'',700)}${svgT(X.net+14,ny+12,clip(ex,40),'rs',500)}</g>`}})}});
+  const fg=`<g class="nd"><rect x="${X.fgt}" y="${fy-30}" width="${fw}" height="60" rx="18" fill="url(#rfg)" filter="url(#rsh2)"/>${svgT(X.fgt+16,fy-4,host,'fw',700)}${svgT(X.fgt+16,fy+14,'you are here','fw2',500)}</g>`;
+  const defs=`<defs><linearGradient id="rfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--indigo)"/></linearGradient><filter id="rsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".08"/></filter><filter id="rsh2" x="-20%" y="-40%" width="140%" height="190%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0071e3" flood-opacity=".28"/></filter></defs>`;
+  return`<svg viewBox="0 0 ${W} ${H}" class="rtmap" role="img" aria-label="Routing map">${defs}${bg}${ln}${nd}${fg}</svg>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rtx]');if(!t)return;RTV.exp=RTV.exp||{};RTV.exp[t.dataset.rtx]=!RTV.exp[t.dataset.rtx];render(true)});
+
+
 function rtTrace(M,q){q=q.trim();if(!q)return'';const m=q.match(new RegExp('^'+IPRX+'(?:\\/(\\d{1,2}))?$'));if(!m)return`<div class="small bad">Enter an IPv4 address or prefix, e.g. 10.1.2.3 or 10.1.0.0/16.</div>`;
   const ip=m[1],pl=m[2]!=null?+m[2]:32;let best=null;for(const r of M.R)if(r.p<=pl&&inNet(ip,r.net,r.p)&&(!best||r.p>best.p))best=r;
   if(!best)return`<div class="trres bad"><b>No route</b> to ${esc(q)}: traffic to it is dropped (no default route either).</div>`;
@@ -1444,8 +1584,10 @@ function areaView(st,a){const A=st.areas[a],[c,lab]=SC[A.sev];const fs=A.f.map(f
   if(a==='rt'&&A.sev>=0)h+=rtView(st);
   if(a==='evt'&&A.sev>=0)h+=evtView(st);
   if(a==='vdom'&&A.sev>=0)h+=vdView(st);
+  if(a==='if'&&A.sev>=0)h+=ifView(st);
+  if(a==='arp'&&A.sev>=0)h+=arpView(st);
   const _lbh=a==='sdwan'&&/Load balancing &amp; hashing/.test(body);
-  if(body)h+=`<div class="sec"><h2>Details</h2></div><div class="card">${body}</div>`;
+  if(body)h+=(a==='if'||a==='arp')?`<details class="card fold dfold"><summary>Full table</summary>${body}</details>`:`<div class="sec"><h2>Details</h2></div><div class="card">${body}</div>`;
   if(_lbh)h+=`<div class="card"><details class="fold"><summary>How each SD-WAN hash mode behaves</summary>${LBHELP()}</details></div>`;
   if(A.sev>=0&&A.missing.length)h+=`<div class="notrun">Also run: ${A.missing.map(k=>cmdChip(RUN[k])).join('')}</div>`;
   return h+'</div>'}
@@ -1461,7 +1603,7 @@ function render(nav){const st=BUF.trim()?analyse(BUF):null;ST=st;const changed=n
   if(VIEW==='builder'||VIEW==='setup')return;
   let h;if(VX[VIEW])h=VX[VIEW](st&&st.blocks.length?st:null);else if(VIEW==='activity')h=activity();else if(!st||!st.blocks.length)h=st?`<div class="card empty view"><h2>Reading the log…</h2><p class="mute">No FortiGate prompt seen yet (lines like <code>FGT-01 # get system status</code>).</p></div>`:welcome();
   else h=VIEW==='overview'?overview(st,changed):areaView(st,VIEW);
-  const ae=document.activeElement,aid=ae&&ae.id&&$('out').contains(ae)?ae.id:null,ss=aid&&ae.selectionStart;const sc=$('main').scrollTop;$('out').innerHTML=h;if(aid&&$(aid)){$(aid).focus();try{$(aid).setSelectionRange(ss,ss)}catch(e){}}if(!nav){$('main').scrollTop=sc;$('out').querySelectorAll('.view').forEach(e=>e.style.animation='none')}
+  const ae=document.activeElement,aid=ae&&ae.id&&$('out').contains(ae)?ae.id:null,ss=aid&&ae.selectionStart;const sc=$('main').scrollTop;$('out').innerHTML=h;if(nav){const fv=$('out').firstElementChild;if(fv)fv.classList.add('enter')}if(aid&&$(aid)){$(aid).focus();try{$(aid).setSelectionRange(ss,ss)}catch(e){}}if(!nav){$('main').scrollTop=sc;$('out').querySelectorAll('.view').forEach(e=>e.style.animation='none')}
   if(SEL&&$('insp').classList.contains('on')&&ST){const f=allF(ST).find(f=>fkey(f)===SEL);if(f)inspect(f,true)}
   if(changed.size)setTimeout(()=>document.querySelectorAll('.tile.flash').forEach(e=>e.classList.remove('flash')),900)}
 /* ---------- inspector & evidence ---------- */
