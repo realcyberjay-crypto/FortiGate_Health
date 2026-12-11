@@ -79,7 +79,7 @@ h1{font:700 30px/1.15 var(--disp);letter-spacing:-.025em;margin:0}h2{font:600 17
 .pill{font:600 10.5px var(--sans);letter-spacing:.02em;border-radius:999px;padding:2px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
 /* area view */
 .ahead{display:flex;align-items:center;gap:14px;margin-bottom:18px}.ahead .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ahead .ic svg.i{width:24px;height:24px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13.5px;margin:4px 0 10px}.kv span{color:var(--mute)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13.5px;margin:4px 0 10px}.kv span{color:var(--mute)}.kv .bad{color:var(--red)}.kv .good{color:var(--green)}.kv .wrn{color:var(--amber)}
 .bar{height:8px;border-radius:4px;background:var(--panel3);position:relative;overflow:hidden;margin:4px 0 10px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:4px;transition:width .6s var(--ease)}
 .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--red);opacity:.6}.bar u.g{background:var(--amber)}
 .blab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}.blab b{font:600 12px var(--mono)}
@@ -386,7 +386,7 @@ function splitBlocks(text){const L=cleanText(text).split('\n'),B=[];let cur=null
   for(let i=0;i<L.length;i++){const ln=L[i];let m=ln.match(HDR);
     if(m){start(m[1],m[2]||vd,i);const nx=(L[i+1]||'').trim();if(nx===m[1].trim())i++;continue}
     m=ln.match(PROMPT);
-    if(m&&!/^\s/.test(ln)&&!/^(Seq|Health|Service|Members|vd|name|Output)\b/.test(m[1])){host=m[1];vd=m[2]||'';let cmd=m[4].trim();if(/^(id=\d+ trace_id|ike \d+[:\s]|BGP[:\s]|\d{4}-\d\d-\d\d \d|\d+\.\d{6} )/.test(cmd))cmd='';
+    if(m&&!/^\s/.test(ln)&&!/^(Seq|Health|Service|Members|vd|name|Output)\b/.test(m[1])){host=m[1];vd=m[2]||'';let cmd=m[4].trim();for(let mm;(mm=cmd.match(PROMPT))&&mm[1]===host;)cmd=mm[4].trim();if(/^(id=\d+ trace_id|ike \d+[:\s]|BGP[:\s]|\d{4}-\d\d-\d\d \d|\d+\.\d{6} )/.test(cmd))cmd='';
       if(cmd){if(cur&&!cur.done&&cur.cmd.trim()===cmd&&!cur.lines.some(x=>x.trim()))continue;start(cmd,vd,i)}else if(cur){cur.done=true;cur=null}continue}
     if(cur)cur.lines.push(ln)}
   for(const b of B)b.host=b.host||host;
@@ -402,6 +402,7 @@ const CMDS=[
  ['sdwansvc',/(sdwan|virtual-wan-link)\s+serv/],
  ['bgpsum',/bgp\s+sum/],
  ['bgpnbr',/bgp\s+nei\w*\s+\S+\s+(rec|adv|rou)/],
+ ['bgpdet',/bgp\s+nei\w*(\s+\d{1,3}(\.\d{1,3}){3})?\s*$/],
  ['vpnsum',/vpn\s+ipsec\s+tun\w*\s+sum/],
  ['tunlist',/vpn\s+tun\w*\s+list/],
  ['ikegw',/vpn\s+ike\s+gat\w*\s+li/],
@@ -452,7 +453,7 @@ P.status=b=>{const d={},f=[];for(const l of b.lines){const m=l.match(/^([A-Za-z]
   const v=(d.Version||'').match(/^(FortiGate-[\w-]+|FortiGate[\w-]*|Forti\w+-[\w-]+)\s+v(\d+)\.(\d+)\.(\d+),build(\d+)/);
   const out={model:v?v[1]:'',ver:v?`${v[2]}.${v[3]}.${v[4]}`:'',build:v?v[5]:'',serial:d['Serial-Number']||'',host:d.Hostname||'',ha:d['Current HA mode']||'',vdom:d['Virtual domain configuration']||'',uptime:d['Cluster uptime']||'',reboot:d['Last reboot reason']||'',mode:d['Operation Mode']||''};
   if(v){const maj=+v[2],min=+v[3];if(maj<7||(maj===7&&min===0))f.push(F('warn',`FortiOS ${out.ver} is out of engineering support or close to it. Plan an upgrade to a current 7.2/7.4/7.6 GA release.`));}
-  const now=Date.parse((d['System time']||'').replace(/\s+/g,' '));if(!isNaN(now)){const old=[];for(const k of['Virus-DB','IPS-ETDB','APP-DB']){const m=(d[k]||'').match(/\((\d{4}-\d{2}-\d{2})/);if(m){const age=Math.floor((now-Date.parse(m[1]))/864e5);if(age>7)old.push(`${k} ${age} days`)}}
+  const now=Date.parse((d['System time']||'').replace(/\s+/g,' '));if(!isNaN(now)){const old=[];for(const k of['Virus-DB','IPS-ETDB','APP-DB']){const m=(d[k]||'').match(/\((\d{4}-\d{2}-\d{2})/);if(m&&!/^0\.0+\b/.test((d[k]||'').trim())){const age=Math.floor((now-Date.parse(m[1]))/864e5);if(age>7)old.push(`${k} ${age} days`)}}
     if(old.length)f.push(F('warn',`FortiGuard signatures look stale: ${old.join(', ')} older than the system clock. Updates may be failing.`,'diagnose autoupdate status'));else if(d['Virus-DB'])f.push(F('ok','FortiGuard AV/IPS/App signatures updated within the last week.'))}
   if(/not available/i.test(d['Log hard disk']||''))f.push(F('info','No log disk: logs only go to memory, FortiAnalyzer or syslog. Check remote logging is working.'));
   if(/multiple/i.test(out.vdom)){const n=(d['Virtual domains status']||'').match(/(\d+) in NAT/);f.push(F('info',`Multi-VDOM box${n?` (${n[1]} VDOMs)`:''}: routing, BGP, VPN and ARP are analysed per VDOM.`))}
@@ -587,6 +588,42 @@ P.top=b=>{const pr=[];for(const l of b.lines){const m=l.match(/^\s*([a-z][\w\-.]
   const f=[];for(const a of agg.slice(0,3))if(a.cpu>=20)f.push(F(a.cpu>=50?'crit':'warn',`${a.n} uses ${a.cpu.toFixed(1)}% CPU${a.c>1?` across ${a.c} processes`:''}${WHY[a.n]?`: ${WHY[a.n]}.`:'.'}`));
   if(!f.length&&agg.length)f.push(F('ok',`No process above 20% CPU (top: ${agg[0].n} ${agg[0].cpu.toFixed(1)}%).`));
   return{area:'res',data:{top:agg.slice(0,6)},f}};
+
+/* ---------- BGP neighbour detail: get router info bgp neighbors [ip] ---------- */
+P.bgpdet=b=>{const det={},f=[];let n=null,af=null;
+  const num=x=>x==null?null:+x;
+  for(const l of b.lines){let m;
+    if(m=l.match(new RegExp('^\\s*BGP neighbor is '+IPRX+',\\s*remote AS (\\d+),\\s*local AS (\\d+),\\s*(\\w+) link'))){n={ip:m[1],ras:+m[2],las:+m[3],type:m[4],af:[]};det[n.ip]=n;af=null;continue}
+    if(!n)continue;
+    if(m=l.match(/remote router ID (\S+)/))n.rrid=m[1];
+    if(m=l.match(/BGP state = (\w+)(?:,\s*up for (\S+))?/)){n.st=m[1];n.upfor=m[2]||''}
+    if(m=l.match(/^\s*Last read[^,]*,\s*hold time is (\d+),\s*keepalive interval is (\d+)/i)){n.hold=+m[1];n.ka=+m[2]}
+    if(m=l.match(/Configured hold time is (\d+),\s*keepalive interval is (\d+)/i)){n.chold=+m[1];n.cka=+m[2]}
+    if(m=l.match(/^\s*Received (\d+) messages?,\s*(\d+) notifications?/i)){n.rx=+m[1];n.rxn=+m[2]}
+    if(m=l.match(/^\s*Sent (\d+) messages?,\s*(\d+) notifications?/i)){n.tx=+m[1];n.txn=+m[2]}
+    if(m=l.match(/Update source is (\S+)/i))n.src=m[1].replace(/,$/,'');
+    if(m=l.match(/^\s*For address family: (.+?)\s*$/)){af={name:m[1]};n.af.push(af);continue}
+    if(af&&(m=l.match(/(\d+) accepted prefixes?,\s*(\d+) prefixes? in rib/i))){af.acc=+m[1];af.rib=+m[2]}
+    if(af&&(m=l.match(/(\d+) announced prefixes?/i)))af.ann=+m[1];
+    if(af&&(m=l.match(/(?:Route map|Prefix list|Filter list|Distribute list) for (incoming|outgoing) advertisements is \*?(\S+)/i)))(af.pol=af.pol||[]).push((/^in/i.test(m[1])?'in: ':'out: ')+m[2]);
+    if(m=l.match(/Connections established (\d+);\s*dropped (\d+)/i)){n.est=+m[1];n.drop=+m[2];af=null}
+    if(m=l.match(/Last reset (.+?)(?:,\s*due to (.+))?\s*$/i)){n.reset=m[1].trim();n.why=(m[2]||'').trim()}
+    if(m=l.match(/External BGP neighbor may be up to (\d+) hops? away/i))n.hops=+m[1];
+    if(m=l.match(/^\s*Egress interface:\s*(\S*)/i))n.egress=m[1];
+    if(m=l.match(/Next connect timer due in (\d+)/i))n.nextconn=+m[1];
+    if(m=l.match(/Local host:\s*(\S+?),\s*Local port:\s*(\d+)/i)){n.lhost=m[1];n.lport=+m[2]}
+    if(m=l.match(/Foreign host:\s*(\S+?),\s*Foreign port:\s*(\d+)/i)){n.fhost=m[1];n.fport=+m[2]}
+    if(/BFD/i.test(l)&&(m=l.match(/BFD.*?(Up|Down|Init|AdminDown)/i)))n.bfd=m[1]}
+  const L=Object.values(det);if(!L.length)return{area:'bgp',data:{},f:[F('info',`No neighbor detail found in "${b.cmd}".`)]};
+  for(const x of L){const up=x.st==='Established',ip=x.ip,v4=x.af.find(a=>/^IPv4 Unicast/i.test(a.name))||x.af[0]||{};
+    const noEgress=x.egress!=null&&/^(0|none|)$/i.test(x.egress);
+    if(!up&&!x.tx&&!x.rx){f.push(F('crit',`BGP ${ip} (AS ${x.ras}) has never exchanged a message (${x.tx||0} sent, ${x.rx||0} received)${noEgress?', egress interface 0':''}: the TCP session to port 179 never opens${x.src?` (update source ${x.src})`:''}. Run the routing table and ARP with it and the tool will say why.`,`get router info routing-table details ${ip}`))}
+    else if(!up)f.push(F('crit',`BGP ${ip} is ${x.st}${x.why?`: last reset because "${x.why}"`:''} (${x.tx} sent / ${x.rx} received, ${x.txn||0}/${x.rxn||0} notifications).`,`diagnose ip router bgp all enable`));
+    if(up&&v4.acc===0)f.push(F('warn',`BGP ${ip} is up but has accepted 0 prefixes${v4.ann!=null?` (announcing ${v4.ann})`:''}: check the peer's outbound policy and any route-map or prefix-list in${v4.pol?` (${v4.pol.join(', ')})`:''}.`,`get router info bgp neighbors ${ip} received-routes`));
+    if(x.drop>2)f.push(F('warn',`BGP ${ip} has dropped ${x.drop} times (${x.est} established)${x.why?`; last reset: "${x.why}"`:''}: the session flaps.`,`diagnose sys link-monitor status`));
+    if(x.chold&&x.hold&&x.chold!==x.hold&&up)f.push(F('info',`BGP ${ip}: negotiated hold time ${x.hold}s differs from configured ${x.chold}s (the lower value wins).`));
+    if(up)f.push(F('ok',`BGP ${ip} (AS ${x.ras}) established${x.upfor?` for ${x.upfor}`:''}: ${v4.acc??'?'} prefixes accepted, ${v4.ann??'?'} announced.`))}
+  return{area:'bgp',data:{det},f}};
 P.rt=b=>{const R=[];let last=null;for(const l of b.lines){let m=l.match(new RegExp('^([A-Z][A-Z*\\s]{0,4}?)\\s+'+IPRX+'\\/(\\d+)\\s+(?:\\[[^\\]]+\\]\\s+)?(?:via\\s+'+IPRX+'(?:\\s*\\([^)]*\\))?,\\s*([\\w.\\-]+)|is directly connected,\\s*([\\w.\\-]+))'));
     if(m){last={code:m[1].trim(),net:m[2],p:+m[3],via:m[4]||'',ifn:m[5]||m[6]};R.push(last);continue}
     m=l.match(new RegExp('^([A-Z][A-Z*\\s]{0,4}?)\\s+'+IPRX+'\\/(\\d+)\\s+(?:\\[[^\\]]+\\]\\s+)?via\\s+([\\w.\\-]+)\\s+tunnel\\s+'+IPRX));if(m){last={code:m[1].trim(),net:m[2],p:+m[3],via:m[5],ifn:m[4]};R.push(last);continue}
@@ -769,16 +806,30 @@ function genericBlock(b){if(/^(sh(ow)?|conf\w*|set|unset|edit|next|end|abort|get
 const AREAS=[['system','System & time'],['res','CPU, memory & processes'],['if','Interfaces'],['sdwan','SD-WAN'],['bgp','BGP'],['vpn','IPsec VPN'],['ha','High availability'],['sess','Sessions'],['rt','Routing table'],['arp','ARP / neighbours'],['pkt','Packet capture (sniffer)'],['flow','Debug flow'],['igp','OSPF & BFD'],['svc','FortiGuard, auth & logging'],['fabric','FortiSwitch & FortiAP'],['misc','Other commands']];
 const NEED={igp:[],misc:[],svc:[],fabric:[],pkt:[],flow:[],arp:['arp'],system:['status'],res:['perf','conserve','top'],if:['ifphys','nic'],sdwan:['sdwanhc','sdwansvc'],bgp:['bgpsum'],vpn:['vpnsum','ikegw'],ha:['ha'],sess:['sess'],rt:['rt']};
 const RUN={status:'get system status',perf:'get system performance status',conserve:'diagnose hardware sysinfo conserve',top:'diagnose sys top 2 20 1',ifphys:'get system interface physical',nic:'diagnose hardware deviceinfo nic <port>',sdwanhc:'diagnose sys sdwan health-check',sdwansvc:'diagnose sys sdwan service4',bgpsum:'get router info bgp summary',vpnsum:'get vpn ipsec tunnel summary',ikegw:'diagnose vpn ike gateway list',ha:'get system ha status',sess:'diagnose sys session stat',rt:'get router info routing-table all',arp:'get system arp',ntp:'diagnose sys ntp status'};
-const VDOMED=new Set(['sesslist','sdmember','linkmon','proute','ospfnbr','ospfif','bfd','tundet','bgpsum','bgpnbr','vpnsum','ikegw','tunlist','rt','sdwanhc','sdwansvc','arp','sess']);
+const VDOMED=new Set(['sesslist','sdmember','linkmon','proute','ospfnbr','ospfif','bfd','tundet','bgpsum','bgpnbr','bgpdet','vpnsum','ikegw','tunlist','rt','sdwanhc','sdwansvc','arp','sess']);
 function analyse(text){const{blocks,host}=splitBlocks(text);const st={host,blocks:[],areas:{},seen:new Set(),vdoms:new Set()};for(const[a]of AREAS)st.areas[a]={f:[],data:{},cmds:[]};
   const latest={},gens=[];blocks.forEach((b,i)=>{const k=classify(b.cmd);b.kind=k;b.i=i;st.blocks.push(b);if(!k&&b.done!==false){gens.push(b)}if(!k||!P[k])return;if(VDOMED.has(k)&&b.vdom)st.vdoms.add(b.vdom);
-    const key=(VDOMED.has(k)?(b.vdom||'')+'|':'')+(k==='nic'||k==='bgpnbr'||k==='ikegw'||k==='tunlist'?k+':'+b.cmd:k);latest[key]=b});
+    const key=(VDOMED.has(k)?(b.vdom||'')+'|':'')+(k==='nic'||k==='bgpnbr'||k==='bgpdet'||k==='ikegw'||k==='tunlist'?k+':'+b.cmd:k);latest[key]=b});
   const multi=st.vdoms.size>1;
   for(const key in latest){const b=latest[key];let r;try{r=P[b.kind](b)}catch(e){r={area:'system',data:{},f:[F('info',`Couldn't read "${b.cmd}": ${e.message}`)]}}
     b.res=r;st.seen.add(b.kind);const A=st.areas[r.area];A.cmds.push(b);const vd=VDOMED.has(b.kind)?b.vdom||'':'';
     for(const f of r.f)A.f.push({...f,msg:(multi&&vd?`[${vd}] `:'')+f.msg,cmd:b.cmd,bi:b.i,vd});
     const D=vd||!multi&&VDOMED.has(b.kind)?((A.data.vd=A.data.vd||{})[vd||'']=A.data.vd[vd||'']||{}):A.data;
-    for(const k in r.data){if(k==='nic'){(D.nics=D.nics||{})[r.data.nic.name]=r.data.nic}else if(k==='routes'&&r.area==='bgp'){(D.routes=D.routes||[]).push(r.data.routes)}else D[k]=r.data[k]}}
+    for(const k in r.data){if(k==='nic'){(D.nics=D.nics||{})[r.data.nic.name]=r.data.nic}else if(k==='routes'&&r.area==='bgp'){(D.routes=D.routes||[]).push(r.data.routes)}else if(k==='det'&&r.area==='bgp'){Object.assign(D.det=D.det||{},r.data.det)}else D[k]=r.data[k]}}
+
+  {const ip2n=ip=>ip.split('.').reduce((a,o)=>a*256+(+o),0);
+   const lpm=(R,ip)=>{const x=ip2n(ip);let best=null;for(const r of R||[]){const sz=2**(32-r.p),net=Math.floor(ip2n(r.net)/sz)*sz;if(x>=net&&x<net+sz&&(!best||r.p>best.p))best=r}return best};
+   const B=st.areas.bgp,RT=st.areas.rt;const pairs=B.data.vd?Object.entries(B.data.vd):[['',B.data]];
+   for(const[vd,bd]of pairs){const rd=RT.data.vd?(RT.data.vd[vd]||{}):RT.data;if(!bd.det||!rd.routes)continue;
+     for(const x of Object.values(bd.det)){const r=lpm(rd.routes,x.ip);x.route=r?{net:`${r.net}/${r.p}`,code:r.code,via:r.via,ifn:r.ifn}:null;if(x.st==='Established')continue;
+       const lab=vd&&B.data.vd?`[${vd}] `:'';
+       if(!r)B.f.push({...F('crit',`${lab}No route to BGP peer ${x.ip} in the routing table: the FortiGate cannot open TCP 179 to it. Add or fix the route${x.src?` (update source ${x.src})`:''}, or check the tunnel or link that should carry it.`,`get router info routing-table details ${x.ip}`),cmd:'routing table × BGP neighbor',vd});
+       else if(r.p===0)B.f.push({...F('warn',`${lab}BGP peer ${x.ip} only matches the default route (via ${r.ifn}${r.via?' '+r.via:''}): no specific route exists, so TCP 179 probably leaves the wrong way.`,`get router info routing-table details ${x.ip}`),cmd:'routing table × BGP neighbor',vd});
+       else if(/^C/.test(r.code)){const AR=st.areas.arp.data.vd?((st.areas.arp.data.vd[vd]||{}).arp):st.areas.arp.data.arp;const a=(AR||[]).find(e=>e.ip===x.ip);x.arp=AR?(a?(/^00:00:00:00:00:00$/.test(a.mac)?'incomplete':a.mac):'absent'):undefined;
+         if(AR&&(!a||x.arp==='incomplete'))B.f.push({...F('crit',`${lab}BGP peer ${x.ip} is on a directly connected subnet (${r.net}/${r.p} on ${r.ifn}) but ${a?'its ARP entry is incomplete':'is not in the ARP table'}: the peer is not answering at all. Likely the far end is down, on the wrong VLAN, or the cable/port on ${r.ifn} is wrong. This is not a BGP setting yet.`,`execute ping ${x.ip}`),cmd:'routing table × ARP × BGP neighbor',vd});
+         else if(AR)B.f.push({...F('warn',`${lab}BGP peer ${x.ip} answers ARP on ${r.ifn} (${a.mac}) but never opens BGP: the far end is reachable, so check that it has BGP configured for this FortiGate (neighbor ${x.src?'source '+x.src:'IP'}, AS ${x.las}), MD5 password, and local-in policy for TCP 179.`,`diagnose sniffer packet ${r.ifn} 'host ${x.ip} and port 179' 4 20`),cmd:'routing table × ARP × BGP neighbor',vd});
+         else B.f.push({...F('info',`${lab}BGP peer ${x.ip} is on a directly connected subnet (${r.net}/${r.p} on ${r.ifn}). Paste get system arp to see whether it answers at all.`,`get system arp`),cmd:'routing table × BGP neighbor',vd})}
+       else B.f.push({...F('info',`${lab}Route to BGP peer ${x.ip} exists: ${r.net}/${r.p} (${r.code}) via ${r.ifn}${r.via?' '+r.via:''}. The path is there, so check policy for TCP 179, the source address${x.src?` (${x.src})`:''} and the far end.`,`execute ping-options source <ip of ${x.src||'source interface'}> ; execute ping ${x.ip}`),cmd:'routing table × BGP neighbor',vd})}}}
   {const A=st.areas.misc;for(const b of gens){if(!b.lines.some(l=>l.trim()))continue;const r=genericBlock(b);if(!r)continue;b.res=r;b.kind='gen';A.cmds.push(b);for(const x of r.f)A.f.push({...x,cmd:b.cmd,bi:b.i});(A.data.gen=A.data.gen||[]).push(...r.data.gen)}}
   // debug & sniffer: scan the whole log (output streams after the prompt)
   const D=scanDebug(text);st.dbg=D;const mark=(a,f,data)=>{const A=st.areas[a];A.cmds.push({cmd:'debug'});for(const x of f)A.f.push({...x});Object.assign(A.data,data)};
@@ -1007,6 +1058,9 @@ const BODY={
  sdwan:d=>{let h='';for(const hc of d.hcs||[])h+=`<div class="small" style="font-weight:700;margin-top:4px">Health check ${esc(hc.name)}</div><div class="tw"><table class="t"><tr><th>Member</th><th>State</th><th>Loss</th><th>Latency</th><th>Jitter</th><th>SLA</th></tr>${hc.m.map(m=>`<tr><td>${esc(m.ifn)}</td><td class="${m.state==='alive'?'good':'bad'}">${esc(m.state)}</td><td class="${m.loss>=TH.lossC?'bad':m.loss>=TH.lossW?'wrn':''}">${m.loss}%</td><td class="${m.lat>=TH.latW?'wrn':''}">${m.lat!=null?m.lat.toFixed(1)+' ms':'—'}</td><td class="${m.jit>=TH.jitW?'wrn':''}">${m.jit!=null?m.jit.toFixed(1)+' ms':'—'}</td><td class="${m.sla==='0x0'?'wrn':'good'}">${m.sla==='0x0'?'none met':'met'}</td></tr>`).join('')}</table></div>`;
   for(const s of d.svcs||[])h+=`<div class="small"><b>Rule ${s.id}</b> (${esc(s.mode)}): ${s.mem.map((m,i)=>`<span style="color:var(--${m.state!=='alive'?'red':i===0?'green':'mute'})">${i===0?'▶ ':''}${esc(m.ifn)}</span>`).join(' → ')}</div>`;return h},
  bgp:d=>{let h='';if(d.bgpdbg&&d.bgpdbg.length)h+=`<div class="small" style="font-weight:700;margin-top:4px">BGP debug</div><div class="tw"><table class="t"><tr><th>Neighbor</th><th>FSM states</th><th>Socket errors</th><th>Notifications</th></tr>${d.bgpdbg.map(n=>`<tr><td>${esc(n.ip)}</td><td>${esc(n.states)}</td><td class="${n.sock?'bad':''}">${esc(n.sock||'—')}</td><td class="${n.notif?'bad':''}">${esc(n.notif||'—')}</td></tr>`).join('')}</table></div>`;if(d.as)h+=`<div class="kv"><span>Local AS</span><b>${d.as}</b><span>Router ID</span><b>${esc(d.rid)}</b></div>`;
+if(d.det)for(const x of Object.values(d.det)){const up=x.st==='Established';const kv=[['State',`<span class="${up?'good':'bad'}">${esc(x.st||'?')}</span>${x.upfor?' · up '+esc(x.upfor):''}`],['Remote AS',`${x.ras} (${esc(x.type)})`],['Local AS',x.las],['Remote router ID',esc(x.rrid||'—')],['Update source',esc(x.src||'—')],['Egress interface',x.egress==null?'—':`<span class="${/^(0|)$/.test(x.egress)&&!up?'bad':''}">${esc(x.egress||'none')}</span>`],['Route to peer',x.route===undefined?'—':x.route?esc(`${x.route.net} (${x.route.code}) via ${x.route.ifn}${x.route.via?' '+x.route.via:''}`):'<span class="bad">none</span>'],x.arp!==undefined?['ARP for peer',x.arp==='absent'||x.arp==='incomplete'?`<span class="bad">${x.arp==='absent'?'not in ARP table':'incomplete'}</span>`:esc(x.arp)]:null,['Messages sent / received',`${x.tx??'—'} / ${x.rx??'—'}`],['Notifications sent / received',`${x.txn??'—'} / ${x.rxn??'—'}`],['Connections established / dropped',`${x.est??'—'} / ${x.drop??'—'}`],['Hold / keepalive',x.hold!=null?`${x.hold}s / ${x.ka}s${x.chold&&x.chold!==x.hold?` (configured ${x.chold}s)`:''}`:'—'],['eBGP hops allowed',x.hops??(x.type==='internal'?'n/a (iBGP)':'—')],['Last reset',esc(x.reset?x.reset+(x.why?' · '+x.why:''):'—')],x.lhost?['TCP session',esc(`${x.lhost}:${x.lport} → ${x.fhost}:${x.fport}`)]:null,x.nextconn!=null&&!up?['Next connect attempt',`in ${x.nextconn}s`]:null,x.bfd?['BFD',esc(x.bfd)]:null].filter(Boolean);
+  const afs=x.af.filter(a=>a.acc||a.rib||a.ann||/^IPv4 Unicast/i.test(a.name)||a.pol);
+  h+=`<div class="small" style="font-weight:700;margin:10px 0 4px">Neighbor ${esc(x.ip)}</div><div class="kv">${kv.map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>${afs.length?`<div class="tw"><table class="t"><tr><th>Address family</th><th>Accepted</th><th>In RIB</th><th>Announced</th><th>Policy</th></tr>${afs.map(a=>`<tr><td>${esc(a.name)}</td><td>${a.acc??'—'}</td><td>${a.rib??'—'}</td><td>${a.ann??'—'}</td><td>${esc((a.pol||[]).join(', ')||'—')}</td></tr>`).join('')}</table></div>`:''}`}
   if(d.nb&&d.nb.length)h+=fold(d.nb.length,'Neighbors',`<div class="tw"><table class="t"><tr><th>Neighbor</th><th>AS</th><th>State</th><th>Up/Down</th><th>Prefixes</th></tr>${[...d.nb].sort((a,b)=>(a.est-b.est)||((a.h??1e9)-(b.h??1e9))).map(n=>`<tr><td>${esc(n.ip)}</td><td>${n.as}</td><td class="${n.est?'good':'bad'}">${n.est?'Established':esc(n.st)}</td><td>${esc(n.up)}</td><td class="${n.est&&!n.pfx?'wrn':''}">${n.est?n.pfx:'—'}</td></tr>`).join('')}</table></div>`);
   for(const r of d.routes||[])h+=`<div class="small">${r.dir==='advertised'?'Advertised to':'Received from'} ${esc(r.ip)}: <b>${r.n}</b></div>`;return h},
  vpn:d=>{let h='';if(d.ikedbg&&d.ikedbg.length)h+=`<div class="small" style="font-weight:700;margin-top:4px">IKE debug</div><div class="tw"><table class="t"><tr><th>Gateway</th><th>Peer</th><th>Sent / rcvd</th><th>Phase 1</th><th>Phase 2</th><th>Errors</th></tr>${d.ikedbg.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.peer||'')}</td><td>${g.sent} / ${g.rcvd}</td><td class="${g.p1?'good':'bad'}">${g.p1?'up':'no'}</td><td class="${g.p2?'good':'bad'}">${g.p2?'up':'no'}</td><td class="${g.ev.length?'bad':''}">${esc(g.ev.join(', ')||'—')}</td></tr>`).join('')}</table></div>`;const T=d.tun||[];const trow=t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.peer)}</td><td class="${t.up===0?'bad':t.up<t.tot?'wrn':'good'}">${t.up}/${t.tot}</td><td>${t.rx.toLocaleString()}</td><td>${t.tx.toLocaleString()}</td><td class="${t.rxe+t.txe?'wrn':''}">${(t.rxe+t.txe).toLocaleString()}</td></tr>`;const hd='<tr><th>Tunnel</th><th>Peer</th><th>Phase 2 up</th><th>RX pkts</th><th>TX pkts</th><th>Errors</th></tr>';
@@ -1450,7 +1504,7 @@ const PB=[
    {t:'Busiest processes',w:'IPS or WAD at the top points to inspection load.',c:()=>'diagnose sys top 2 20 1',k:'top'}]},
  {id:'bgp',t:'BGP neighbor down',ic:'bgp',d:'State first, then reachability, then what the session says when it fails.',f:['nb'],s:[
    {t:'Neighbor states',w:'Active / Connect / Idle each mean something different.',c:()=>'get router info bgp summary',k:'bgpsum'},
-   {t:'Neighbor detail',w:'Last error, timers, update-source.',c:()=>`get router info bgp neighbors ${PBF.nb||'<ip>'}`,k:'bgpnbr'},
+   {t:'Neighbor detail',w:'Last error, timers, update-source.',c:()=>`get router info bgp neighbors ${PBF.nb||'<ip>'}`,k:'bgpdet'},
    {t:'Route to the neighbor',w:'Is it reached over a tunnel or link that is down?',c:()=>'get router info routing-table all',k:'rt'},
    {t:'TCP 179 on the wire',w:'SYNs with no reply = path or ACL; reset = peer not configured.',c:()=>`diagnose sniffer packet any 'host ${PBF.nb||'<ip>'} and tcp port 179' 4 0 l`,a:'pkt'},
    {t:'BGP debug',w:'Socket errors and NOTIFICATION codes in plain words.',c:()=>'diagnose ip router bgp level info\ndiagnose ip router bgp all enable\ndiagnose debug enable\n(wait up to 2 min, then:)\ndiagnose debug disable\ndiagnose ip router bgp all disable\ndiagnose debug reset',a:'bgpdbg'}]},
@@ -1465,7 +1519,7 @@ const PB=[
    {t:'Monitored and heartbeat ports',w:'A flapping monitored port causes failovers.',c:()=>'get system interface physical',k:'ifphys'},
    {t:'Load on the primary',w:'Rule out a box too busy to send heartbeats.',c:()=>'get system performance status',k:'perf'}]}];
 function stepDone(st,s,pid,i){if(s.m)return!!(PBM[pid]&&PBM[pid][i]);if(!st)return false;if(s.k)return st.seen.has(s.k);if(s.a==='flow')return st.areas.flow.sev>=0;if(s.a==='pkt')return st.areas.pkt.sev>=0;if(s.a==='ike')return!!(st.dbg&&st.dbg.ike);if(s.a==='bgpdbg')return!!(st.dbg&&st.dbg.bgp);return false}
-const SA={ifphys:'if',rt:'rt',vpnsum:'vpn',ikegw:'vpn',perf:'res',sdwanhc:'sdwan',sdwansvc:'sdwan',nic:'if',top:'res',bgpsum:'bgp',bgpnbr:'bgp',conserve:'res',sess:'sess',ha:'ha'};
+const SA={ifphys:'if',rt:'rt',vpnsum:'vpn',ikegw:'vpn',perf:'res',sdwanhc:'sdwan',sdwansvc:'sdwan',nic:'if',top:'res',bgpsum:'bgp',bgpnbr:'bgp',bgpdet:'bgp',conserve:'res',sess:'sess',ha:'ha'};
 function stepResult(st,s){const a=s.k?SA[s.k]:s.a==='ike'?'vpn':s.a==='bgpdbg'?'bgp':s.a;if(!a||!st)return null;const fs=st.areas[a].f.map(f=>({...f,area:a})).filter(f=>s.a==='ike'?/IKE debug/.test(f.msg):s.a==='bgpdbg'?/BGP debug/.test(f.msg):true);return fs.sort((x,y)=>SEV[y.sev]-SEV[x.sev])[0]||null}
 VX.playbooks=st=>{FLIST=[];const pb=PB.find(p=>p.id===PBID);
   if(!pb)return`<div class="view"><div class="eyebrow">Tools</div><h1>Playbooks</h1><p class="mute" style="margin:6px 0 18px;max-width:70ch">Start from the symptom the customer reports. Each playbook gives you the commands in the right order and ticks each step off as its output lands in the log.</p>
