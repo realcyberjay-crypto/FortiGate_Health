@@ -79,7 +79,18 @@ h1{font:700 30px/1.15 var(--disp);letter-spacing:-.025em;margin:0}h2{font:600 17
 .pill{font:600 10.5px var(--sans);letter-spacing:.02em;border-radius:999px;padding:2px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
 /* area view */
 .ahead{display:flex;align-items:center;gap:14px;margin-bottom:18px}.ahead .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.ahead .ic svg.i{width:24px;height:24px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13.5px;margin:4px 0 10px}.kv span{color:var(--mute)}.kv .bad{color:var(--red)}.kv .good{color:var(--green)}.kv .wrn{color:var(--amber)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13.5px;margin:4px 0 10px}.rtwrap{padding:12px}.rtscroll{overflow-x:auto}.rtmap{width:100%;min-width:780px;height:auto;display:block;font:12.5px var(--sans)}
+.rtmap text{fill:var(--ink)}.rtmap .rs{fill:var(--mute);font-size:11px}.rtmap .rl{fill:var(--ink2,var(--mute));font-size:11.5px}.rtmap .bad{fill:var(--red)}.rtmap .fw{fill:#fff;font-size:14px}.rtmap .fw2{fill:#fff;opacity:.85;font-size:11px}
+.rtmap .rn{cursor:pointer}.rtmap .rn:hover rect{stroke-width:2.4}
+.rtleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin-top:8px}.rtleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rtbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.rtbar input{flex:1 1 240px;font:14px var(--mono);padding:8px 12px;border-radius:99px;color:var(--ink)}
+.rtc{display:inline-block;min-width:22px;text-align:center;font:700 11px var(--mono);padding:2px 6px;border-radius:6px;background:var(--gl3,rgba(127,127,127,.12))}
+.rt-C{color:var(--green)}.rt-S{color:var(--amber)}.rt-B{color:var(--violet,var(--accent))}.rt-O{color:var(--accent)}
+.rtt tr.ecmp td{color:var(--mute)}
+.evt td{vertical-align:top}.evt .mono{font-family:var(--mono);font-size:12px;white-space:nowrap}.evc{display:inline-block;padding:1px 8px;border-radius:8px;font-size:11px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.evd{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 12px}.evd del{color:var(--red)}.evd ins{color:var(--green);text-decoration:none}.evt .bad{color:var(--red)}.evt .good{color:var(--green)}
+.vdmap{display:block;max-width:none}#vdf select{min-width:120px}.trres{padding:6px 2px;line-height:1.6}.trres .good{color:var(--green)}.trres .bad,.trres.bad{color:var(--red)}.trres .wrn{color:var(--amber)}
+.kv span{color:var(--mute)}.kv .bad{color:var(--red)}.kv .good{color:var(--green)}.kv .wrn{color:var(--amber)}
 .bar{height:8px;border-radius:4px;background:var(--panel3);position:relative;overflow:hidden;margin:4px 0 10px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:4px;transition:width .6s var(--ease)}
 .bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--red);opacity:.6}.bar u.g{background:var(--amber)}
 .blab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}.blab b{font:600 12px var(--mono)}
@@ -363,7 +374,7 @@ textarea{border-radius:16px}
       <li>Open the session, click <b>Watch log</b> and pick that file. Chrome or Edge, from the downloaded copy or the GitHub Pages link.</li>
       <li>With VDOMs, run <code>config global</code> for system commands and <code>config vdom</code> / <code>edit &lt;vdom&gt;</code> for routing, SD-WAN and VPN.</li>
     </ol><p class="note">SecureCRT and MobaXterm work too: enable session logging to a file the same way.</p></div>
-    <div class="card"><div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">Health-check command pack</h2><button class="pri" id="copypack">Copy pack</button></div><pre class="pack" id="pack"></pre></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">Health-check command pack</h2><button class="pri" id="copypack">Copy pack</button></div><label class="small mute" style="display:flex;align-items:center;gap:8px;margin:10px 0 4px">Multi-VDOM? VDOM names <input id="packvd" placeholder="e.g. root, CUST-A (leave empty for single VDOM)" spellcheck="false" style="flex:1"></label><pre class="pack" id="pack"></pre></div>
   </section>
   <p class="note" id="srcnote" hidden></p>
 </div></main>
@@ -382,7 +393,7 @@ const TH_DEF={cpuW:75,cpuC:90,memW:82,memC:88,lossW:1,lossC:5,latW:150,jitW:30,s
 const PROMPT=/^([A-Za-z0-9_.\-]{1,40})(?: \(([A-Za-z0-9_.\-]+)\))? ([#$]) ?(.*)$/;
 const HDR=/^Output of (.+?)(?: in VDOM '([^']+)')?:\s*$/;
 function splitBlocks(text){const L=cleanText(text).split('\n'),B=[];let cur=null,host='',vd='';
-  const start=(cmd,vdom,i)=>{if(cur)cur.done=true;cur={host,vdom:vdom==='global'||vdom==='vdom'?'':vdom,cmd:cmd.trim(),lines:[],line:i,done:false};B.push(cur)};
+  const start=(cmd,vdom,i)=>{if(cur)cur.done=true;cur={host,vdom:vdom==='global'||vdom==='vdom'?'':vdom,ctx:vdom||'',cmd:cmd.trim(),lines:[],line:i,done:false};B.push(cur)};
   for(let i=0;i<L.length;i++){const ln=L[i];let m=ln.match(HDR);
     if(m){start(m[1],m[2]||vd,i);const nx=(L[i+1]||'').trim();if(nx===m[1].trim())i++;continue}
     m=ln.match(PROMPT);
@@ -442,6 +453,12 @@ const CMDS=[
  ['fswconn',/switch-controller\s+get-conn-status/],
  ['fapwtp',/wlac\s+-[cd]\s+wtp/],
  ['emstest',/fctems\s+test-conn|fctems\s+verify/],
+ ['revlist',/revision\s+list\s+conf/],
+ ['logdisp',/^e\w*\s+log\s+disp/],
+ ['logflt',/^e\w*\s+log\s+filter/],
+ ['sdwcfg',/^sh\w*\s+(full-conf\w*\s+)?sys\w*\s+(sdwan|virtual-wan-link)\b/],
+ ['sysset',/^(sh\w*\s+(full-conf\w*\s+)?|g\w*\s+)sys\w*\s+settings\b/],
+ ['vdlink',/^sh\w*\s+(full-conf\w*\s+)?sys\w*\s+vdom-link\b/],
  ['dbg',/^d\w*\s+(debug(?!\s+(crashlog|config-error-log))|vpn\s+ike\s+log|ip\s+router\s+bgp)\b/],
  ['nav',/^(config\s+(global|vdom)|end|next|edit\s+\S+|exit)\s*$/]];
 const classify=cmd=>{const c=cmd.toLowerCase().replace(/^(dia|diag|diagnose|di)\s/,'diagnose ');for(const[k,rx]of CMDS)if(rx.test(c))return k;return null};
@@ -501,12 +518,19 @@ P.sdwanhc=b=>{const hcs=[];let cur=null;for(const l of b.lines){let m;if(m=l.mat
       if(x.sla==='0x0'&&x.loss<TH.lossC&&x.lat<TH.latW)f.push(F('info',`${x.ifn} is alive but meets no SLA target on ${h.name} (sla_map=0x0).`))}}
   if(!f.length&&hcs.length)f.push(F('ok',`All ${hcs.reduce((a,h)=>a+h.m.length,0)} members alive and inside SLA on ${hcs.length} health check(s).`));
   return{area:'sdwan',data:{hcs},f}};
-P.sdwansvc=b=>{const svcs=[];let cur=null;for(const l of b.lines){let m;if(m=l.match(/^Service\((\d+)\)/)){cur={id:+m[1],mode:'',mem:[]};svcs.push(cur);continue}if(!cur)continue;
-    if(m=l.match(/Mode\((\w+)\)/))cur.mode=m[1];if(m=l.match(/^\s*(\d+):\s*Seq_num\((\d+)\s+([^)]+)\),\s*(\w+),.*?sla\((0x[0-9a-f]+)\).*?cfg_order\((\d+)\)(.*)$/i))cur.mem.push({rank:+m[1],ifn:m[3],state:m[4],sla:m[5],cfg:+m[6],sel:/selected/.test(m[7])})}
-  const f=[];for(const s of svcs){const first=s.mem[0];const pref=s.mem.slice().sort((a,b)=>a.cfg-b.cfg)[0];
-    if(first&&pref&&first.ifn!==pref.ifn)f.push(F('warn',`Rule ${s.id} (${s.mode}): traffic is on ${first.ifn}, not the preferred member ${pref.ifn} (${pref.state}${pref.sla==='0x0'?', out of SLA':''}).`));
-    else if(first)f.push(F('ok',`Rule ${s.id} (${s.mode}): using ${first.ifn}${s.mem.filter(m=>m.sel).length>1?` (+${s.mem.filter(m=>m.sel).length-1} more selected)`:''}.`));
+P.sdwansvc=b=>{const svcs=[];let cur=null,sub=false;for(const l of b.lines){let m;if(m=l.match(/^Service\((\d+)\)/)){cur={id:+m[1],mode:'',hash:'',tie:'',factor:'',hc:'',mem:[]};svcs.push(cur);sub=false;continue}if(!cur)continue;
+    if(m=l.match(/Tie break:\s*(\S+)/i))cur.tie=m[1];if(m=l.match(/Mode\(([^)]*)\)/)){cur.mode=m[1].trim().split(/\s+/)[0];const h=m[1].match(/hash-mode=(\S+)/);if(h)cur.hash=h[1]}
+    if(m=l.match(/link-cost-factor\(([^)]+)\)/))cur.factor=m[1];if(m=l.match(/hea?lth-check\(([^)]+)\)/))cur.hc=m[1];
+    if(/^\s*Member sub interface/i.test(l)){sub=true;continue}if(/^\s*Members\(/i.test(l)){sub=false;continue}if(sub)continue;
+    if(m=l.match(/^\s*(\d+):\s*Seq_num\((\d+)(?:\s+([^\s)]+))?(?:\s+([^)]*))?\),\s*(\w+)(.*)$/)){const r=m[6],co=r.match(/cfg_order\((\d+)\)/);cur.mem.push({rank:+m[1],seq:+m[2],ifn:m[3]||'seq '+m[2],zone:m[4]||'',state:m[5],sla:(r.match(/sla\((0x[0-9a-f]+)\)/i)||[])[1]||'',cfg:co?+co[1]:null,loss:(r.match(/packet loss:\s*([\d.]+)%/)||[])[1],sel:/selected/.test(r)})}}
+  const f=[];for(const s of svcs){const first=s.mem[0];const hasCfg=s.mem.some(m=>m.cfg!=null);const pref=hasCfg?s.mem.slice().sort((a,b)=>a.cfg-b.cfg)[0]:null;const sel=s.mem.filter(m=>m.sel);
+    if(!s.hash&&first&&pref&&first.ifn!==pref.ifn)f.push(F('warn',`Rule ${s.id} (${s.mode}): traffic is on ${first.ifn}, not the preferred member ${pref.ifn} (${pref.state}${pref.sla==='0x0'?', out of SLA':''}).`));
+    else if(s.hash)f.push(F('ok',`Rule ${s.id} load-balances across ${sel.map(m=>m.ifn).join(', ')||'its members'} with hash-mode ${s.hash}.`));
+    else if(first)f.push(F('ok',`Rule ${s.id} (${s.mode}${s.factor?`, by ${s.factor}`:''}): using ${first.ifn}${sel.length>1?`; ${sel.length-1} other selected member${sel.length>2?'s':''} wait${sel.length>2?'':'s'} as backup`:''}.`));
     const dead=s.mem.filter(m=>m.state!=='alive');if(dead.length)f.push(F('info',`Rule ${s.id}: ${dead.map(m=>m.ifn).join(', ')} dead, not usable.`))}
+  const lb=svcs.filter(s=>s.hash),one=svcs.filter(s=>!s.hash&&s.mem.length>1);
+  for(const s of lb)f.push(F('info',`Rule ${s.id} hash-mode ${s.hash}: ${HASH[s.hash]||''}`));
+  if(one.length){const ties=[...new Set(one.map(s=>s.tie).filter(Boolean))];f.push(F('info',`No load balancing in rule${one.length>1?'s':''} ${one.map(s=>s.id).join(', ')} (${[...new Set(one.map(s=>s.mode))].join('/')} mode): each new session goes to one best member; the others only take over on failure or an SLA change.${ties.length?` Ties are broken by ${ties.map(t=>TIEB[t]||t).join(' / ')}.`:''} To spread sessions, enable load-balance on the rule and pick a hash-mode.`,'show system sdwan'))}
   return{area:'sdwan',data:{svcs},f}};
 const upHours=u=>{let m;if(!u||u==='never')return null;if(m=u.match(/^(\d+):(\d+):(\d+)$/))return+m[1]+m[2]/60;let h=0;for(const[,n,k]of u.matchAll(/(\d+)([ywdhm])/g))h+=+n*{y:8760,w:168,d:24,h:1,m:1/60}[k];return h};
 const fmtUp=h=>h==null?'never':h<1?Math.round(h*60)+' min':h<48?h.toFixed(1)+' h':Math.round(h/24)+' days';
@@ -553,11 +577,14 @@ P.vpnsum=b=>{const tun=[];for(const l of b.lines){const m=l.match(/^'([^']+)'\s+
   return{area:'vpn',data:{tun,groups},f}};
 P.ikegw=b=>{const t=b.lines.join('\n'),gws=[];for(const part of t.split(/\n(?=vd:\s)/)){const g=k=>(part.match(new RegExp('^'+k+':\\s*(.+)$','m'))||[])[1];const name=g('name');if(!name)continue;
     const ike=part.match(/IKE SA:\s*created\s+(\d+)\/(\d+)\s+established\s+(\d+)\/(\d+)/),ips=part.match(/IPsec SA:\s*created\s+(\d+)\/(\d+)\s+established\s+(\d+)\/(\d+)/),addr=(g('addr')||'').match(/(\S+?):\d+\s*->\s*(\S+?):\d+/);
-    gws.push({name,ifn:(g('interface')||'').split(/\s+/)[0],local:addr?addr[1]:'',peer:addr?addr[2]:'',ver:g('version'),ikeUp:ike?+ike[3]:null,ikeTry:ike?+ike[2]:null,ipsUp:ips?+ips[3]:null,created:g('created')})}
+    gws.push({name,ifn:(g('interface')||'').split(/\s+/)[0],local:addr?addr[1]:'',peer:addr?addr[2]:'',ver:g('version'),ikeUp:ike?+ike[3]:null,ikeTry:ike?+ike[2]:null,ipsUp:ips?+ips[3]:null,created:g('created'),ikeEstTot:ike?+ike[4]:null,age:/^\d+s ago/.test(g('created')||'')?parseInt(g('created')):null,life:+((part.match(/lifetime\/rekey:\s*(\d+)/)||[])[1]||86400)})}
   const f=[];for(const x of gws){if(x.local==='0.0.0.0')f.push(F('crit',`${x.name}: local address is 0.0.0.0. Interface ${x.ifn} has no IP (down or DHCP failed), so IKE can't even start.`,`get system interface physical`));
     if(x.ikeUp===0&&x.ikeTry>0)f.push(F('crit',`${x.name}: phase 1 never establishes (${x.ikeTry} attempts, 0 established). Check peer reachability on UDP 500/4500, PSK, IKE version and proposals.`,`diagnose vpn ike log filter rem-addr4 ${x.peer}`));
     else if(x.ikeUp>0&&x.ipsUp===0)f.push(F('crit',`${x.name}: phase 1 up but no phase 2: selectors (subnets) or phase-2 proposals don't match the far end.`,`diagnose vpn tunnel list name ${x.name}`));
-    else if(x.ikeUp>0)f.push(F('ok',`${x.name}: IKE v${x.ver} and IPsec SAs established.`))}
+    else if(x.ikeUp>0)f.push(F('ok',`${x.name}: IKE v${x.ver} and IPsec SAs established${x.age!=null?`, gateway up ${fmtUp(x.age/3600)}`:''}.`))}
+  for(const x of gws){if(x.age==null||x.ikeEstTot==null)continue;x.expect=Math.max(1,Math.round(x.age/x.life));const dur=fmtUp(x.age/3600);
+    if(x.ikeEstTot>0&&x.ikeTry>x.ikeEstTot)f.push(F('warn',`${x.name}: ${x.ikeTry-x.ikeEstTot} of ${x.ikeTry} phase-1 negotiations failed in the ${dur} since the gateway came up.`,`diagnose vpn ike log filter rem-addr4 ${x.peer}`));
+    if(x.ikeEstTot>x.expect*1.5+3){x.flappy=true;f.push(F('warn',`${x.name}: phase 1 came up ${x.ikeEstTot} times in ${dur}; with a ${x.life}s lifetime about ${x.expect} is normal. The tunnel keeps dropping and renegotiating: check DPD, NAT and loss on ${x.ifn}.`,`diagnose vpn ike log filter rem-addr4 ${x.peer}`))}}
   return{area:'vpn',data:{gws},f}};
 P.tunlist=b=>{const t=b.lines.join('\n'),tl=[];for(const part of t.split(/\n(?=name=)/)){const nm=part.match(/^name=(\S+)/m);if(!nm)continue;const ends=part.match(/(\S+?):\d+->(\S+?):\d+/),sas=[...part.matchAll(/proxyid=(\S+).*?sa=(\d+)/g)];
     tl.push({name:nm[1],peer:ends?ends[2]:'',p2:sas.map(m=>({id:m[1],sa:+m[2]})),dpd:(part.match(/dpd:.*?count=(\d+)/)||[])[1]})}
@@ -624,12 +651,20 @@ P.bgpdet=b=>{const det={},f=[];let n=null,af=null;
     if(x.chold&&x.hold&&x.chold!==x.hold&&up)f.push(F('info',`BGP ${ip}: negotiated hold time ${x.hold}s differs from configured ${x.chold}s (the lower value wins).`));
     if(up)f.push(F('ok',`BGP ${ip} (AS ${x.ras}) established${x.upfor?` for ${x.upfor}`:''}: ${v4.acc??'?'} prefixes accepted, ${v4.ann??'?'} announced.`))}
   return{area:'bgp',data:{det},f}};
-P.rt=b=>{const R=[];let last=null;for(const l of b.lines){let m=l.match(new RegExp('^([A-Z][A-Z*\\s]{0,4}?)\\s+'+IPRX+'\\/(\\d+)\\s+(?:\\[[^\\]]+\\]\\s+)?(?:via\\s+'+IPRX+'(?:\\s*\\([^)]*\\))?,\\s*([\\w.\\-]+)|is directly connected,\\s*([\\w.\\-]+))'));
-    if(m){last={code:m[1].trim(),net:m[2],p:+m[3],via:m[4]||'',ifn:m[5]||m[6]};R.push(last);continue}
-    m=l.match(new RegExp('^([A-Z][A-Z*\\s]{0,4}?)\\s+'+IPRX+'\\/(\\d+)\\s+(?:\\[[^\\]]+\\]\\s+)?via\\s+([\\w.\\-]+)\\s+tunnel\\s+'+IPRX));if(m){last={code:m[1].trim(),net:m[2],p:+m[3],via:m[5],ifn:m[4]};R.push(last);continue}
-    m=l.match(new RegExp('^\\s+\\[[^\\]]+\\]\\s+via\\s+'+IPRX+'(?:\\s*\\([^)]*\\))?,\\s*([\\w.\\-]+)'));if(m&&last)R.push({...last,via:m[1],ifn:m[2],ecmp:1})}
+P.rt=b=>{const R=[];let last=null;
+  const rest=t=>{const o={};let m;
+    if(m=t.match(/\[(\d+)\/(\d+)\]/)){o.ad=+m[1];o.met=+m[2]}
+    if(/^\s*(?:\[\d+\/\d+\]\s*)?is directly connected/.test(t)&&(m=t.match(/is directly connected,\s*([\w.\-:]+)/)))o.ifn=m[1];
+    else if(m=t.match(new RegExp('via\\s+'+IPRX+'(?:\\s*\\[\\d+\\])?(?:\\s*\\(recursive\\s+(?:via\\s+([\\w.\\-:]+)\\s+tunnel\\s+'+IPRX+'|is directly connected,\\s*([\\w.\\-:]+))\\))?(?:,\\s*([A-Za-z][\\w.\\-:]*))?'))){o.via=m[1];o.rec=m[2]||m[4]||'';o.recpeer=m[3]||'';o.ifn=m[5]||o.rec||''}
+    else if(m=t.match(new RegExp('via\\s+([A-Za-z][\\w.\\-:]*)\\s+tunnel\\s+'+IPRX))){o.ifn=m[1];o.via=m[2]}
+    else return null;
+    if(m=t.match(/,\s*(\d[\dwdhms:]*[\dwdhms])\s*(?:,|$)/))o.age=m[1];
+    return o};
+  for(const l of b.lines){let m=l.match(new RegExp('^([A-Z][A-Za-z0-9*]{0,2}(?:\\s[A-Z0-9]{1,2})?\\*?)\\s+'+IPRX+'\\/(\\d+)\\s+(.*)$'));
+    if(m){const o=rest(m[4]);if(!o)continue;last={code:m[1].replace(/\s+/g,' ').trim(),net:m[2],p:+m[3],via:'',...o};R.push(last);continue}
+    m=l.match(/^\s+(\[\d+\/\d+\].*via.*)$/);if(m&&last){const o=rest(m[1]);if(o)R.push({...last,via:'',rec:'',recpeer:'',age:last.age,...o,ecmp:1})}}
   const f=[];const def=R.filter(r=>r.p===0);if(!def.length)f.push(F('warn','No default route in the table: internet-bound traffic has nowhere to go.'));else f.push(F('ok',`Default route via ${[...new Set(def.map(d=>d.ifn))].join(' + ')}.`));
-  const cnt={};for(const r of R)cnt[r.code[0]]=(cnt[r.code[0]]||0)+1;
+  const cnt={};for(const r of R)if(!r.ecmp)cnt[r.code[0]]=(cnt[r.code[0]]||0)+1;
   return{area:'rt',data:{routes:R,cnt},f}};
 P.ntp=b=>{const t=b.lines.join('\n'),f=[];const sy=(t.match(/synchronized:\s*(\w+)/)||[])[1];const sv=[...t.matchAll(/ipv(\d) server\(([^)]+)\)\s*(\S+)?\s*--\s*(\w+)\((0x[0-9a-f]+)\)(.*)/g)].map(m=>({v:m[1],name:m[2],ip:m[3]||'',st:m[4],sel:/selected/.test(m[6])}));
   if(sy==='no')f.push(F('crit','NTP is NOT synchronised: log timestamps, certificates, FortiToken and HA can all misbehave.','execute time'));else if(sy)f.push(F('ok',`NTP synchronised${sv.find(x=>x.sel)?` to ${sv.find(x=>x.sel).name}`:''}.`));
@@ -796,19 +831,131 @@ P.fapwtp=b=>{const A=[];let cur=null;for(const l of b.lines){let m;if(m=l.match(
 const GEN_BAD=/\b(fail(ed|ure|s)?|errors?(?!\s*[:=]\s*0\b)|down\b|time(d)? ?out|denied|mismatch|not (connected|found|reachable|running|established|available|ready|synchroni[sz]ed)|unreachable|invalid|dead\b|refused|crash(ed)?|panic|out[- ]of[- ]sync|no response|cannot|can't|unable|reject(ed)?|expired|blocked)\b|\b100(\.0+)?% packet loss\b/i;
 const GEN_OK0=/\b(errors?|drops?|dropped|fail(ed|s|ures)?|lost|timeouts?)\s*[:=]\s*0\b|\b0 (errors|dropped|failed|failures)\b|:\s*0+$/i;
 function genericBlock(b){if(/^(sh(ow)?|conf\w*|set|unset|edit|next|end|abort|get\s+system\s+interface\s*$)/i.test(b.cmd)||/\?\s*$/.test(b.cmd))return null;const L=b.lines.filter(l=>l.trim());if(!L.length)return null;
-  if(/^(Unknown action|command parse error|Command fail)/i.test(L[0]))return{area:'misc',data:{gen:[{cmd:b.cmd,n:L.length,hits:[]}]},f:[F('warn',`"${b.cmd}": the FortiGate rejected this command (${L[0].trim().slice(0,60)}). Check the syntax for this FortiOS version.`)]}
+  if(/^(Unknown action|command parse error|Command fail)/i.test(L[0])){const fix=b.cmd.replace(/^i?agnose\b/i,'diagnose').replace(/^et\s/i,'get ').replace(/^xecute\b/i,'execute').replace(/^how\s/i,'show ');return{area:'misc',data:{gen:[{cmd:b.cmd,n:L.length,hits:[]}]},f:[fix!==b.cmd?F('warn',`"${b.cmd}": the first letter was lost when pasting, so the FortiGate rejected it. Run it again as "${fix}".`,fix):F('warn',`"${b.cmd}": the FortiGate rejected this command (${L[0].trim().slice(0,60)}). Check the syntax for this FortiOS version${b.ctx==='global'?', and that it is not a per-VDOM command run under config global':''}.`)]}}
   const hits=L.filter(l=>GEN_BAD.test(l)&&!GEN_OK0.test(l)).slice(0,8);const f=[];
   for(const h of hits.slice(0,5))f.push(F(/fail|denied|mismatch|crash|panic|refused|reject|out.of.sync|unreachable|expired|blocked/i.test(h)?'warn':'info',`${b.cmd}: ${h.trim().slice(0,160)}`));
   if(hits.length>5)f.push(F('info',`${b.cmd}: ${hits.length-5} more notable line${hits.length-5>1?'s':''}.`));
   if(!hits.length)f.push(F('info',`${b.cmd}: ${L.length} line${L.length>1?'s':''} read, nothing that looks like an error.`));
   return{area:'misc',data:{gen:[{cmd:b.cmd,n:L.length,hits}]},f}}
 /* ---------- build state from all blocks ---------- */
-const AREAS=[['system','System & time'],['res','CPU, memory & processes'],['if','Interfaces'],['sdwan','SD-WAN'],['bgp','BGP'],['vpn','IPsec VPN'],['ha','High availability'],['sess','Sessions'],['rt','Routing table'],['arp','ARP / neighbours'],['pkt','Packet capture (sniffer)'],['flow','Debug flow'],['igp','OSPF & BFD'],['svc','FortiGuard, auth & logging'],['fabric','FortiSwitch & FortiAP'],['misc','Other commands']];
-const NEED={igp:[],misc:[],svc:[],fabric:[],pkt:[],flow:[],arp:['arp'],system:['status'],res:['perf','conserve','top'],if:['ifphys','nic'],sdwan:['sdwanhc','sdwansvc'],bgp:['bgpsum'],vpn:['vpnsum','ikegw'],ha:['ha'],sess:['sess'],rt:['rt']};
-const RUN={status:'get system status',perf:'get system performance status',conserve:'diagnose hardware sysinfo conserve',top:'diagnose sys top 2 20 1',ifphys:'get system interface physical',nic:'diagnose hardware deviceinfo nic <port>',sdwanhc:'diagnose sys sdwan health-check',sdwansvc:'diagnose sys sdwan service4',bgpsum:'get router info bgp summary',vpnsum:'get vpn ipsec tunnel summary',ikegw:'diagnose vpn ike gateway list',ha:'get system ha status',sess:'diagnose sys session stat',rt:'get router info routing-table all',arp:'get system arp',ntp:'diagnose sys ntp status'};
-const VDOMED=new Set(['sesslist','sdmember','linkmon','proute','ospfnbr','ospfif','bfd','tundet','bgpsum','bgpnbr','bgpdet','vpnsum','ikegw','tunlist','rt','sdwanhc','sdwansvc','arp','sess']);
+const AREAS=[['system','System & time'],['evt','Events & config changes'],['res','CPU, memory & processes'],['if','Interfaces'],['sdwan','SD-WAN'],['bgp','BGP'],['vpn','IPsec VPN'],['ha','High availability'],['sess','Sessions'],['rt','Routing table'],['vdom','VDOMs & inter-VDOM links'],['arp','ARP / neighbours'],['pkt','Packet capture (sniffer)'],['flow','Debug flow'],['igp','OSPF & BFD'],['svc','FortiGuard, auth & logging'],['fabric','FortiSwitch & FortiAP'],['misc','Other commands']];
+const NEED={evt:['revlist'],vdom:[],igp:[],misc:[],svc:[],fabric:[],pkt:[],flow:[],arp:['arp'],system:['status'],res:['perf','conserve','top'],if:['ifphys','nic'],sdwan:['sdwanhc','sdwansvc','sdwcfg'],bgp:['bgpsum'],vpn:['vpnsum','ikegw'],ha:['ha'],sess:['sess'],rt:['rt']};
+const RUN={revlist:'execute revision list config',sdwcfg:'show system sdwan',status:'get system status',perf:'get system performance status',conserve:'diagnose hardware sysinfo conserve',top:'diagnose sys top 2 20 1',ifphys:'get system interface physical',nic:'diagnose hardware deviceinfo nic <port>',sdwanhc:'diagnose sys sdwan health-check',sdwansvc:'diagnose sys sdwan service4',bgpsum:'get router info bgp summary',vpnsum:'get vpn ipsec tunnel summary',ikegw:'diagnose vpn ike gateway list',ha:'get system ha status',sess:'diagnose sys session stat',rt:'get router info routing-table all',arp:'get system arp',ntp:'diagnose sys ntp status'};
+/* ---------- load balancing: hash modes explained ---------- */
+const HASH={'round-robin':'each new session goes to the next member in turn. Even spread, but one user\'s sessions leave on different links (and public IPs), which can break apps that tie a login to the source IP (banking, SaaS, some VPN clients).',
+ 'source-ip-based':'every session from one source IP uses the same member. Stable per user, but a few heavy users, or many users behind one NAT or proxy address, can fill one link while the other stays idle.',
+ 'source-dest-ip-based':'each source and destination pair sticks to one member. Spreads better than source-ip, but is still uneven when a few big flows (backups, large downloads) carry most of the traffic.',
+ 'inbandwidth':'new sessions go to the member with the most spare download bandwidth. Needs a realistic estimated-downstream-bandwidth on each interface.',
+ 'outbandwidth':'new sessions go to the member with the most spare upload bandwidth. Needs a realistic estimated-upstream-bandwidth on each interface.',
+ 'bibandwidth':'new sessions go to the member with the most spare bandwidth in both directions. Needs estimated bandwidth set on each interface.',
+ 'weight-based':'sessions are shared out in proportion to each member\'s weight. Check the weights: equal weights give an even per-session split.',
+ 'usage-based':'spillover: the first member takes everything until it passes its spillover threshold, then new sessions move to the next. A second link sitting idle is expected.',
+ 'measured-volume-based':'keeps the traffic volume on each member in line with its volume ratio. Uneven session counts are normal.'};
+const SMODE={priority:'lowest link cost wins (by the link-cost-factor), one member at a time',sla:'first member in the configured order that meets the SLA, one at a time',manual:'first alive member in the configured order',auto:'best member by link quality, one at a time','load-balance':'load-balances across the members'};
+const TIEB={cfg:'configuration order',fib:'best route match (fib-best-match)',zone:'zone',input:'input device','input-device':'input device','cfg-order':'configuration order','fib-best-match':'best route match'};
+P.sdwcfg=b=>{const stack=[],o={status:'',lbm:'',full:/full-conf/i.test(b.cmd),members:{},svcs:[]};let cur=null;
+  for(const l of b.lines){const t=l.trim();let m;
+    if(m=t.match(/^config\s+(\S+)/)){stack.push(m[1]);cur=null;continue}
+    if(t==='end'){stack.pop();cur=null;continue}
+    const sec=stack[stack.length-1]||'';
+    if(m=t.match(/^edit\s+"?([^"]+)"?$/)){if(sec==='members'&&stack.length===2){cur=o.members[m[1]]={id:m[1]}}else if(sec==='service'&&stack.length===2){cur={id:+m[1],name:'',mode:'',lb:false,hash:'',tie:'',prio:''};o.svcs.push(cur)}else cur=null;continue}
+    if(t==='next'){cur=null;continue}
+    if(!(m=t.match(/^set\s+(\S+)\s+(.+)$/)))continue;const k=m[1],v=m[2].replace(/"/g,'').trim();
+    if(stack.length===1){if(k==='status')o.status=v;if(k==='load-balance-mode')o.lbm=v;continue}
+    if(!cur)continue;
+    if(sec==='members'){if(k==='interface')cur.ifn=v;if(k==='weight')cur.weight=+v;if(k==='volume-ratio')cur.volr=+v;if(/spillover-threshold/.test(k))cur.spill=(cur.spill||0)+(+v)}
+    if(sec==='service'){if(k==='name')cur.name=v;if(k==='mode'){cur.mode=v;if(v==='load-balance')cur.lb=true}if(k==='load-balance'&&v==='enable')cur.lb=true;if(k==='hash-mode')cur.hash=v;if(k==='tie-break')cur.tie=v;if(k==='priority-members')cur.prio=v}}
+  const f=[];const dflt=!o.lbm;const lbm=o.lbm||'source-ip-based';o.lbmShown=lbm;o.lbmDefault=dflt;
+  if(!b.lines.some(l=>/config system (sdwan|virtual-wan-link)/.test(l)))return{area:'sdwan',data:{},f:[F('info','No SD-WAN configuration in this output.')]};
+  if(o.status==='disable')f.push(F('info','SD-WAN is disabled in this VDOM: routing (and v4-ecmp-mode for equal-cost routes) decides the path.','show full-configuration system settings | grep ecmp'));
+  else{f.push(F('info',`Traffic that matches no SD-WAN rule (the implicit rule) is spread with load-balance-mode ${lbm}${dflt?' (default: not set in the config)':''}: ${HASH[lbm]||'see the Fortinet docs for this mode.'}`));
+    const mem=Object.values(o.members);if(lbm==='weight-based'&&mem.length&&!mem.some(x=>x.weight))f.push(F('warn','load-balance-mode is weight-based but no member has a weight set, so the split may not be what was intended.','show full-configuration system sdwan'));
+    if(lbm==='usage-based'&&mem.length&&!mem.some(x=>x.spill))f.push(F('warn','load-balance-mode is usage-based (spillover) but no spillover threshold is set on the members: everything stays on the first member.','show full-configuration system sdwan'))}
+  for(const s of o.svcs.filter(x=>x.lb)){const h=s.hash||'round-robin';s.hashShown=h;f.push(F('info',`Rule ${s.id}${s.name?` "${s.name}"`:''} load-balances with hash-mode ${h}${s.hash?'':' (default)'}: ${HASH[h]||''}`))}
+  return{area:'sdwan',data:{lb:o},f}};
+P.sysset=b=>{const t=b.lines.join('\n');const m=t.match(/(?:set\s+v4-ecmp-mode\s+|v4-ecmp-mode\s*:\s*)(\S+)/);const grep=/\|\s*grep/.test(b.cmd);
+  if(!m&&!grep&&!/config system settings|opmode/.test(t))return{area:'sdwan',data:{},f:[]};
+  const mode=m?m[1]:'source-ip-based',dflt=!m;
+  return{area:'sdwan',data:{ecmp:{mode,dflt}},f:[F('info',`Equal-cost routes outside SD-WAN use v4-ecmp-mode ${mode}${dflt?' (default)':''}: ${HASH[mode]||''} With SD-WAN enabled in this VDOM, the SD-WAN load-balance-mode is used instead.`)]}};
+/* ---------- config revisions ---------- */
+P.revlist=b=>{const R=[];for(const l of b.lines){const m=l.match(/^\s*(\d+)\s+(\d{4}-\d\d-\d\d\s+\d\d:\d\d:\d\d)\s+(\S+)\s+(V\S+)\s+(.*)$/);if(m)R.push({id:+m[1],ts:m[2].replace(/\s+/,' '),admin:m[3],fw:m[4].replace(/^V(\d+\.\d+\.\d+).*$/,'$1'),c:m[5].trim()})}
+  const f=[];if(!R.length)return{area:'evt',data:{revs:[]},f:[F('warn','No configuration revisions saved: there is nothing to compare or roll back to. Enable revision-backup-on-logout (under config global on a multi-VDOM box).','config system global')]};
+  const last=R[R.length-1];f.push(F('info',`${R.length} saved configuration revision${R.length>1?'s':''}; the newest is #${last.id} from ${last.ts} (${last.c||'no comment'}).`));
+  const up=R.filter(r=>/upgrade/i.test(r.c));if(up.length){const days={};for(const r of up)(days[r.ts.slice(0,10)]=days[r.ts.slice(0,10)]||[]).push(r.fw);
+    f.push(F('info',`Firmware upgrades: ${Object.entries(days).map(([d,v])=>`${d}: ${v.join(' → ')}`).join('; ')}. A revision is saved before each step, so these are the pre-upgrade configs.`))}
+  if(!R.some(r=>/logout|manual|checkpoint/i.test(r.c)||!/automatic/i.test(r.c)))f.push(F('warn','Only automatic upgrade backups are saved, so admin changes are not captured as revisions. Enable revision-backup-on-logout to get a restorable config after every admin session.','config system global'));
+  return{area:'evt',data:{revs:R},f}};
+P.logdisp=b=>{const t=b.lines.join('\n');const fnd=t.match(/(\d+)\s+logs found/),ret=t.match(/(\d+)\s+logs returned/),pc=t.match(/([\d.]+)% of logs has been searched/);const f=[];
+  if(fnd&&ret&&+ret[1]<+fnd[1])f.push(F('info',`execute log display returned ${ret[1]} of ${(+fnd[1]).toLocaleString()} matching logs${pc?` (${pc[1]}% searched)`:''}. Narrow the filter (logid, subtype, date) and raise view-lines to 1000 to see more.`,'execute log filter view-lines 1000'));
+  else if(fnd&&+fnd[1]===0)f.push(F('info','execute log display found no logs for the current filter.','execute log filter dump'));
+  return{area:'evt',data:{disp:{found:fnd?+fnd[1]:null,ret:ret?+ret[1]:null}},f}};
+P.logflt=b=>({area:'evt',data:{},f:[]});
+P.vdlink=b=>{const n=[];for(const l of b.lines){const m=l.match(/^\s*edit\s+"?([^"]+)"?\s*$/);if(m)n.push(m[1])}return{area:'vdom',data:{vlinks:n},f:[]}};
+/* ---------- event & config-change logs: execute log display, FortiAnalyzer / GUI raw or CSV exports ---------- */
+const kvParse=s=>{const o={};for(const m of s.matchAll(/([A-Za-z_][\w-]*)=("((?:[^"\\]|\\.)*)"|[^\s"]*)/g))o[m[1]]=m[3]!=null?m[3]:m[2];return o};
+const csvSplit=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'&&l[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){o.push(c);c=''}else c+=ch}o.push(c);return o};
+const CSVK={message:'msg',logdescription:'logdesc',virtualdomain:'vd',vdom:'vd',administrator:'user',username:'user',subtype:'subtype',logid:'logid',level:'level',action:'action',date:'date',time:'time',datetime:'datetime',user:'user',ui:'ui',cfgpath:'cfgpath',cfgobj:'cfgobj',cfgattr:'cfgattr',interface:'interface',healthcheck:'healthcheck',status:'status',latency:'latency',packetloss:'packetloss',jitter:'jitter',vpntunnel:'vpntunnel',tunnelname:'tunnelname',remip:'remip',type:'type',eventtype:'eventtype',member:'member',msg:'msg',logdesc:'logdesc',vd:'vd'};
+function scanLogs(text){const L=cleanText(text).split('\n'),recs=[],seen=new Set();let hdr=null;
+  const add=o=>{if(!o.logid)return;if(o.datetime&&!o.date){const m=o.datetime.match(/(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d:\d\d)/);if(m){o.date=m[1];o.time=m[2]}}
+    const k=[o.date,o.time,o.logid,o.msg,o.interface,o.cfgattr,o.eventtime].join('|');if(seen.has(k))return;seen.add(k);recs.push(o)};
+  for(const ln of L){let m;
+    if(m=ln.match(/(?:^|\s)((?:itime=\S+\s+)?date=\S+\s+time=\S+.*\blogid="?\d{10}"?.*)$/)){hdr=null;add(kvParse(m[1]));continue}
+    if(/,/.test(ln)&&/(^|,)"?(log ?id|logid)"?(,|$)/i.test(ln)&&/(^|,)"?(date|date\/time|datetime)"?(,|$)/i.test(ln)){hdr=csvSplit(ln).map(h=>CSVK[h.toLowerCase().replace(/[^a-z0-9]/g,'')]||h.toLowerCase().replace(/[^a-z0-9]/g,''));continue}
+    if(hdr){if(!ln.trim()){hdr=null;continue}const v=csvSplit(ln);if(v.length<hdr.length-2){hdr=null;continue}const o={};hdr.forEach((h,i)=>{if(v[i]!=null&&v[i]!=='')o[h]=v[i]});if(o.logid&&!/^\d{10}$/.test(o.logid)){const d=o.logid.replace(/\D/g,'');if(d.length&&d.length<=10)o.logid=d.padStart(10,'0')}add(o)}}
+  if(!recs.length)return null;
+  const cfg=[],ev=[],sla={},users={};let traffic=0;
+  for(const o of recs){const ts=`${o.date||''} ${o.time||''}`.trim(),vd=o.vd||'';
+    if(o.type&&!/event/i.test(o.type)){traffic++;continue}
+    if(/^01000445(45|46|47)$/.test(o.logid)||o.cfgpath){const attrs=[];for(const a of (o.cfgattr||'').matchAll(/([\w.:-]+)\[([^\]]*?)->([^\]]*)\]/g))attrs.push({k:a[1],o:a[2],n:a[3]});
+      const u=o.user||'?';users[u]=(users[u]||0)+1;cfg.push({ts,vd,user:u,ui:o.ui||'',action:o.action||'',path:o.cfgpath||'',obj:o.cfgobj||'',attrs,raw:o.cfgattr&&!attrs.length?o.cfgattr:'',msg:o.msg||o.logdesc||''});continue}
+    if(/sdwan|virtual-wan/i.test(o.subtype||'')&&(o.logid==='0113022925'||/^sla$/i.test(o.eventtype||'')||/SLA information/i.test(o.logdesc||''))){const k=`${vd}|${o.healthcheck||'?'}|${o.interface||'?'}`;const s=sla[k]=sla[k]||{vd,hc:o.healthcheck||'?',ifn:o.interface||'?',n:0,down:0,lat:0,latMax:0,loss:0,first:ts,last:ts};
+      s.n++;if(o.status&&!/^up$/i.test(o.status))s.down++;const lt=parseFloat(o.latency),ls=parseFloat(o.packetloss);if(!isNaN(lt)){s.lat+=lt;s.latMax=Math.max(s.latMax,lt)}if(!isNaN(ls))s.loss=Math.max(s.loss,ls);if(ts<s.first)s.first=ts;if(ts>s.last)s.last=ts;continue}
+    const sub=(o.subtype||'').toLowerCase(),txt=[o.msg,o.logdesc].filter(Boolean)[0]||o.logid;
+    const cat=sub==='vpn'?'vpn':/sdwan|virtual-wan/.test(sub)?'sdwan':sub==='ha'?'ha':(sub==='router'||/bgp|ospf/i.test(txt))?'routing':sub==='system'?'system':sub||'other';
+    const obj=o.vpntunnel||o.tunnelname||o.interface||o.member||o.healthcheck||(txt.match(/neighbor\s+(\d+\.\d+\.\d+\.\d+)/i)||[])[1]||'';
+    const all=[o.action,o.status,o.msg,o.logdesc].join(' ');const state=/\b(down|fail\w*|dead|out-of-sla|lost|error|disconnect\w*|timeout|negotiate_error)\b/i.test(all)?'down':/\b(up|established|alive|recover\w*|in-sla|success\w*|connect\w*)\b/i.test(all)?'up':'';
+    ev.push({ts,vd,cat,obj,state,level:o.level||'',user:o.user||'',text:txt,detail:[o.action&&`action=${o.action}`,o.status&&`status=${o.status}`,o.remip&&`remote ${o.remip}`,o.interface&&o.interface!==obj&&`on ${o.interface}`].filter(Boolean).join(' · ')})}
+  const byTs=(a,b)=>a.ts<b.ts?1:a.ts>b.ts?-1:0;cfg.sort(byTs);ev.sort(byTs);
+  const f=[];const span=a=>a.length?`${a[a.length-1].ts} to ${a[0].ts}`:'';
+  if(cfg.length){f.push(F('info',`${cfg.length} configuration change${cfg.length>1?'s':''} logged (${span(cfg)}) by ${Object.entries(users).sort((a,b)=>b[1]-a[1]).map(([u,n])=>`${u} (${n})`).join(', ')}.`));
+    const key=cfg.filter(c=>/router|sdwan|virtual-wan|vpn|system\.interface|firewall\.policy|system\.ha/.test(c.path)).slice(0,6);
+    for(const c of key)f.push(F('info',`${c.ts}: ${c.user}${c.ui?` (${c.ui})`:''} ${(c.action||'changed').toLowerCase()} ${c.path}${c.obj?' '+c.obj:''}${c.attrs.length?': '+c.attrs.slice(0,3).map(a=>`${a.k} ${a.o||'∅'} → ${a.n||'∅'}`).join(', ')+(c.attrs.length>3?' …':''):''}`))}
+  const grp={};for(const e of ev)if(e.state==='down'&&e.obj&&['vpn','sdwan','routing','ha'].includes(e.cat)){const k=e.cat+'|'+e.obj;(grp[k]=grp[k]||[]).push(e)}
+  const areaOf={vpn:'vpn',sdwan:'sdwan',routing:'bgp',ha:'ha'},cross=[];
+  for(const k in grp){const g=grp[k],[cat,obj]=k.split('|');const x=F(g.length>=3?'crit':'warn',`${{vpn:'Tunnel',sdwan:'SD-WAN member',routing:'Routing peer',ha:'HA'}[cat]} ${obj} went down ${g.length} time${g.length>1?'s':''} in the logs (last ${g[0].ts}${g.length>1?`, first ${g[g.length-1].ts}`:''}).`);f.push(x);cross.push([areaOf[cat],x])}
+  const slaL=Object.values(sla);for(const s of slaL){s.avg=s.n?s.lat/s.n:0}
+  const bad=slaL.filter(s=>s.down);for(const s of bad)f.push(F('warn',`SLA logs: ${s.ifn} failed health check ${s.hc} in ${s.down} of ${s.n} samples (${s.first} to ${s.last}).`));
+  if(slaL.length&&!bad.length)f.push(F('ok',`SLA logs: ${slaL.reduce((a,s)=>a+s.n,0)} samples across ${slaL.length} member/health-check pair${slaL.length>1?'s':''}, all up.`));
+  if(!cfg.length)f.push(F('info','No configuration-change logs in this capture. To see who changed what and when, filter on log IDs 0100044546 and 0100044547 (see the command pack).','execute log filter field logid 0100044546 0100044547'));
+  return{cfg,ev,sla:slaL,traffic,n:recs.length,f,cross}}
+/* ---------- VDOMs & inter-VDOM links ---------- */
+function vdLinks(ifc,names){const L=[],used=new Set();const pair=(a,b,kind)=>{if(!ifc[a]||!ifc[b]||used.has(a)||used.has(b))return;used.add(a);used.add(b);L.push({kind,a:ifc[a],b:ifc[b]})};
+  const isLink=n=>ifc[n]&&(ifc[n].type==='vdom-link'||/^npu\d+_vlink[01]$/.test(n));
+  for(const n of names||[])pair(n+'0',n+'1','vdom-link');
+  for(const n in ifc){let m;if(ifc[n].type==='vdom-link'&&(m=n.match(/^(.*)0$/)))pair(n,m[1]+'1','vdom-link');else if(m=n.match(/^(npu\d+_vlink)0$/))pair(n,m[1]+'1','npu')}
+  const vl={};for(const n in ifc){const i=ifc[n];if(i.vlanid&&i.interface&&isLink(i.interface)){const m=i.interface.match(/^(.*)([01])$/);if(m)((vl[m[1]+'|'+i.vlanid]=vl[m[1]+'|'+i.vlanid]||{})[m[2]]=n)}}
+  for(const k in vl)if(vl[k][0]&&vl[k][1])pair(vl[k][0],vl[k][1],'vlan');
+  return L}
+function vdomAnalyse(st){const A=st.areas.vdom,ifc=st.areas.if.data.ifcfg||{},sys=st.areas.system.data||{};const vds=new Set(st.vdoms);
+  for(const b of st.blocks)if(b.ctx&&b.ctx!=='global'&&b.ctx!=='vdom')vds.add(b.ctx);for(const i of Object.values(ifc))if(i.vdom)vds.add(i.vdom);
+  const ctxG=st.blocks.some(b=>b.ctx==='global');const multi=/multi/i.test(sys.vdom||'')||vds.size>1||ctxG;
+  const links=vdLinks(ifc,A.data.vlinks);const f=[];
+  if(!multi&&!links.length&&!A.cmds.length)return;
+  if(multi){f.push(F('info',`Multi-VDOM FortiGate${vds.size?`: VDOMs seen ${[...vds].join(', ')}`:''}. System commands run under config global; routing, SD-WAN, VPN, sessions and logs are per VDOM.`));
+    const wrong=st.blocks.filter(b=>b.wrongCtx||(b.res&&VDOMED.has(b.kind)&&!b.ctx));
+    if(wrong.length)f.push(F('warn',`${wrong.length} per-VDOM command${wrong.length>1?'s':''} ran outside a VDOM (${[...new Set(wrong.map(b=>b.cmd))].slice(0,4).join('; ')}${wrong.length>4?' …':''}). On a multi-VDOM box these show nothing, or the wrong VDOM. Enter the VDOM first: config vdom, then edit <name>.`,'config vdom'));
+    const rtv=new Set(Object.keys(st.areas.rt.data.vd||{}));const noRt=[...vds].filter(v=>!rtv.has(v));
+    if(rtv.size&&noRt.length)f.push(F('info',`No routing table captured for VDOM ${noRt.join(', ')}. Run it inside each VDOM so the inter-VDOM path can be traced.`,'get router info routing-table all'));
+    if(!Object.keys(ifc).length)f.push(F('info','Run show system interface under config global: it maps every interface to its VDOM and lets the tool draw the inter-VDOM links.','show system interface'))}
+  const real=links.filter(l=>l.a.vdom&&l.b.vdom&&l.a.vdom!==l.b.vdom),idle=links.filter(l=>l.a.vdom===l.b.vdom);
+  if(real.length)f.push(F('ok',`${real.length} inter-VDOM link${real.length>1?'s':''}: ${real.map(l=>`${l.a.name} (${l.a.vdom}) ↔ ${l.b.name} (${l.b.vdom})`).join('; ')}.`));
+  for(const l of idle)if((l.a.ip&&!/^0\.0\.0\.0/.test(l.a.ip))||(l.b.ip&&!/^0\.0\.0\.0/.test(l.b.ip)))f.push(F('warn',`${l.a.name} and ${l.b.name} both sit in VDOM ${l.a.vdom}, but have IPs: the link joins the VDOM to itself. Move one end to the other VDOM.`,`config global`));
+  for(const l of real)for(const e of[l.a,l.b])if(e.status==='down')f.push(F('warn',`Inter-VDOM link end ${e.name} (${e.vdom}) is administratively down: nothing crosses this link.`));
+  A.cmds.push({cmd:'vdom'});A.f.push(...f);Object.assign(A.data,{multi,vds:[...vds],links,real,idle})}
+
+const VDOMED=new Set(['sdwcfg','sysset','sesslist','sdmember','linkmon','proute','ospfnbr','ospfif','bfd','tundet','bgpsum','bgpnbr','bgpdet','vpnsum','ikegw','tunlist','rt','sdwanhc','sdwansvc','arp','sess']);
 function analyse(text){const{blocks,host}=splitBlocks(text);const st={host,blocks:[],areas:{},seen:new Set(),vdoms:new Set()};for(const[a]of AREAS)st.areas[a]={f:[],data:{},cmds:[]};
-  const latest={},gens=[];blocks.forEach((b,i)=>{const k=classify(b.cmd);b.kind=k;b.i=i;st.blocks.push(b);if(!k&&b.done!==false){gens.push(b)}if(!k||!P[k])return;if(VDOMED.has(k)&&b.vdom)st.vdoms.add(b.vdom);
+  const latest={},gens=[];blocks.forEach((b,i)=>{const k=classify(b.cmd);b.kind=k;b.i=i;st.blocks.push(b);if(k&&k!=='nav'&&/^(Unknown action|command parse error|Command fail)/i.test((b.lines.find(l=>l.trim())||'').trim())){b.kind=null;if(b.done!==false)gens.push(b);return}if(!k&&b.done!==false){gens.push(b)}if(!k||!P[k])return;if(VDOMED.has(k)&&b.ctx==='global'){b.wrongCtx=true;return}if(VDOMED.has(k)&&b.vdom)st.vdoms.add(b.vdom);
     const key=(VDOMED.has(k)?(b.vdom||'')+'|':'')+(k==='nic'||k==='bgpnbr'||k==='bgpdet'||k==='ikegw'||k==='tunlist'?k+':'+b.cmd:k);latest[key]=b});
   const multi=st.vdoms.size>1;
   for(const key in latest){const b=latest[key];let r;try{r=P[b.kind](b)}catch(e){r={area:'system',data:{},f:[F('info',`Couldn't read "${b.cmd}": ${e.message}`)]}}
@@ -830,7 +977,7 @@ function analyse(text){const{blocks,host}=splitBlocks(text);const st={host,block
          else if(AR)B.f.push({...F('warn',`${lab}BGP peer ${x.ip} answers ARP on ${r.ifn} (${a.mac}) but never opens BGP: the far end is reachable, so check that it has BGP configured for this FortiGate (neighbor ${x.src?'source '+x.src:'IP'}, AS ${x.las}), MD5 password, and local-in policy for TCP 179.`,`diagnose sniffer packet ${r.ifn} 'host ${x.ip} and port 179' 4 20`),cmd:'routing table × ARP × BGP neighbor',vd});
          else B.f.push({...F('info',`${lab}BGP peer ${x.ip} is on a directly connected subnet (${r.net}/${r.p} on ${r.ifn}). Paste get system arp to see whether it answers at all.`,`get system arp`),cmd:'routing table × BGP neighbor',vd})}
        else B.f.push({...F('info',`${lab}Route to BGP peer ${x.ip} exists: ${r.net}/${r.p} (${r.code}) via ${r.ifn}${r.via?' '+r.via:''}. The path is there, so check policy for TCP 179, the source address${x.src?` (${x.src})`:''} and the far end.`,`execute ping-options source <ip of ${x.src||'source interface'}> ; execute ping ${x.ip}`),cmd:'routing table × BGP neighbor',vd})}}}
-  {const A=st.areas.misc;for(const b of gens){if(!b.lines.some(l=>l.trim()))continue;const r=genericBlock(b);if(!r)continue;b.res=r;b.kind='gen';A.cmds.push(b);for(const x of r.f)A.f.push({...x,cmd:b.cmd,bi:b.i});(A.data.gen=A.data.gen||[]).push(...r.data.gen)}}
+  {const A=st.areas.misc;for(const b of gens){if(!b.lines.some(l=>l.trim()))continue;const r=genericBlock(b);if(!r)continue;b.res=r;b.kind='gen';A.cmds.push(b);for(const x of r.f)if(!A.f.some(y=>y.msg===x.msg))A.f.push({...x,cmd:b.cmd,bi:b.i});(A.data.gen=A.data.gen||[]).push(...r.data.gen)}}
   // debug & sniffer: scan the whole log (output streams after the prompt)
   const D=scanDebug(text);st.dbg=D;const mark=(a,f,data)=>{const A=st.areas[a];A.cmds.push({cmd:'debug'});for(const x of f)A.f.push({...x});Object.assign(A.data,data)};
   const caps=D.sniff.filter(x=>x.c.pk.length||x.c.recv!=null);if(caps.length)mark('pkt',caps.flatMap(x=>x.f),{caps:caps.map(x=>({iface:x.c.iface,filter:x.c.filter,n:x.c.pk.length,flows:x.flows}))});
@@ -838,6 +985,9 @@ function analyse(text){const{blocks,host}=splitBlocks(text);const st={host,block
   if(D.ike)mark('vpn',D.ike.f.map(x=>({...x,msg:'[IKE debug] '+x.msg})),{ikedbg:D.ike.rows});
   if(D.bgp)mark('bgp',D.bgp.f.map(x=>({...x,msg:'[BGP debug] '+x.msg})),{bgpdbg:D.bgp.rows});
   for(const b of st.blocks)if((b.kind==='sniff'||b.kind==='dbg')&&!b.res){const a=b.kind==='sniff'?'pkt':/ike/.test(b.cmd)?'vpn':/bgp/.test(b.cmd)?'bgp':'flow';b.res={area:a,f:st.areas[a].f.length?st.areas[a].f:[F('info','Debug/sniffer command: results appear in the '+a+' card as output arrives.')]}}
+  const LG=scanLogs(text);if(LG){const E=st.areas.evt;E.cmds.push({cmd:'logs'});E.f.push(...LG.f);Object.assign(E.data,{cfg:LG.cfg,ev:LG.ev,sla:LG.sla,traffic:LG.traffic,nlogs:LG.n});
+    for(const[a,x]of LG.cross){const A2=st.areas[a];A2.f.push({...x,msg:'[Logs] '+x.msg});if(!A2.cmds.length)A2.cmds.push({cmd:'logs'})}}
+  vdomAnalyse(st);
   correlate(st);
   for(const[a]of AREAS){const A=st.areas[a];A.f.sort((x,y)=>SEV[y.sev]-SEV[x.sev]);A.sev=A.cmds.length?A.f.reduce((m,f)=>Math.max(m,SEV[f.sev]),0):-1;A.missing=NEED[a].filter(k=>!st.seen.has(k)&&k!=='nic'&&!(k==='ifphys'&&st.seen.has('ifq')))}
   return st}
@@ -1032,8 +1182,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SC={'-1':['slate','Not run'],0:['green','OK'],1:['blue','Info'],2:['amber','Warning'],3:['red','Critical']};
 const FC={ok:'green',info:'blue',warn:'amber',crit:'red'};
-const PACK=['config system console','    set output standard','end','get system status','get system performance status','diagnose hardware sysinfo conserve','diagnose sys top 2 20 1','get system interface physical','diagnose sys sdwan health-check','diagnose sys sdwan service4','get router info bgp summary','get vpn ipsec tunnel summary','diagnose vpn ike gateway list','get system ha status','diagnose sys ha checksum cluster','diagnose sys ha history read','diagnose sys session stat','get router info routing-table all','diagnose sys sdwan member','diagnose sys link-monitor status','get system interface transceiver','diagnose debug crashlog read','diagnose debug config-error-log read'];
-$('pack').textContent=PACK.join('\n')+'\n\n# FortiOS 7.4.3 and older: diagnose sys sdwan service (no "4")\n# 6.4 and older: diagnose sys virtual-wan-link health-check / service\n# Drill-down: diagnose hardware deviceinfo nic <port>   ·   get router info bgp neighbors <ip> received-routes';
+const PACK_G=['config system console','    set output standard','end','get system status','get system performance status','diagnose hardware sysinfo conserve','diagnose sys top 2 20 1','get system interface physical','get system ha status','diagnose sys ha checksum cluster','diagnose sys ha history read','get system interface transceiver','diagnose debug crashlog read','diagnose debug config-error-log read','execute revision list config'];
+const PACK_V=['diagnose sys sdwan health-check','diagnose sys sdwan service4','diagnose sys sdwan member','show system sdwan','show full-configuration system settings | grep ecmp','get router info bgp summary','get vpn ipsec tunnel summary','diagnose vpn ike gateway list','diagnose sys session stat','get router info routing-table all','diagnose sys link-monitor status'];
+const PACK_LOG=['execute log filter reset','execute log filter category 1','execute log filter view-lines 1000','execute log filter field logid 0100044546 0100044547','execute log display','execute log filter reset field','execute log filter field subtype vpn sdwan router ha','execute log filter field level notice warning error critical alert','execute log display'];
+const PACK=[...PACK_G.slice(0,9),PACK_V[0],PACK_V[1],PACK_V[5],PACK_V[6],PACK_V[7],...PACK_G.slice(9,11),PACK_V[8],PACK_V[9],PACK_V[2],PACK_V[3],PACK_V[4],PACK_V[10],...PACK_G.slice(11),...PACK_LOG];
+const packText=vd=>{const v=(vd||'').trim().split(/[\s,]+/).filter(Boolean);if(!v.length)return PACK.join('\n')+'\n\n# FortiOS 7.4.3 and older: diagnose sys sdwan service (no "4")\n# 6.4 and older: diagnose sys virtual-wan-link health-check / service\n# Drill-down: diagnose hardware deviceinfo nic <port>   ·   get router info bgp neighbors <ip> received-routes\n# Log filters: config changes (logid 0100044546/7), then VPN, SD-WAN, routing and HA state events. Use FortiAnalyzer or a GUI export (raw or CSV) for longer history.';
+  return['config global',...PACK_G,'show system interface','show system vdom-link','end',...v.flatMap(x=>['config vdom','edit '+x,...PACK_V,...PACK_LOG,'end']),'','# Multi-VDOM: system commands under config global, the rest inside each VDOM.','# show system interface maps interfaces to VDOMs; show system vdom-link lists the links between them.'].join('\n')};
+$('pack').textContent=packText('');$('packvd').oninput=e=>{$('pack').textContent=packText(e.target.value)};
 let BUF='',ST=null,seenKeys=new Set(),TL=[],timer=null,FH=null,POS=0,mode='',lastData=0,simT=null,rerender=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
 function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied')}catch(e){}a.remove()})}
@@ -1075,6 +1230,75 @@ if(d.det)for(const x of Object.values(d.det)){const up=x.st==='Established';cons
  flow:d=>{const R=d.rows||[];if(!R.length)return'';return fold(R.length,'Traces',`<div class="tw"><table class="t"><tr><th>Flow</th><th>In → out</th><th>Policy</th><th>NAT / VPN</th></tr>${R.map(r=>`<tr><td>${esc(r.key)}${r.n>1?` ×${r.n}`:''}</td><td>${esc(r.in)} → ${esc(r.out||'?')}</td><td class="${r.bad?'bad':'good'}">${esc(r.pol)}</td><td>${esc([r.nat,r.ipsec&&'IPsec '+r.ipsec,r.pbr&&'policy route '+r.pbr].filter(Boolean).join(', '))}</td></tr>`).join('')}</table></div>`)},
  arp:d=>{const E=d.arp||[];if(!E.length)return'';return fold(E.length,'ARP entries',`<div class="tw"><table class="t"><tr><th>IP</th><th>MAC</th><th>Interface</th><th>Age (min)</th></tr>${E.map(e=>`<tr><td>${esc(e.ip)}</td><td>${esc(e.mac)}</td><td>${esc(e.ifn)}</td><td>${e.age}</td></tr>`).join('')}</table></div>`)},
  rt:d=>{if(!d.routes)return'';const n={C:'connected',S:'static',B:'BGP',O:'OSPF',R:'RIP',K:'kernel'};return`<div class="kv"><span>Routes</span><b>${d.routes.length}</b>${Object.entries(d.cnt).map(([k,v])=>`<span>${n[k]||k}</span><b>${v}</b>`).join('')}</div>${d.routes.filter(r=>r.p===0).map(r=>`<div class="small">Default via <b>${esc(r.via)}</b> (${esc(r.ifn)})</div>`).join('')}`}};
+/* ---------- events & config changes view ---------- */
+const EVV={q:'',c:'',all:false};
+const EVC={config:'violet',vpn:'accent',sdwan:'green',routing:'amber',ha:'red',system:'mute',other:'mute'};
+function evtRows(st){const d=st.areas.evt.data;const all=[...(d.cfg||[]).map(x=>({...x,cat:'config'})),...(d.ev||[])].sort((a,b)=>a.ts<b.ts?1:a.ts>b.ts?-1:0);
+  const q=EVV.q.toLowerCase().trim();const L=all.filter(e=>(!EVV.c||e.cat===EVV.c)&&(!q||JSON.stringify(e).toLowerCase().includes(q)));const cap=EVV.all?L.length:Math.min(L.length,300);
+  const what=e=>e.cat==='config'?`<b>${esc((e.action||'changed').toLowerCase())}</b> ${esc(e.path)}${e.obj?` <b>${esc(e.obj)}</b>`:''}${e.attrs.length?`<div class="evd">${e.attrs.map(a=>`<span>${esc(a.k)}: <del>${esc(a.o||'∅')}</del> → <ins>${esc(a.n||'∅')}</ins></span>`).join('')}</div>`:e.raw?`<div class="evd">${esc(e.raw)}</div>`:''}`
+    :`${e.state?`<span class="${e.state==='down'?'bad':'good'}">${e.state}</span> `:''}${e.obj?`<b>${esc(e.obj)}</b> `:''}${esc(e.text)}${e.detail?`<div class="evd">${esc(e.detail)}</div>`:''}`;
+  return`<div class="tw"><table class="t evt"><tr><th>Time</th><th>Type</th><th>Who / VDOM</th><th>What</th></tr>${L.slice(0,cap).map(e=>`<tr><td class="mono">${esc(e.ts)}</td><td><span class="evc" style="--c:var(--${EVC[e.cat]||'mute'})">${esc(e.cat)}</span></td><td>${esc(e.cat==='config'?e.user+(e.ui?' · '+e.ui:''):e.user||'')}${e.vd?`<div class="small mute">${esc(e.vd)}</div>`:''}</td><td>${what(e)}</td></tr>`).join('')}</table></div>${L.length>cap?`<button id="evmore" style="margin-top:8px">Show all ${L.length.toLocaleString()}</button>`:''}${!L.length?'<div class="small mute">No events match.</div>':''}`}
+function evtView(st){const d=st.areas.evt.data;const n=(d.cfg||[]).length+(d.ev||[]).length;if(!n)return'';
+  const cats=['config',...new Set((d.ev||[]).map(e=>e.cat))].filter((c,i,a)=>a.indexOf(c)===i&&(c!=='config'||(d.cfg||[]).length));
+  return`<div class="sec"><h2>Timeline</h2><span class="small mute">newest first · config changes and state events from the logs</span></div><div class="card"><div class="rtbar"><input id="evq" type="search" placeholder="Filter: user, path, tunnel, interface…" value="${esc(EVV.q)}" aria-label="Filter events" spellcheck="false"><div class="seg"><button data-evc="" class="${EVV.c?'':'on'}">All ${n.toLocaleString()}</button>${cats.map(c=>`<button data-evc="${c}" class="${EVV.c===c?'on':''}">${esc(c)}</button>`).join('')}</div></div><div id="evtab">${evtRows(st)}</div></div>`}
+BODY.evt=d=>{let h='';if((d.revs||[]).length)h+=`<div class="small" style="font-weight:700;margin-top:4px">Saved configuration revisions</div><div class="tw"><table class="t"><tr><th>ID</th><th>Saved</th><th>By</th><th>FortiOS</th><th>Comment</th></tr>${d.revs.slice().reverse().map(r=>`<tr><td>${r.id}</td><td class="mono">${esc(r.ts)}</td><td>${esc(r.admin)}</td><td>${esc(r.fw)}</td><td>${esc(r.c)}</td></tr>`).join('')}</table></div><div class="small mute">Compare two revisions in the GUI (admin menu → Configuration → Revisions → Diff), or restore one with execute restore config flash &lt;ID&gt;.</div>`;
+  if((d.sla||[]).length)h+=`<div class="small" style="font-weight:700;margin-top:12px">SD-WAN SLA samples in the logs</div><div class="tw"><table class="t"><tr><th>Health check</th><th>Member</th><th>Samples</th><th>Down</th><th>Avg / max latency</th><th>Max loss</th><th>From – to</th></tr>${d.sla.map(s=>`<tr><td>${esc(s.hc)}</td><td>${esc(s.ifn)}</td><td>${s.n}</td><td class="${s.down?'bad':'good'}">${s.down}</td><td>${s.avg.toFixed(1)} / ${s.latMax.toFixed(1)} ms</td><td class="${s.loss>=TH.lossW?'wrn':''}">${s.loss}%</td><td class="small">${esc(s.first)} – ${esc(s.last)}</td></tr>`).join('')}</table></div>`;
+  if(d.traffic)h+=`<div class="small mute" style="margin-top:8px">${d.traffic.toLocaleString()} traffic/UTM log lines skipped (only event logs are used).</div>`;
+  return h};
+/* ---------- SD-WAN load balancing card ---------- */
+{const _bs=BODY.sdwan;BODY.sdwan=d=>{let h=_bs(d)||'';const lb=d.lb,sv=d.svcs||[],ec=d.ecmp;if(!lb&&!sv.length&&!ec)return h;
+  const ids=[...new Set([...sv.map(s=>s.id),...(lb?lb.svcs.map(s=>s.id):[])])].sort((a,b)=>a-b);
+  const row=id=>{const s=sv.find(x=>x.id===id)||{},c=(lb?lb.svcs.find(x=>x.id===id):null)||{};const hash=s.hash||(c.lb?(c.hash||'round-robin'):'');const mode=hash?'load-balance':(s.mode||c.mode||'?');
+    return`<tr><td>${id}${c.name?` <span class="small mute">${esc(c.name)}</span>`:''}</td><td class="${hash?'good':''}">${esc(mode)}</td><td>${hash?`<b>${esc(hash)}</b>`:`<span class="small mute">${esc(SMODE[mode]||'one member at a time')}</span>`}</td><td>${esc(s.tie?(TIEB[s.tie]||s.tie):c.tie?(TIEB[c.tie]||c.tie):'—')}</td><td>${s.mem?s.mem.filter(m=>m.sel).map(m=>esc(m.ifn)).join(', ')||'—':esc(c.prio||'—')}</td></tr>`};
+  h+=`<div class="small" style="font-weight:700;margin-top:12px">Load balancing &amp; hashing</div><div class="kv">${lb?`<span>Implicit rule</span><b>${esc(lb.lbmShown)}${lb.lbmDefault?' <span class="small mute">(default)</span>':''}</b>`:''}${ec?`<span>ECMP outside SD-WAN</span><b>${esc(ec.mode)}${ec.dflt?' <span class="small mute">(default)</span>':''}</b>`:''}</div>`;
+  if(ids.length)h+=`<div class="tw"><table class="t"><tr><th>Rule</th><th>Mode</th><th>Hash / how a member is picked</th><th>Tie break</th><th>Members</th></tr>${ids.map(row).join('')}</table></div>`;
+  if(!lb)h+=`<div class="small mute">Run <span class="cmd" data-copy="show system sdwan">show system sdwan</span> and <span class="cmd" data-copy="show full-configuration system settings | grep ecmp">show full-configuration system settings | grep ecmp</span> to see the implicit-rule and ECMP hash modes.</div>`;
+  return h}}
+const LBHELP=()=>`<div class="kv">${Object.entries(HASH).map(([k,v])=>`<span>${esc(k)}</span><b style="font-weight:400">${esc(v)}</b>`).join('')}</div><div class="small mute" style="margin-top:6px">FortiOS 7.4.1 and later: a rule load-balances with <code>set load-balance enable</code> plus <code>set hash-mode</code>. 7.4.0 and older: <code>set mode load-balance</code>. Rules in priority, SLA or manual mode send each new session to one member at a time.</div>`;
+/* ---------- IPsec gateway detail ---------- */
+{const _bv=BODY.vpn;BODY.vpn=d=>{let h=_bv(d)||'';const G=(d.gws||[]).filter(g=>g.age!=null||g.ikeEstTot!=null);if(!G.length)return h;
+  return h+`<div class="small" style="font-weight:700;margin-top:12px">IKE gateways</div><div class="tw"><table class="t"><tr><th>Gateway</th><th>Over</th><th>Peer</th><th>Up for</th><th>Phase 1 est / tries</th><th>Rekeys vs expected</th><th>Phase 2 SAs</th></tr>${G.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.ifn)}</td><td>${esc(g.peer)}</td><td>${g.age!=null?fmtUp(g.age/3600):'—'}</td><td class="${g.ikeTry>g.ikeEstTot?'wrn':''}">${g.ikeEstTot??'—'} / ${g.ikeTry??'—'}</td><td class="${g.flappy?'wrn':''}">${g.ikeEstTot??'—'} / ~${g.expect??'—'}</td><td class="${g.ipsUp===0?'bad':''}">${g.ipsUp??'—'}</td></tr>`).join('')}</table></div><div class="small mute">Expected rekeys = time up ÷ phase-1 lifetime. Far more means the tunnel keeps dropping and renegotiating.</div>`}}
+/* ---------- VDOM topology & cross-VDOM trace ---------- */
+const VDV={ip:'',from:''};let VDM=null;
+function vdMap(st,M){const V=M.vds.length?M.vds:[...new Set(M.links.flatMap(l=>[l.a.vdom,l.b.vdom]))];if(!V.length)return'';const ifc=st.areas.if.data.ifcfg||{};
+  const linkIf=new Set(M.links.flatMap(l=>[l.a.name,l.b.name]));const W=240;
+  const box=V.map(v=>{const its=Object.values(ifc).filter(i=>i.vdom===v&&!linkIf.has(i.name)&&i.type!=='vdom-link'&&!/^npu\d+_vlink[01]$/.test(i.name));return{v,its,h:46+Math.min(its.length,7)*17+(its.length>7?17:0)}});
+  const n=box.length,cx=n<=2?0:Math.max(260,n*70),cy=n<=2?0:Math.max(170,n*45);
+  box.forEach((b,i)=>{if(n===1){b.x=40;b.y=30}else if(n===2){b.x=40+i*460;b.y=30}else{const a=-Math.PI/2+i*2*Math.PI/n;b.x=cx+Math.cos(a)*cx*0.85+40;b.y=cy+Math.sin(a)*cy*0.85+30}});
+  const Wd=Math.max(...box.map(b=>b.x+W))+40,Ht=Math.max(...box.map(b=>b.y+b.h))+40;const pos={};for(const b of box)pos[b.v]=b;
+  let s=`<svg class="vdmap" viewBox="0 0 ${Wd} ${Ht}" width="${Wd}" role="img" aria-label="VDOM topology">`;const cnt={};
+  for(const l of M.real){const A=pos[l.a.vdom],B=pos[l.b.vdom];if(!A||!B)continue;const k=[l.a.vdom,l.b.vdom].sort().join('|'),j=cnt[k]=(cnt[k]||0)+1;
+    const x1=A.x+W/2,y1=A.y+A.h/2,x2=B.x+W/2,y2=B.y+B.h/2,mx=(x1+x2)/2,my=(y1+y2)/2+(j-1)*30;const dn=l.a.status==='down'||l.b.status==='down';
+    s+=`<path d="M${x1} ${y1} Q${mx} ${my+(j-1)*20} ${x2} ${y2}" fill="none" stroke="var(--${dn?'red':'violet'})" stroke-width="2.5"${dn?' stroke-dasharray="6 5"':''}/>`;
+    const lab=`${l.a.name} ↔ ${l.b.name}`,ip=[l.a.ip,l.b.ip].filter(x=>x&&!/^0\.0\.0\.0/.test(x)).map(x=>x.split(/\s+/)[0]).join(' ↔ ');const tw=Math.max(lab.length,ip.length)*7+18;
+    s+=`<g data-vdl="${esc(l.a.name)}"><rect x="${mx-tw/2}" y="${my-16}" width="${tw}" height="${ip?34:20}" rx="7" fill="var(--panel)" stroke="var(--violet)"/><text x="${mx}" y="${my-2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">${esc(lab)}</text>${ip?`<text x="${mx}" y="${my+12}" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--mute)">${esc(ip)}</text>`:''}</g>`}
+  for(const b of box){const rt=((st.areas.rt.data.vd||{})[b.v]||{}).routes;s+=`<g><rect x="${b.x}" y="${b.y}" width="${W}" height="${b.h}" rx="12" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/><text x="${b.x+14}" y="${b.y+22}" font-size="14" font-weight="700" fill="var(--ink)">VDOM ${esc(b.v)}</text><text x="${b.x+W-12}" y="${b.y+22}" text-anchor="end" font-size="10" fill="var(--mute)">${rt?rt.length.toLocaleString()+' routes':'no routing table'}</text>`;
+    b.its.slice(0,7).forEach((i,k)=>{s+=`<text x="${b.x+14}" y="${b.y+42+k*17}" font-size="11" font-family="var(--mono)" fill="var(--${i.status==='down'?'red':'ink2'})">${esc(i.name)}${i.ip&&!/^0\.0\.0\.0/.test(i.ip)?' '+esc(i.ip.split(/\s+/)[0]):''}</text>`});
+    if(b.its.length>7)s+=`<text x="${b.x+14}" y="${b.y+42+7*17}" font-size="11" fill="var(--mute)">+${b.its.length-7} more</text>`;s+='</g>'}
+  return s+'</svg>'}
+function vdTrace(st,q,from){q=(q||'').trim();if(!q)return'';const m=q.match(new RegExp('^'+IPRX+'$'));if(!m)return'<div class="small bad">Enter an IPv4 address, e.g. 10.1.2.3.</div>';const ip=m[1];
+  const RT=st.areas.rt.data;const routes=v=>RT.vd?(RT.vd[v]||{}).routes:(v===''||!VDM.multi?RT.routes:null);
+  const end={};for(const l of VDM.real){end[l.a.name]=l.b;end[l.b.name]=l.a}
+  const out=[];let v=from,seen=new Set();
+  for(let k=0;k<8;k++){if(seen.has(v)){out.push(`<span class="bad">Loop: the path comes back into VDOM ${esc(v)}.</span>`);break}seen.add(v);const R=routes(v);
+    if(!R){out.push(`VDOM <b>${esc(v)}</b>: <span class="wrn">no routing table captured</span>. Run <span class="cmd" data-copy="config vdom&#10;edit ${esc(v)}&#10;get router info routing-table all">get router info routing-table all</span> in this VDOM.`);break}
+    let best=null;for(const r of R)if(inNet(ip,r.net,r.p)&&(!best||r.p>best.p))best=r;
+    if(!best){out.push(`VDOM <b>${esc(v)}</b>: <span class="bad">no route</span>, dropped here.`);break}
+    const all=R.filter(r=>r.net===best.net&&r.p===best.p&&r.code===best.code),r=all.find(x=>end[x.ifn])||best,peer=end[r.ifn];
+    out.push(`VDOM <b>${esc(v)}</b>: ${esc(best.net)}/${best.p} <span class="rtc rt-${esc(best.code[0])}">${esc(best.code)}</span> ${r.via?`via ${esc(r.via)} `:''}out <b>${esc(r.ifn||'?')}</b>${all.length>1?` <span class="small mute">(ECMP ${all.length})</span>`:''}`);
+    if(!peer){out.push(/^C/.test(best.code)?`<span class="good">delivered</span> on directly connected ${esc(r.ifn||'?')}`:`<span class="good">leaves the FortiGate</span> on ${esc(r.ifn||'?')}`);break}
+    out.push(`crosses <b>${esc(r.ifn)}</b> → <b>${esc(peer.name)}</b> into VDOM ${esc(peer.vdom)}`);v=peer.vdom}
+  return`<div class="trres">${out.map(x=>`<div class="small" style="margin-top:4px">${x}</div>`).join('')}<div class="small mute" style="margin-top:6px">Each VDOM it crosses needs its own firewall policy (in from the link, out to the next interface).</div></div>`}
+function vdView(st){const M=st.areas.vdom.data;VDM=M;if(!M||(!M.multi&&!(M.links||[]).length))return'';const vds=M.vds.length?M.vds:[...new Set(M.real.flatMap(l=>[l.a.vdom,l.b.vdom]))];
+  if(!vds.includes(VDV.from))VDV.from=vds[0]||'';
+  let h=`<div class="sec"><h2>VDOM topology</h2><span class="small mute">${M.real.length} inter-VDOM link${M.real.length===1?'':'s'}</span></div><div class="card rtwrap"><div class="rtscroll">${vdMap(st,M)}</div>${M.real.length?'':`<div class="small mute">No inter-VDOM links found yet. Run <span class="cmd" data-copy="config global&#10;show system interface">show system interface</span> and <span class="cmd" data-copy="config global&#10;show system vdom-link">show system vdom-link</span> under config global.</div>`}</div>`;
+  if(M.real.length)h+=`<div class="sec"><h2>Trace across VDOMs</h2></div><div class="card"><form id="vdf" class="rtbar"><select id="vdfrom" aria-label="Start VDOM">${vds.map(v=>`<option${v===VDV.from?' selected':''}>${esc(v)}</option>`).join('')}</select><input id="vdti" type="search" placeholder="Destination IP, e.g. 10.20.0.5" value="${esc(VDV.ip)}" spellcheck="false" aria-label="Destination IP"><button class="pri" type="submit">Trace</button></form><div id="vdres">${vdTrace(st,VDV.ip,VDV.from)}</div></div>`;
+  return h}
+BODY.vdom=d=>{const L=d.links||[];if(!L.length)return'';return`<div class="tw"><table class="t"><tr><th>Link</th><th>Type</th><th>End A</th><th>End B</th></tr>${L.map(l=>`<tr><td>${esc(l.a.name.replace(/[01]$/,''))}</td><td>${esc(l.kind)}</td><td class="${l.a.status==='down'?'bad':''}">${esc(l.a.name)} · ${esc(l.a.vdom||'?')}${l.a.ip?` · ${esc(l.a.ip.split(/\s+/)[0])}`:''}</td><td class="${l.b.status==='down'?'bad':''}">${esc(l.b.name)} · ${esc(l.b.vdom||'?')}${l.b.ip?` · ${esc(l.b.ip.split(/\s+/)[0])}`:''}</td></tr>`).join('')}</table></div>${(d.idle||[]).length?`<div class="small mute">${d.idle.length} link${d.idle.length>1?'s have':' has'} both ends in the same VDOM (unused).</div>`:''}`};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-evc],#evmore');if(!t||!ST)return;if(t.id==='evmore')EVV.all=true;else{EVV.c=t.dataset.evc;EVV.all=false;document.querySelectorAll('[data-evc]').forEach(b=>b.classList.toggle('on',b.dataset.evc===EVV.c))}const tb=$('evtab');if(tb)tb.innerHTML=evtRows(ST)});
+document.addEventListener('input',e=>{if(e.target.id==='evq'&&ST){EVV.q=e.target.value;EVV.all=false;$('evtab').innerHTML=evtRows(ST)}});
+document.addEventListener('submit',e=>{if(e.target.id==='vdf'&&ST){e.preventDefault();VDV.ip=$('vdti').value;VDV.from=$('vdfrom').value;$('vdres').innerHTML=vdTrace(ST,VDV.ip,VDV.from)}});
+
 function areaBody(a,d){let h=BODY[a](d)||'';if(d.vd){const ks=Object.keys(d.vd);for(const v of ks){const b=BODY[a](d.vd[v])||'';if(!b)continue;h+=ks.length>1||v?`<div class="vdh">VDOM <b>${esc(v||'—')}</b></div>${b}`:b}}return h}
 /* ---------- render ---------- */
 const VX={};
@@ -1087,6 +1311,8 @@ const IC={overview:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x
  vpn:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
  ha:'<rect x="3" y="5" width="7.5" height="14" rx="2"/><rect x="13.5" y="5" width="7.5" height="14" rx="2"/><path d="M10.5 12h3"/>',
  sess:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ evt:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ vdom:'<rect x="3" y="4" width="8" height="7" rx="1.6"/><rect x="13" y="13" width="8" height="7" rx="1.6"/><path d="M11 7.5h3.5a2.5 2.5 0 0 1 2.5 2.5v3"/>',
  rt:'<path d="M12 21V3"/><path d="M5 5.5h10.5L18 8l-2.5 2.5H5zM19 13H8.5L6 15.5 8.5 18H19z"/>',
  arp:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
  pkt:'<path d="M2 12h3.5l2.5-6 4 12 3-9 2 3h5"/>',
@@ -1103,7 +1329,7 @@ const allF=st=>AREAS.flatMap(([a])=>st.areas[a].f.map(f=>({...f,area:a})));
 function areaSummary(A){const top=A.f.find(f=>f.sev==='crit')||A.f.find(f=>f.sev==='warn')||A.f.find(f=>f.sev==='ok')||A.f[0];return top?top.msg:''}
 function score(st){const F=allF(st);const c=F.filter(f=>f.sev==='crit').length,w=F.filter(f=>f.sev==='warn').length;return Math.max(0,Math.round(100-Math.min(70,c*9)-Math.min(25,w*3)))}
 function rowsHTML(fs,showArea){return fs.map(f=>`<div class="row${SEL&&fkey(f)===SEL?' sel':''}" data-f="${esc(fkey(f))}" style="--c:var(--${FC[f.sev]})"><i></i><div><div class="m">${esc(f.msg)}</div>${showArea||f.next?`<div class="a">${showArea?esc(ANAME[f.area]):''}${f.next&&!showArea?`<span class="cmd" data-copy="${esc(f.next)}">${esc(f.next)}</span>`:''}</div>`:''}</div>${ico('chev')}</div>`).join('')}
-const AVIS=(st,a)=>!['igp','misc','svc','fabric'].includes(a)||(st&&st.areas[a].sev>=0);
+const AVIS=(st,a)=>!['igp','misc','svc','fabric','evt','vdom'].includes(a)||(st&&st.areas[a].sev>=0);
 function renderSide(st,changed){const items=AREAS.filter(([a])=>AVIS(st,a)).map(([a,t])=>{const A=st?st.areas[a]:{sev:-1,f:[]};const n=A.f.filter(f=>f.sev==='crit'||f.sev==='warn').length;const c=SC[A.sev][0];
     return`<button class="nav${VIEW===a?' on':''}" data-v="${a}">${ico(a)}<span class="n">${t}</span>${A.sev<0?'<span class="badge q">–</span>':n?`<span class="badge" style="--c:var(--${A.sev>=3?'red':'amber'})">${n}</span>`:`<span class="sdot" style="--c:var(--${c})"></span>`}</button>`}).join('');
   const F=st?allF(st):[];const nb=F.filter(f=>f.sev==='crit').length;
@@ -1135,11 +1361,92 @@ function overview(st,changed){const F=allF(st);const n=s=>F.filter(f=>f.sev===s)
   h+=`<div class="sec" id="issues"><h2>Issues</h2><span class="small mute">${issues.length?'click one for evidence and next steps':''}</span></div>`;
   h+=issues.length?`<div class="list">${rowsHTML(issues,true)}</div>`:`<div class="card mute small">No critical issues or warnings in what has been read so far.</div>`;
   h+=`<div class="sec" id="tiles"><h2>Sections</h2></div><div class="tiles">${AREAS.filter(([a])=>AVIS(st,a)).map(([a,t])=>{const A=st.areas[a],[c,lab]=SC[A.sev];return`<div class="tile${changed.has(a)?' flash':''}" data-v="${a}" style="--c:var(--${c})"><div class="th"><span class="ic">${ico(a)}</span><b>${t}</b><span class="pill">${lab}</span></div><p>${A.sev<0?(A.missing.length?'Run '+esc(RUN[A.missing[0]]):'Not captured yet'):esc(areaSummary(A))}</p></div>`}).join('')}</div></div>`;return h}
+
+/* ---------- routing view: map, trace, full table ---------- */
+const RTV={q:'',type:'',all:false,trace:'',vd:null};let RTM=null;
+const ip2n=ip=>ip.split('.').reduce((a,o)=>a*256+(+o),0);
+const inNet=(ip,net,p)=>{const sz=2**(32-p),base=Math.floor(ip2n(net)/sz)*sz,x=ip2n(ip);return x>=base&&x<base+sz};
+function rtModel(st,vd){const AD=a=>{const d=st.areas[a].data;if(!d.vd)return d;return d.vd[vd]??d.vd['']??d.vd[Object.keys(d.vd)[0]]??{}};
+  const rt=AD('rt'),R=rt.routes||[];if(!R.length)return null;
+  const ifs=(st.areas.if.data.ifs||[]),ifm={};for(const i of ifs)ifm[i.name]=i;
+  const arp=AD('arp').arp||[],bgp=AD('bgp'),nb=bgp.nb||[],det=bgp.det||{},vpn=AD('vpn'),tun=vpn.tun||[],gws=vpn.gws||[],hc=(AD('sdwan').hcs||[]);
+  const nbm={};for(const n of nb)nbm[n.ip]={...n,...(det[n.ip]||{})};for(const ip in det)nbm[ip]=nbm[ip]||{ip,st:det[ip].st,est:det[ip].st==='Established',as:det[ip].ras};
+  const tunm={};for(const t of tun)tunm[t.name]=t;const gwm={};for(const g of gws)gwm[g.name]=g;
+  const sla={};for(const h of hc)for(const m of h.m)(sla[m.ifn]=sla[m.ifn]||[]).push({hc:h.name,state:m.state,met:m.sla!=='0x0',lat:m.lat,loss:m.loss});
+  const lpm=ip=>{let best=null;for(const r of R)if(inNet(ip,r.net,r.p)&&(!best||r.p>best.p))best=r;return best};
+  const L={};const lane=n=>L[n]=L[n]||{name:n,conn:[],nh:{},arp:0,def:false};
+  for(const r of R){const ln=lane(r.ifn||'?');if(/^C/.test(r.code)){ln.conn.push(`${r.net}/${r.p}`);continue}
+    const key=r.via||'(direct)';const h=ln.nh[key]=ln.nh[key]||{via:r.via,routes:[],codes:{}};h.routes.push(r);h.codes[r.code[0]]=(h.codes[r.code[0]]||0)+1;if(r.p===0){ln.def=true;h.def=true}}
+  for(const a of arp)lane(a.ifn).arp++;
+  for(const ip in nbm){const n=nbm[ip];let ifn=null;for(const k in L)if(L[k].nh[ip]){ifn=k;break}if(!ifn){const r=lpm(ip);ifn=r?(r.ifn||r.rec):null}if(!ifn)continue;const h=lane(ifn).nh[ip]=lane(ifn).nh[ip]||{via:ip,routes:[],codes:{}};h.bgp=n}
+  for(const t of tun){const ln=lane(t.name);ln.tun=t;const g=gwm[t.name];if(g)ln.gw=g}
+  for(const n in L){const ln=L[n],i=ifm[n];ln.ifo=i;ln.sla=sla[n]||[];ln.down=i&&i.status==='down';
+    ln.role=ln.down?'down':ln.tun?'tunnel':ln.def?'wan':/^(wan|isp|internet|ppp|modem)/i.test(n)?'wan':ln.arp||ln.conn.length?'lan':'other'}
+  const order={wan:0,tunnel:1,lan:2,other:3,down:4};
+  const lanes=Object.values(L).filter(l=>l.name!=='?'&&(l.conn.length||Object.keys(l.nh).length||l.tun||l.arp)).sort((a,b)=>order[a.role]-order[b.role]||a.name.localeCompare(b.name,undefined,{numeric:true}));
+  return{R,lanes,lpm,nbm,arp,tunm,gwm,ifm,vd,vds:Object.keys(st.areas.rt.data.vd||{})}}
+const RCOL={wan:'amber',tunnel:'violet',lan:'blue',other:'slate',down:'red'};
+const RLAB={wan:'WAN / upstream',tunnel:'IPsec tunnel',lan:'Local network',other:'Other',down:'Down'};
+function rtMap(M){const W=1200,X={fgt:24,ifc:270,nh:560,net:880},NW={ifc:220,nh:250,net:290},RH=46,PAD=34,GAP=14;
+  const lanes=M.lanes.slice(0,40);let y=14;const G=[];
+  for(const ln of lanes){const hs=Object.values(ln.nh).sort((a,b)=>(b.def?1:0)-(a.def?1:0)||(b.routes.length-a.routes.length));const show=hs.slice(0,4),more=hs.length-show.length;const rows=Math.max(1,show.length+(more?1:0)+(ln.tun&&!hs.length?1:0));
+    const h=PAD+rows*RH;G.push({ln,show,more,y,h});y+=h+GAP}
+  const H=Math.max(y,160),cy=H/2;const T=(x,yy,t,c='',w=600)=>`<text x="${x}" y="${yy}" class="${c}" font-weight="${w}">${esc(t)}</text>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="rtmap" role="img" aria-label="Routing map">`;
+  const fx=X.fgt+150,fy=Math.min(cy,Math.max(60,(G[0]?G[0].y+G[0].h/2:cy)+140));
+  for(const g of G){const c=`var(--${RCOL[g.ln.role]})`,iy=g.y+PAD/2+(g.h-PAD/2)/2;
+    s+=`<rect x="${X.ifc-16}" y="${g.y}" width="${W-X.ifc+6}" height="${g.h}" rx="16" fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".35" stroke-dasharray="${g.ln.role==='down'?'5 4':''}"/>`;
+    s+=T(X.ifc-4,g.y+16,`${g.ln.name} · ${RLAB[g.ln.role]}${g.ln.conn.length?' · '+g.ln.conn.slice(0,2).join(', ')+(g.ln.conn.length>2?' …':''):''}`,'rl',600);
+    s+=`<path d="M${fx} ${fy} C ${fx+60} ${fy}, ${X.ifc-60} ${iy}, ${X.ifc} ${iy}" stroke="${c}" stroke-width="2" fill="none" ${g.ln.role==='down'?'stroke-dasharray="5 4"':''}/>`;
+    const sub=[g.ln.ifo&&g.ln.ifo.ip&&g.ln.ifo.ip!=='0.0.0.0'?g.ln.ifo.ip:'',g.ln.ifo&&g.ln.ifo.speed?g.ln.ifo.speed:'',g.ln.arp?g.ln.arp+' ARP':'',g.ln.tun?`${g.ln.tun.up}/${g.ln.tun.tot} selectors up`:''].filter(Boolean).join(' · ');
+    const slaBad=g.ln.sla.some(x=>x.state!=='alive');
+    s+=`<g class="rn" data-rtf="${esc(g.ln.name)}"><rect x="${X.ifc}" y="${iy-19}" width="${NW.ifc}" height="38" rx="11" fill="var(--panel)" stroke="${c}" stroke-width="1.6"/>${T(X.ifc+12,iy-3,g.ln.name,'',700)}${T(X.ifc+12,iy+12,sub||(g.ln.down?'down':''),'rs',500)}${g.ln.sla.length?`<circle cx="${X.ifc+NW.ifc-12}" cy="${iy-8}" r="5" fill="var(--${slaBad?'red':g.ln.sla.every(x=>x.met)?'green':'amber'})"><title>SD-WAN: ${esc(g.ln.sla.map(x=>`${x.hc} ${x.state}${x.met?'':' (no SLA met)'}`).join(', '))}</title></circle>`:''}</g>`;
+    const items=[...g.show.map(h=>({h})),...(g.more?[{more:g.more}]:[]),...(g.ln.tun&&!g.show.length?[{gw:g.ln.gw||{peer:g.ln.tun.peer}}]:[])];
+    items.forEach((it,k)=>{const ny=g.y+PAD+k*RH+RH/2-4;s+=`<path d="M${X.ifc+NW.ifc} ${iy} C ${X.ifc+NW.ifc+40} ${iy}, ${X.nh-40} ${ny}, ${X.nh} ${ny}" stroke="${c}" stroke-opacity=".7" stroke-width="1.5" fill="none" ${it.h&&it.h.bgp&&!it.h.bgp.est?'stroke-dasharray="5 4"':''}/>`;
+      if(it.more){s+=T(X.nh+10,ny+5,`+${it.more} more next hops`,'rs',500);return}
+      if(it.gw){s+=`<g class="rn"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="11" fill="var(--panel)" stroke="${c}"/>${T(X.nh+12,ny-3,it.gw.peer||'peer','',700)}${T(X.nh+12,ny+12,'IPsec peer'+(it.gw.ifn?' over '+it.gw.ifn:''),'rs',500)}</g>`;return}
+      const h=it.h,b=h.bgp,bad=b&&!b.est;const lab=b?`BGP AS ${b.as??b.ras??'?'} · ${b.est?'Established':b.st||'down'}`:h.def?'default gateway':h.via?'next hop':'directly attached';
+      s+=`<g class="rn" data-rtf="${esc(h.via||g.ln.name)}"><rect x="${X.nh}" y="${ny-19}" width="${NW.nh}" height="38" rx="11" fill="var(--panel)" stroke="${bad?'var(--red)':c}" stroke-width="${bad?2:1.2}"/>${T(X.nh+12,ny-3,h.via||g.ln.name,'',700)}${T(X.nh+12,ny+12,lab,bad?'rs bad':'rs',500)}</g>`;
+      if(h.routes.length){const types=Object.entries(h.codes).map(([k,v])=>`${v} ${({S:'static',B:'BGP',O:'OSPF',R:'RIP',K:'kernel'})[k]||k}`).join(' · ');const ex=h.def?'Internet · default route':h.routes.slice(0,2).map(r=>`${r.net}/${r.p}`).join(', ')+(h.routes.length>2?' …':'');
+        s+=`<path d="M${X.nh+NW.nh} ${ny} L ${X.net} ${ny}" stroke="${c}" stroke-opacity=".5" stroke-dasharray="3 4" fill="none"/><g class="rn" data-rtf="${esc(h.via)}"><rect x="${X.net}" y="${ny-19}" width="${NW.net}" height="38" rx="19" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-opacity=".5"/>${T(X.net+14,ny-3,`${h.routes.length.toLocaleString()} route${h.routes.length>1?'s':''} · ${types}`,'',700)}${T(X.net+14,ny+12,ex,'rs',500)}</g>`}})}
+  s+=`<g><rect x="${X.fgt}" y="${fy-30}" width="150" height="60" rx="16" fill="var(--accent)"/>${T(X.fgt+16,fy-4,M.host||'FortiGate','fw',700)}${T(X.fgt+16,fy+14,'you are here','fw2',500)}</g>`;
+  return s+`</svg>`+(M.lanes.length>40?`<div class="small mute">Showing 40 of ${M.lanes.length} interfaces.</div>`:'')}
+function rtTrace(M,q){q=q.trim();if(!q)return'';const m=q.match(new RegExp('^'+IPRX+'(?:\\/(\\d{1,2}))?$'));if(!m)return`<div class="small bad">Enter an IPv4 address or prefix, e.g. 10.1.2.3 or 10.1.0.0/16.</div>`;
+  const ip=m[1],pl=m[2]!=null?+m[2]:32;let best=null;for(const r of M.R)if(r.p<=pl&&inNet(ip,r.net,r.p)&&(!best||r.p>best.p))best=r;
+  if(!best)return`<div class="trres bad"><b>No route</b> to ${esc(q)}: traffic to it is dropped (no default route either).</div>`;
+  const all=M.R.filter(r=>r.net===best.net&&r.p===best.p&&r.code===best.code);
+  const hop=r=>{const steps=[];let cur=r,seen=0;while(cur&&seen++<4){const t=M.tunm[cur.ifn],g=M.gwm[cur.ifn],b=cur.via&&M.nbm[cur.via];
+      steps.push(`${cur.via?`via <b>${esc(cur.via)}</b> `:'directly connected '}on <b>${esc(cur.ifn||'?')}</b>${cur.rec&&cur.rec===cur.ifn?' (recursive)':''}${b?` · BGP peer ${b.est?'<span class="good">Established</span>':`<span class="bad">${esc(b.st||'down')}</span>`}`:''}${t?` · tunnel ${t.up}/${t.tot} selectors up${g&&g.peer?`, peer ${esc(g.peer)} over ${esc(g.ifn)}`:''}`:''}`);
+      if(!cur.via||cur.ifn)break;const n=M.lpm(cur.via);if(!n||n===cur||/^C/.test(n.code))break;cur=n}
+    if(/^C/.test(r.code)&&pl===32){const a=M.arp.find(e=>e.ip===ip);steps.push(a?`ARP: ${esc(a.mac)} on ${esc(a.ifn)}`:'<span class="bad">not in the ARP table</span>: the host is not answering')}
+    return steps.join(' → ')};
+  return`<div class="trres"><div><b>${esc(best.net)}/${best.p}</b> <span class="rtc rt-${esc(best.code[0])}">${esc(best.code)}</span>${best.p===0?' <span class="wrn">default route</span>':''}${best.ad!=null?` <span class="small mute">[${best.ad}/${best.met}]</span>`:''}${best.age?` <span class="small mute">age ${esc(best.age)}</span>`:''}</div>${all.map(r=>`<div class="small" style="margin-top:4px">${all.length>1?'ECMP: ':''}${hop(r)}</div>`).join('')}</div>`}
+function rtTable(M){const q=RTV.q.toLowerCase().trim(),ty=RTV.type;const N={C:'connected',S:'static',B:'BGP',O:'OSPF',R:'RIP',K:'kernel'};
+  const L=M.R.filter(r=>(!ty||r.code[0]===ty)&&(!q||[r.net+'/'+r.p,r.via,r.ifn,r.rec,r.code].join(' ').toLowerCase().includes(q)||(/^\d+\.\d+\.\d+\.\d+$/.test(q)&&inNet(q,r.net,r.p))));
+  const cap=RTV.all?L.length:Math.min(L.length,200);const types=[...new Set(M.R.map(r=>r.code[0]))];
+  return`<div class="rtbar"><input id="rtq" type="search" placeholder="Filter: prefix, next hop, interface…" value="${esc(RTV.q)}" aria-label="Filter routes" spellcheck="false"><div class="seg"><button data-rtt="" class="${ty?'':'on'}">All ${M.R.length.toLocaleString()}</button>${types.map(t=>`<button data-rtt="${t}" class="${ty===t?'on':''}">${N[t]||t} ${M.R.filter(r=>r.code[0]===t).length.toLocaleString()}</button>`).join('')}</div></div>
+  <div class="tw"><table class="t rtt"><tr><th>Type</th><th>Destination</th><th>Next hop</th><th>Interface</th><th>Distance / metric</th><th>Age</th></tr>${L.slice(0,cap).map(r=>`<tr${r.ecmp?' class="ecmp"':''}><td><span class="rtc rt-${esc(r.code[0])}">${esc(r.code)}</span></td><td>${r.ecmp?'<span class="mute">↳ ECMP</span>':esc(r.net+'/'+r.p)}</td><td>${esc(r.via||'—')}</td><td>${esc(r.ifn||'—')}${r.rec&&r.recpeer?` <span class="small mute">tunnel ${esc(r.recpeer)}</span>`:''}</td><td>${r.ad!=null?r.ad+' / '+r.met:'—'}</td><td>${esc(r.age||'—')}</td></tr>`).join('')||'<tr><td colspan="6" class="mute">No routes match.</td></tr>'}</table></div>${L.length>cap?`<button id="rtmore" style="margin-top:8px">Show all ${L.length.toLocaleString()} routes</button>`:''}`}
+function rtView(st){const vds=Object.keys(st.areas.rt.data.vd||{});const vd=vds.includes(RTV.vd)?RTV.vd:vds[0]??'';const M=rtModel(st,vd);RTM=M;if(!M)return'';M.host=st.host;
+  return`<div class="sec"><h2>Routing map</h2><span class="small mute">click an interface or next hop to filter the table</span></div>${vds.length>1?`<div class="seg" style="margin-bottom:8px">${vds.map(v=>`<button data-rtvd="${esc(v)}" class="${v===vd?'on':''}">VDOM ${esc(v||'—')}</button>`).join('')}</div>`:''}
+  <div class="card rtwrap"><div class="rtscroll">${rtMap(M)}</div><div class="rtleg">${Object.entries(RLAB).filter(([k])=>M.lanes.some(l=>l.role===k)).map(([k,v])=>`<span><i style="background:var(--${RCOL[k]})"></i>${v}</span>`).join('')}<span><i style="background:var(--red)"></i>BGP peer down (dashed)</span></div></div>
+  <div class="sec"><h2>Trace an IP or prefix</h2></div><div class="card"><form id="rtf" class="rtbar"><input id="rtti" placeholder="e.g. 10.20.1.5 or 10.20.0.0/16" value="${esc(RTV.trace)}" aria-label="IP or prefix to trace" spellcheck="false"><button class="pri" type="submit">Trace</button></form><div id="rtres">${rtTrace(M,RTV.trace)}</div></div>
+  <div class="sec"><h2>Routing table</h2><span class="small mute">${M.R.length.toLocaleString()} entries</span></div><div class="card" id="rttab">${rtTable(M)}</div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rtt],[data-rtf],[data-rtvd],#rtmore');if(!t||!RTM)return;
+  if(t.dataset.rtvd!=null){RTV.vd=t.dataset.rtvd;render(true);return}
+  if(t.id==='rtmore')RTV.all=true;else if(t.dataset.rtt!=null){RTV.type=t.dataset.rtt;RTV.all=false}else if(t.dataset.rtf!=null){RTV.q=t.dataset.rtf;RTV.type='';RTV.all=false;const tb=$('rttab');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'})}
+  const tb=$('rttab');if(tb)tb.innerHTML=rtTable(RTM)});
+document.addEventListener('input',e=>{if(e.target.id==='rtq'&&RTM){RTV.q=e.target.value;RTV.all=false;const tb=$('rttab'),pos=e.target.selectionStart;tb.innerHTML=rtTable(RTM);const q=$('rtq');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('submit',e=>{if(e.target.id==='rtf'&&RTM){e.preventDefault();RTV.trace=$('rtti').value;$('rtres').innerHTML=rtTrace(RTM,RTV.trace)}});
 function areaView(st,a){const A=st.areas[a],[c,lab]=SC[A.sev];const fs=A.f.map(f=>({...f,area:a}));FLIST=fs;const body=A.sev>=0?areaBody(a,A.data):'';
   let h=`<div class="view"><div class="ahead" style="--c:var(--${c})"><span class="ic">${ico(a)}</span><div style="flex:1"><div class="eyebrow">${esc(st.host||'FortiGate')}</div><h1>${ANAME[a]}</h1></div><span class="pill">${lab}</span></div>`;
   if(A.sev<0)h+=`<div class="card"><h2>Not captured yet</h2><p class="mute small" style="margin:6px 0 10px">Run this and the section fills in as the output arrives.</p>${(a==='pkt'||a==='flow')?`<button class="pri openb" data-t="${a==='pkt'?'sniff':'flow'}">Build the ${a==='pkt'?'sniffer':'debug flow'} commands</button>`:''}${A.missing.map(k=>cmdChip(RUN[k])).join(' ')}</div>`;
   if(fs.length)h+=`<div class="sec"><h2>Findings</h2><span class="small mute">${fs.length}</span></div><div class="list">${rowsHTML(fs,false)}</div>`;
+  if(a==='rt'&&A.sev>=0)h+=rtView(st);
+  if(a==='evt'&&A.sev>=0)h+=evtView(st);
+  if(a==='vdom'&&A.sev>=0)h+=vdView(st);
+  const _lbh=a==='sdwan'&&/Load balancing &amp; hashing/.test(body);
   if(body)h+=`<div class="sec"><h2>Details</h2></div><div class="card">${body}</div>`;
+  if(_lbh)h+=`<div class="card"><details class="fold"><summary>How each SD-WAN hash mode behaves</summary>${LBHELP()}</details></div>`;
   if(A.sev>=0&&A.missing.length)h+=`<div class="notrun">Also run: ${A.missing.map(k=>cmdChip(RUN[k])).join('')}</div>`;
   return h+'</div>'}
 function activity(){FLIST=[];return`<div class="view"><div class="eyebrow">Tools</div><h1>Activity</h1><p class="mute" style="margin:6px 0 18px">Commands in the order they arrived. Click one to see its raw output.</p><div class="list"><ul class="tl">${TL.map(e=>`<li style="--c:var(--${FC[e.sev]||'slate'})" data-bi="${e.bi}"><time>${e.t}</time><span><code>${esc(e.cmd)}</code><br><span class="small mute">${esc(e.msg)}</span></span><span class="s">${e.sev.toUpperCase()}</span></li>`).join('')||'<li><span></span><span class="mute small">Commands appear here as they finish.</span></li>'}</ul></div></div>`}
@@ -1202,7 +1509,7 @@ $('sample').onclick=()=>{stopAll();reset();BUF=getSample();lastData=0;mode='file
 $('sim').onclick=()=>{stopAll();reset();const L=getSample().split('\n');let i=0;mode='live';$('stop').disabled=false;lastData=Date.now();render();
   simT=setInterval(()=>{const n=/#\s\S/.test(L[i]||'')?1:6;BUF+=L.slice(i,i+n).join('\n')+'\n';i+=n;lastData=Date.now();setLive(true,`Simulating · line ${Math.min(i,L.length)} of ${L.length}`);schedule();if(i>=L.length){clearInterval(simT);simT=null;setTimeout(()=>{lastData=0;mode='file';render();setLive(false,'Simulation finished');$('stop').disabled=true},1700)}},180)};
 $('stop').onclick=()=>{stopAll();lastData=0;render()};
-$('copypack').onclick=()=>copy(PACK.join('\n'));
+$('copypack').onclick=()=>copy($('pack').textContent);
 /* theme */
 const cur=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 try{const t=localStorage.getItem('fgt-live-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -2252,6 +2559,62 @@ fortilink  S124ENTF21005678  v7.2.4 (444)       Authorized/Down -      169.254.1
 Flags: C=config sync, U=upgrading, S=staged, D=delay reboot pending, E=config sync error, 3=L3, H=HA, L=Lag Member
 
 Managed-Switches: 2 (UP: 1 DOWN: 1)
+
+FGT-BR01 # show system sdwan
+config system sdwan
+    set status enable
+    config zone
+        edit "virtual-wan-link"
+        next
+    end
+    config members
+        edit 1
+            set interface "wan1"
+            set gateway 198.51.100.1
+        next
+        edit 2
+            set interface "wan2"
+        next
+        edit 3
+            set interface "lte1"
+            set priority 10
+        next
+    end
+    config service
+        edit 1
+            set name "DC"
+            set mode sla
+            set priority-members 1 2 3
+        next
+        edit 2
+            set name "Internet"
+            set load-balance enable
+            set hash-mode round-robin
+            set priority-members 1 2
+        next
+    end
+end
+
+FGT-BR01 # show full-configuration system settings | grep ecmp
+    set v4-ecmp-mode source-ip-based
+
+FGT-BR01 # execute revision list config
+Last Firmware Version: V0.0.0-build000-REL0
+
+ID  TIME                   ADMIN             FIRMWARE VERSION          	COMMENT
+1   2026-09-14 22:10:05    daemon_admin      V7.4.5-build2702-REL0 	Automatic backup (upgrade)
+2   2026-11-28 18:31:44    admin             V7.4.8-build2795-REL0 	Automatic backup (logout)
+
+FGT-BR01 # execute log display
+6 logs found.
+6 logs returned.
+
+1: date=2026-12-10 time=09:12:40 eventtime=1 tz="+0000" logid="0101037138" type="event" subtype="vpn" level="notice" vd="root" logdesc="IPsec connection status changed" action="tunnel-down" remip=203.0.113.2 vpntunnel="HUB2-wan2" msg="IPsec connection status change"
+2: date=2026-12-10 time=09:12:39 eventtime=2 tz="+0000" logid="0113022923" type="event" subtype="sdwan" level="notice" vd="root" logdesc="SDWAN status" eventtype="Health Check" healthcheck="Ping_DC" interface="wan2" status="down" msg="Member status changed. Member out-of-sla."
+3: date=2026-12-10 time=09:05:02 eventtime=3 tz="+0000" logid="0100044547" type="event" subtype="system" level="information" vd="root" logdesc="Object attribute configured" user="admin" ui="ssh(10.10.20.15)" action="Edit" cfgtid=1 cfgpath="system.interface" cfgobj="wan2" cfgattr="mode[dhcp->static]ip[0.0.0.0 0.0.0.0->198.51.100.30 255.255.255.252]" msg="Edit system.interface wan2"
+4: date=2026-12-10 time=09:04:11 eventtime=4 tz="+0000" logid="0100044547" type="event" subtype="system" level="information" vd="root" logdesc="Object attribute configured" user="admin" ui="ssh(10.10.20.15)" action="Edit" cfgtid=2 cfgpath="vpn.ipsec.phase1-interface" cfgobj="HUB2-wan2" cfgattr="psksecret[*->*]" msg="Edit vpn.ipsec.phase1-interface HUB2-wan2"
+5: date=2026-12-10 time=08:58:30 eventtime=5 tz="+0000" logid="0101037138" type="event" subtype="vpn" level="notice" vd="root" logdesc="IPsec connection status changed" action="tunnel-down" remip=203.0.113.2 vpntunnel="HUB2-wan2" msg="IPsec connection status change"
+6: date=2026-12-10 time=08:40:00 eventtime=6 tz="+0000" logid="0100044547" type="event" subtype="system" level="information" vd="root" logdesc="Object attribute configured" user="netops" ui="GUI(10.10.20.40)" action="Edit" cfgtid=3 cfgpath="router.bgp.neighbor" cfgobj="10.200.2.1" cfgattr="remote-as[65000->65001]" msg="Edit router.bgp.neighbor 10.200.2.1"
 
 FGT-BR01 # 
 </script>

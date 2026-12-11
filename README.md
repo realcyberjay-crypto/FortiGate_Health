@@ -16,10 +16,12 @@ You can also open a saved log, paste output, or load the built-in sample.
 
 - **Health:** system status, performance, top processes, conserve mode, crash log, config load errors, NTP
 - **Interfaces:** physical status, NIC errors and duplex, transceiver optical power, ARP
-- **Routing:** routing table, BGP summary and neighbours, OSPF and BFD, BGP debug
-- **SD-WAN:** health checks, rules, members, link monitors, policy routes
-- **IPsec:** tunnel summary and details, IKE gateways, IKE debug, ADVPN dial-up hubs (multi-VDOM aware)
+- **Routing:** routing table (map, filterable table and trace), BGP summary and neighbour detail, OSPF and BFD, BGP debug
+- **SD-WAN:** health checks, rules, members, link monitors, policy routes, load-balance and hash modes (`show system sdwan`, `v4-ecmp-mode`)
+- **IPsec:** tunnel summary and details, IKE gateways (uptime, failed and repeated renegotiations), IKE debug, ADVPN dial-up hubs (multi-VDOM aware)
 - **HA:** status, config checksums, failover history
+- **Events & config changes:** `execute log display` output and FortiAnalyzer / GUI log exports (raw or CSV): who changed what and when (old → new values), tunnel, SD-WAN, routing and HA state changes, SLA samples, saved config revisions
+- **VDOMs:** multi-VDOM detection, commands run in the wrong context, inter-VDOM links drawn as a topology, and a trace that follows traffic from one VDOM into the next
 - **Traffic:** session table, packet sniffer, debug flow, traffic shapers
 - **Services:** FortiGuard updates and rating servers, authentication tests, FSSO, SSL VPN, FortiAnalyzer, FortiSwitch, FortiAP, EMS
 - Anything else is still read: error-looking lines are pulled out as findings.
